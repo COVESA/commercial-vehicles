@@ -26,10 +26,12 @@
 | Securing (embedded proofs) | [VC Data Integrity 1.0](https://www.w3.org/TR/vc-data-integrity/) | Recommendation, 15 May 2025 |
 | Cryptosuite | [Data Integrity EdDSA Cryptosuites v1.0](https://www.w3.org/TR/vc-di-eddsa/) | Recommendation, 15 May 2025 |
 | Cryptosuite, including selective disclosure | [Data Integrity ECDSA Cryptosuites v1.0](https://www.w3.org/TR/vc-di-ecdsa/) (P-256 and P-384, including `ecdsa-sd-2023`) | Recommendation, 15 May 2025 |
-| Securing (enveloping) | [Securing VCs using JOSE and COSE](https://www.w3.org/TR/vc-jose-cose/) (JWS, SD-JWT, COSE) | Recommendation, 15 May 2025; current version 13 Oct 2026 |
+| Securing (enveloping) | [Securing VCs using JOSE and COSE](https://www.w3.org/TR/vc-jose-cose/) (JWS, SD-JWT, COSE) | Recommendation, 15 May 2025; republished as a Recommendation 13 Oct 2026, with an errata list |
 | Revocation and status | [Bitstring Status List v1.0](https://www.w3.org/TR/vc-bitstring-status-list/) | Recommendation, 15 May 2025 |
 | Identifiers and keys | [Controlled Identifiers v1.0](https://www.w3.org/TR/cid-1.0/) | Recommendation, 15 May 2025 |
 | Identifiers | [Decentralized Identifiers (DID) v1.0](https://www.w3.org/TR/did-core/) | Recommendation, 19 Jul 2022 |
+
+Non-normative guides: the [Verifiable Credentials Overview](https://www.w3.org/TR/vc-overview/) (v1.0 Group Note, 30 Jul 2026; v1.1 published 16 Sep 2026) maps the whole family, and [Verifiable Credentials Use Cases](https://www.w3.org/TR/vc-use-cases/) (Group Note, 9 Dec 2026) lists the requirements it serves.
 
 Announcement: [The Verifiable Credentials 2.0 family of specifications is now a W3C Recommendation](https://www.w3.org/news/2025/the-verifiable-credentials-2-0-family-of-specifications-is-now-a-w3c-recommendation/) (W3C, 15 May 2025).
 
@@ -48,10 +50,12 @@ OpenID4VCI and OpenID4VP carry **all three** major formats: W3C VC, IETF SD-JWT 
 
 | Specification | Status | Note |
 |---|---|---|
-| [Data Integrity BBS Cryptosuites](https://www.w3.org/TR/vc-di-bbs/) | Candidate Recommendation Draft, Sep 2026 | Unlinkable selective disclosure. Depends on IETF BBS signature drafts. BLS12-381 is not yet a NIST-approved curve. |
+| [Data Integrity BBS Cryptosuites](https://www.w3.org/TR/vc-di-bbs/) | Candidate Recommendation Draft, 10 Sep 2026 (last CR Snapshot 4 Apr 2024) | Unlinkable selective disclosure. Depends on IETF BBS signature drafts. BLS12-381 is not yet a NIST-approved curve. |
 | [VC JSON Schema](https://www.w3.org/TR/vc-json-schema/) | Candidate Recommendation | Structural validation |
 | [DID Resolution](https://www.w3.org/TR/did-resolution/), [DID 1.1](https://www.w3.org/TR/did-1.1/) | Candidate Recommendation | Not needed when issuer keys are published over HTTPS or in a trust registry |
 | [VCALM 1.0](https://www.w3.org/TR/vcalm-1.0/) (successor to the VC API) | Working Draft | HTTP APIs for issue, verify and exchange; OpenID4VCI and OpenID4VP are the Final alternatives |
+| [Recognized Entities v1.0](https://www.w3.org/TR/vc-recognized-entities-1.0/) | Working Draft, 9 Dec 2026. Its status section calls it experimental and not yet fit for production. A move to Candidate Recommendation has been proposed (not verified). | Links an issuer or credential to a credential from another organization that recognizes it, for example a conformity body linked to its national accreditation. Designed to interoperate with X.509 certificate authority lists and ETSI Trust Service Lists. A threat model is in development alongside it. |
+| [Verifiable Credentials Data Model v2.1](https://www.w3.org/TR/vc-data-model-2.1/) | Working Draft, 29 Nov 2026 | Minor revision of v2.0, planned for completion in 2027 (stated in the W3C submission to ISO/IEC JTC 1). v2.0 remains the Recommendation. |
 | [VC Render Method](https://www.w3.org/TR/vc-render-method/), [Confidence Method](https://www.w3.org/TR/vc-confidence-method/), [VC Barcodes](https://www.w3.org/TR/vc-barcodes-1.0/), Quantum-Resistant Cryptosuites | Working Drafts | Display, holder binding, bridges to physical cards (PDF417 and MRZ), post-quantum agility |
 
 **Conclusion.** Every layer a production deployment needs is final today. That covers the data model, signatures (Data Integrity or JOSE/COSE), selective disclosure (ECDSA-SD or SD-JWT), status and revocation, issuer identifiers, and issuance and presentation protocols (OpenID4VCI and OpenID4VP). The in-progress items add capabilities, such as BBS unlinkability and post-quantum suites. None of them is a prerequisite.
@@ -72,7 +76,24 @@ OpenID4VCI and OpenID4VP carry **all three** major formats: W3C VC, IETF SD-JWT 
 | "It's a pile of specs, so it's incomplete." | The layering is deliberate and mirrors the web stack. Every layer needed for deployment is final (section 1.3). |
 | "ISO 18013-5 is the only mDL standard." | 18013-5 covers in-person (proximity) presentation. Remote presentation is ISO/IEC TS 18013-7, a Technical Specification rather than a full International Standard, which uses OpenID4VP. California issues both mdoc and W3C VC forms of the same licence. |
 | "ISO is the mature option, VC the immature one." | The second edition of 18013-5 is at DIS, so it is under revision, and 18013-7 is a TS. Both ecosystems are evolving. NIST's NCCoE notes that 18013-7 implementations are still diverging. |
+| "VC doesn't scale because it phones home." | It does not. Issuer keys, status lists and linked resources such as JSON-LD context files are fetched occasionally, then cached. After that any number of credentials verify locally. |
+| "JSON-LD makes VC insecure." | Digests of externally linked resources can be included in the credential, so changed resources are detectable. The specification publishes hashes of the core context files, and the same practice is encouraged for other vocabularies. |
+| "VC has no way to discover anything about the issuer." | The Recognized Entities specification (section 1.3) links an issuer or credential to another organization's credential that recognizes it, and is designed to interoperate with X.509 CA lists and ETSI Trust Service Lists. It is still a Working Draft. Issuer keys can be discovered today through the finished Controlled Identifiers and DID specifications, web PKI or a jurisdictional trust registry. |
 | "JSON-LD is too heavy." | It is a fair point for some pipelines. W3C also standardizes JOSE/COSE securing, which needs no canonicalization, and CBOR-LD for compact barcodes. |
+
+### 1.6 Adoption beyond California and ISO submission
+
+- W3C has submitted VCDM 2.0 to ISO/IEC JTC 1 under the Publicly Available Specification (PAS) process, for transposition into an International Standard. This is described in the submission's explanatory report. The outcome of the ballot was **not verified**.
+- The report cites these deployments. They are self-reported by W3C and the deployers and were **not independently verified**:
+  - California DMV: driver's licences as both mdoc and W3C VC; vehicle titles issued only as W3C VC.
+  - MOSIP: about 180 million users of W3C VC for national identity.
+  - Connexus and the National Association of Convenience Stores (NACS): several deployments, including TruAge.
+  - GS1: being brought into production to verify identifiers of products, medicines, shipments, locations and businesses ([GS1 VC vocabulary](https://ref.gs1.org/gs1/vc/)).
+  - [UN Transparency Protocol](https://untp.unece.org/docs/specification/) for product verification and Digital Product Passports.
+  - Government of Brazil: rollout under way for a farmers' payment system.
+  - California Career Passport: names W3C VCDM 2.0 and Open Badges 3.0 as preferred standards.
+- The VCDM 2.0 report also lists COVESA's vehicle registration and insurance credentials as a use of VC that has little overlap with ISO/IEC 18013 and 23220.
+- Where VC is stronger than mdoc: linked graphs of credentials (for example a conformity certificate linked to the issuer's accreditation), data that follows several vocabularies, and vocabularies that need no central registration. SD-JWT VC and mdoc are designed mainly for simple, discrete proof of facts. Limiting an ecosystem to one of the three formats disadvantages some stakeholders.
 
 ## 2. Benefits of VC over the alternatives
 
@@ -205,9 +226,11 @@ A vendor selected by a jurisdiction does not need to build credential cryptograp
 
 ## 6. Open items before citing externally
 
-- The VVC specification page still says "This is an experimental vocabulary." Update it with the v1 release.
+- The VVC specification page still says "This is an experimental vocabulary." A fix is proposed in [COVESA/vehicle-credentials-vocabulary#17](https://github.com/COVESA/vehicle-credentials-vocabulary/pull/17).
 - Figures for California DMV mDL adoption differ between sources: about 1.9M provisioned (DMV pilot report, June 2026) versus more than 3.5M applications (Governor's release, July 2026). Quote one, with its source.
 - Check whether the Sep 2026 ISO announcement on sponsored free access to the 18013 and 23220 series applies, before contrasting the access terms of ISO and W3C.
+- The ISO/IEC JTC 1 PAS submission of VCDM 2.0 (section 1.6): confirm ballot status before citing it.
+- Recognized Entities: confirm whether it has moved beyond the 9 Dec 2026 Working Draft. The adoption figures in section 1.6 come from the W3C submission document and need independent sources before external use.
 - Status of BBS (Candidate Recommendation) and SD-JWT VC (IETF Internet-Draft) as of the citation date.
 
 ## Related reports in this repository
