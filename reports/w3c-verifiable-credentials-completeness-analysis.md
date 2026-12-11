@@ -1,0 +1,220 @@
+# W3C Verifiable Credentials: Completeness, Decentralization and Ecosystem Readiness
+
+*Analysis prepared December 2026. Background for public-sector digital credential programs (for example the Ontario Ministry of Transportation mobile driver's licence RFI 22363), motor vehicle agencies and fleet relying parties.*
+
+## Summary
+
+- **"Verifiable Credentials are not a finished standard" is a common misconception.** The W3C Verifiable Credentials (VC) Working Group publishes a *family* of specifications rather than one monolithic document. On 15 May 2025, seven of them became W3C Recommendations together. A W3C Recommendation is W3C's highest maturity level. The seven cover the data model, embedded and enveloping signatures, the EdDSA and ECDSA cryptosuites, revocation and status, and identifiers. DID Core has been a Recommendation since 2022.
+- **The modular design is intentional.** Each layer can advance and be revised on its own. That is how the web stack is built: HTTP, TLS, DNS, X.509 and OAuth are separate specifications, and nobody calls the web incomplete. ISO mDL is also several documents. ISO/IEC 18013-5 covers proximity presentation only. Remote presentation is ISO/IEC TS 18013-7, a Technical Specification that itself relies on OpenID4VP, an OpenID Foundation specification.
+- **What VC adds that the alternatives do not:**
+  - verification without contacting the issuer ("no phone home");
+  - one data model for people, organizations *and things*, such as vehicles;
+  - JSON-LD vocabularies that any community can extend;
+  - built-in internationalization;
+  - royalty-free licensing under the W3C Patent Policy;
+  - a choice of wallets and vendors.
+- **VC and ISO mdoc work together.** The California DMV issues its digital driver's licence both as an ISO mdoc and as a W3C VC. It uses W3C VCs for vehicle credentials as well. A credential-format-neutral architecture lets a jurisdiction meet AAMVA and ISO requirements for proximity identity checks, and use VCs for the wider set of driver, vehicle and business credentials.
+- **The open vocabularies are in production and actively maintained.** They are the COVESA Vehicle Credentials Vocabulary (VVC) and the W3C CCG Verifiable Driver's License (VDL) vocabulary. Work on inspection and insurance First Notice of Loss (FNOL) credentials is under way. Mature open-source implementations exist, including the California DMV's own verifier.
+
+## 1. The W3C VC specification family
+
+### 1.1 Finished: W3C Recommendations
+
+| Layer | Specification | Status |
+|---|---|---|
+| Data model | [Verifiable Credentials Data Model v2.0](https://www.w3.org/TR/vc-data-model-2.0/) | Recommendation, 15 May 2025 |
+| Securing (embedded proofs) | [VC Data Integrity 1.0](https://www.w3.org/TR/vc-data-integrity/) | Recommendation, 15 May 2025 |
+| Cryptosuite | [Data Integrity EdDSA Cryptosuites v1.0](https://www.w3.org/TR/vc-di-eddsa/) | Recommendation, 15 May 2025 |
+| Cryptosuite, including selective disclosure | [Data Integrity ECDSA Cryptosuites v1.0](https://www.w3.org/TR/vc-di-ecdsa/) (P-256 and P-384, including `ecdsa-sd-2023`) | Recommendation, 15 May 2025 |
+| Securing (enveloping) | [Securing VCs using JOSE and COSE](https://www.w3.org/TR/vc-jose-cose/) (JWS, SD-JWT, COSE) | Recommendation, 15 May 2025; current version 13 Oct 2026 |
+| Revocation and status | [Bitstring Status List v1.0](https://www.w3.org/TR/vc-bitstring-status-list/) | Recommendation, 15 May 2025 |
+| Identifiers and keys | [Controlled Identifiers v1.0](https://www.w3.org/TR/cid-1.0/) | Recommendation, 15 May 2025 |
+| Identifiers | [Decentralized Identifiers (DID) v1.0](https://www.w3.org/TR/did-core/) | Recommendation, 19 Jul 2022 |
+
+Announcement: [The Verifiable Credentials 2.0 family of specifications is now a W3C Recommendation](https://www.w3.org/news/2025/the-verifiable-credentials-2-0-family-of-specifications-is-now-a-w3c-recommendation/) (W3C, 15 May 2025).
+
+### 1.2 Companion specifications from other bodies that complete the stack
+
+| Function | Specification | Status |
+|---|---|---|
+| Issuance protocol | [OpenID for Verifiable Credential Issuance 1.0](https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html) | OpenID Foundation Final, 16 Sep 2025 |
+| Presentation protocol | [OpenID for Verifiable Presentations 1.0](https://openid.net/specs/openid-4-verifiable-presentations-1_0-final.html) | OpenID Foundation Final, Jul 2025 |
+| Selective disclosure for JWT | [IETF RFC 9901, SD-JWT](https://www.rfc-editor.org/info/rfc9901) | Proposed Standard, Nov 2025 |
+| Browser and OS wallet API | [W3C Digital Credentials API](https://www.w3.org/TR/digital-credentials/) | Working Draft (Dec 2026), shipping in Chrome |
+
+OpenID4VCI and OpenID4VP carry **all three** major formats: W3C VC, IETF SD-JWT VC and ISO mdoc. The Digital Credentials API is format-agnostic. The protocol layer is therefore shared, and the choice of credential format is not a lock-in decision.
+
+### 1.3 In progress (stated openly)
+
+| Specification | Status | Note |
+|---|---|---|
+| [Data Integrity BBS Cryptosuites](https://www.w3.org/TR/vc-di-bbs/) | Candidate Recommendation Draft, Sep 2026 | Unlinkable selective disclosure. Depends on IETF BBS signature drafts. BLS12-381 is not yet a NIST-approved curve. |
+| [VC JSON Schema](https://www.w3.org/TR/vc-json-schema/) | Candidate Recommendation | Structural validation |
+| [DID Resolution](https://www.w3.org/TR/did-resolution/), [DID 1.1](https://www.w3.org/TR/did-1.1/) | Candidate Recommendation | Not needed when issuer keys are published over HTTPS or in a trust registry |
+| [VCALM 1.0](https://www.w3.org/TR/vcalm-1.0/) (successor to the VC API) | Working Draft | HTTP APIs for issue, verify and exchange; OpenID4VCI and OpenID4VP are the Final alternatives |
+| [VC Render Method](https://www.w3.org/TR/vc-render-method/), [Confidence Method](https://www.w3.org/TR/vc-confidence-method/), [VC Barcodes](https://www.w3.org/TR/vc-barcodes-1.0/), Quantum-Resistant Cryptosuites | Working Drafts | Display, holder binding, bridges to physical cards (PDF417 and MRZ), post-quantum agility |
+
+**Conclusion.** Every layer a production deployment needs is final today. That covers the data model, signatures (Data Integrity or JOSE/COSE), selective disclosure (ECDSA-SD or SD-JWT), status and revocation, issuer identifiers, and issuance and presentation protocols (OpenID4VCI and OpenID4VP). The in-progress items add capabilities, such as BBS unlinkability and post-quantum suites. None of them is a prerequisite.
+
+### 1.4 Why the modular approach is a strength
+
+- **Independent maturity.** Under the W3C Process, a finished layer is not held back by one still being designed. The 15 May 2025 publication shows this: seven specifications reached Recommendation together, while BBS continued on its own track.
+- **Crypto-agility.** New cryptosuites, including post-quantum ones, slot in without changing the data model or the credentials vocabulary. A monolithic specification has to be reopened as a whole to change its cryptography.
+- **Choice of securing mechanism.** Deployers can use Data Integrity (JSON-LD, and selective disclosure through ECDSA-SD or BBS) or JOSE/COSE (JWT and SD-JWT tooling). Both are Recommendations.
+- **Separate governance of vocabularies.** Communities extend the data model with their own vocabularies, such as VDL for driver's licences and VVC for vehicles. They need no new W3C or ISO work item.
+- **Interoperability is tested.** The [VCDM 2.0 interoperability report](https://w3c.github.io/vc-data-model-2.0-test-suite/) (Dec 2026) lists 11 implementers. Each cryptosuite and the status list have their own W3C test suites.
+
+### 1.5 Misconceptions and the facts
+
+| Claim | Fact |
+|---|---|
+| "VC is not a real or finished standard." | VCDM 2.0 and six companion specifications are W3C Recommendations (May 2025), W3C's highest maturity level. |
+| "It's a pile of specs, so it's incomplete." | The layering is deliberate and mirrors the web stack. Every layer needed for deployment is final (section 1.3). |
+| "ISO 18013-5 is the only mDL standard." | 18013-5 covers in-person (proximity) presentation. Remote presentation is ISO/IEC TS 18013-7, a Technical Specification rather than a full International Standard, which uses OpenID4VP. California issues both mdoc and W3C VC forms of the same licence. |
+| "ISO is the mature option, VC the immature one." | The second edition of 18013-5 is at DIS, so it is under revision, and 18013-7 is a TS. Both ecosystems are evolving. NIST's NCCoE notes that 18013-7 implementations are still diverging. |
+| "JSON-LD is too heavy." | It is a fair point for some pipelines. W3C also standardizes JOSE/COSE securing, which needs no canonicalization, and CBOR-LD for compact barcodes. |
+
+## 2. Benefits of VC over the alternatives
+
+| Dimension | W3C VC 2.0 | ISO 18013-5/-7 mdoc | IETF SD-JWT VC | AnonCreds | Platform wallet only | Central "phone-home" verification |
+|---|---|---|---|---|---|---|
+| Verifier contacts issuer | No | No in device retrieval. The optional server retrieval mode is contested. | No | Ledger lookups | Depends on the platform | Yes, by design |
+| Credentials about things and organizations (vehicles, fleets) | Yes. The holder need not be the subject (VCDM 2.0). | Person- and doctype-centric | Possible | Possible | Consumer-oriented | n/a |
+| Extensibility | Open JSON-LD vocabularies; any community | Namespaces governed by ISO and AAMVA | `vct` types | Ledger schemas | Platform decides | n/a |
+| Internationalization | Built in: language and text direction, multilingual names and descriptions (VCDM 2.0 §11) | Limited | Application level | Limited | Platform | n/a |
+| Selective disclosure | ECDSA-SD (Rec), SD-JWT via JOSE/COSE (Rec), BBS (CR) | Per-element salted hashes | Salted hashes | Zero-knowledge proofs | Varies | None |
+| Unlinkability | Strong with BBS. Otherwise mitigated by batch issuance. | Mitigated by batch issuance | Mitigated by batch issuance | Strong | n/a | Poor |
+| In-person proximity (NFC/BLE) | Possible; less mature | **Strongest**; AAMVA, TSA, platform wallets | Not designed for it | Weak | Strong (via mdoc) | n/a |
+| Licensing | Royalty-free under the [W3C Patent Policy](https://www.w3.org/policies/patent-policy/) | ISO/IEC terms | IETF, free | Open source | Proprietary | n/a |
+| Vendor and wallet choice | Many interoperable implementations | Many | Many | Few | Platform gatekeeping | Single provider |
+
+### 2.1 Decentralized by design
+
+- In the VC model, the issuer signs and the holder keeps the credential and decides when to present it. The verifier checks the signature locally against published issuer keys.
+- **The issuer never learns where, when or to whom a credential was shown.** This is the strongest privacy property a government issuer can offer. It also lets the government *demonstrate*, rather than only promise, that it cannot track residents.
+- That matters in Ontario: since 1 July 2025, FIPPA, as amended by Bill 194, requires a privacy impact assessment before personal information is collected.
+- Revocation through [Bitstring Status List](https://www.w3.org/TR/vc-bitstring-status-list/) uses herd privacy: a verifier downloads a list covering many credentials, not one record. Its residual risks are documented openly (see [issue #146](https://github.com/w3c/vc-bitstring-status-list/issues/146)).
+- Verification works **offline** with cached issuer keys and status lists. That suits roadside checks, remote work sites and northern routes.
+- Issuer keys can be discovered through web PKI, DIDs or a jurisdictional trust registry. No central ledger and no single vendor sits in the verification path.
+- Canada's [DIACC Pan-Canadian Trust Framework, Trust Registries](https://diacc.ca/wp-content/uploads/2024/10/PCTF-Trust-Registries_Final-Rec-V1.0_Compressed_ENG.pdf) uses the same issuer–holder–verifier model.
+
+### 2.2 One stack for drivers, vehicles and businesses
+
+- An mDL program builds issuance, key management, a trust registry and verification. Those are the expensive parts.
+- With VCs, the same infrastructure and verifier code can carry:
+  - the licence and CDL endorsements;
+  - vehicle registration and title;
+  - proof of insurance;
+  - inspection results;
+  - operator and carrier credentials.
+
+  Each new credential type then costs little more.
+- A fleet can be the *holder* of its vehicles' credentials, and a vehicle can be the *subject*. mdoc's person-centric doctype model does not cover that case naturally.
+
+### 2.3 Open, royalty-free and free of lock-in
+
+- W3C Recommendations carry a royalty-free patent commitment, and anyone can read and implement them free of charge.
+- Open vocabularies, and the presentation protocols shared across formats, let a jurisdiction change wallet or verifier vendors without re-issuing credentials or rewriting relying-party integrations.
+
+### 2.4 Being fair to mdoc
+
+mdoc is the right format for in-person identity checks today, because:
+
+- the AAMVA mDL Implementation Guidelines and the VICAL trust list are built on it;
+- TSA readers accept it;
+- Apple and Google Wallet support it natively;
+- it has mature NFC and BLE profiles.
+
+**California's approach is the recommended pattern: dual issuance.** One issuer key hierarchy and one set of data elements produce:
+
+- an ISO mdoc for proximity and platform wallets;
+- a W3C VC for web, business and vehicle-related use;
+- optionally, an SD-JWT VC for alignment with the EU wallet.
+
+Jurisdictions should require device retrieval only, so that verifiers never call back to the issuer.
+
+## 3. California DMV–originated open specifications
+
+The California DMV issues its licence in two forms, and both use open vocabularies that Ontario or any jurisdiction can adopt and help shape.
+
+### 3.1 W3C CCG Verifiable Driver's License (VDL) Vocabulary v2.0: the "W3C mDL"
+
+- Specification: <https://w3c-ccg.github.io/vdl-vocab/> (namespace `https://w3id.org/vdl/v2`). Repository: <https://github.com/w3c-ccg/vdl-vocab>.
+- Expresses the ISO/IEC 18013-5 mDL data elements, with the same identifiers and meanings, as a W3C VC (`Iso18013DriversLicenseCredential`).
+- The repository states: "The California DMV uses it in production for the digital driver's license in the CA DMV App." Version 2.0 was published on 25 Nov 2026.
+- It includes an AAMVA extension with CDL indicator and endorsement fields. The extension currently tracks AAMVA Guidelines v1.2; updating it to v1.6 is open work that anyone can contribute.
+- Lead editor: Manu Sporny (Digital Bazaar). Licensed under the W3C Software and Document License. Last updated 25 Nov 2026.
+
+### 3.2 COVESA Vehicle Credentials Vocabulary (VVC)
+
+- Specification: <https://covesa.github.io/vehicle-credentials-vocabulary/> (namespace `https://w3id.org/vvc`). Repository: <https://github.com/COVESA/vehicle-credentials-vocabulary>.
+- Contributed by the State of California to COVESA, the Connected Vehicle Systems Alliance, in 2026. The original repository is [stateofca/vehicle-credentials-vocabulary](https://github.com/stateofca/vehicle-credentials-vocabulary).
+- Covers `VehicleTitleCredential`, `VehicleRegistrationCredential`, `ProofOfInsuranceCredential` and `VehicleInsuranceCredential`.
+- Releases:
+  - v1rc4 added insurance fields that cover Canadian practice (`issuingBureau`, `jurisdictionValidity`, coverage limits, minimum legal coverage).
+  - v1rc5 (19 Oct 2026) aligned terminology with AAMVA and NMVTIS.
+  - v1 is staged.
+- Open issue [#1](https://github.com/COVESA/vehicle-credentials-vocabulary/issues/1) collects minimum proof-of-insurance data requirements across US states, **Canadian provinces** and the EU.
+- **Editors include Ted Guild (Geotab)** alongside Manu Sporny (Digital Bazaar). MPL-2.0 licence; semantic versioning with release candidates; published JSON-LD contexts; public issue tracker.
+- The California DMV Wallet already holds vehicle title credentials.
+
+### 3.3 Planned extensions
+
+Both are developed in the [COVESA commercial-vehicles](https://github.com/COVESA/commercial-vehicles) repository:
+
+- **Vehicle inspection credential.** See the [data requirements](vehicle-inspection-credential-data-requirements.md).
+  - A proposed `VehicleInspectionCredential` built on the VVC namespace.
+  - Requirements surveyed across the US, Canada (including Ontario DriveON and the Safety Standards Certificate, and NSC Standard 13 commercial inspections), the EU and Asia.
+  - A draft VSS overlay so that connected vehicles can produce inspection evidence automatically, including for automated vehicles.
+- **Insurance First Notice of Loss (FNOL).** See the [FNOL standards analysis](connected-vehicle-fnol-vc-standards.md).
+  - FNOL endpoint and consent terms on proof-of-insurance credentials.
+  - An in-vehicle prototype planned on the COVESA Android Automotive (AOSP) track.
+
+Regional requirements, such as Ontario licence classes, the Z air-brake endorsement, CVOR, the vehicle permit and DriveON inspections, belong in these vocabularies. The editors and the participating organizations are willing to address them. Changes are proposed through GitHub issues and pull requests and reviewed in the open.
+
+### 3.4 California DMV open-source software
+
+- [OpenCred](https://github.com/stateofca/opencred) (BSD-3-Clause): CA DMV's verifiable-credential verifier, supporting OpenID4VP and DCQL. Release 10.6.2 came out on 2 Dec 2026, and the project has 19 contributors.
+- [cadmv-dlid-verifier-sdk](https://github.com/stateofca/cadmv-dlid-verifier-sdk) (BSD-3-Clause): verification of California DL/ID cards.
+
+## 4. Open-source W3C VC implementations a vendor can leverage
+
+| Project | Steward | Licence | Language | Notes |
+|---|---|---|---|---|
+| [digitalbazaar/vc](https://github.com/digitalbazaar/vc), [data-integrity](https://github.com/digitalbazaar/data-integrity), [ecdsa-sd-2023](https://github.com/digitalbazaar/ecdsa-sd-2023-cryptosuite), [bbs-2023](https://github.com/digitalbazaar/bbs-2023-cryptosuite), [vc-bitstring-status-list](https://github.com/digitalbazaar/vc-bitstring-status-list) | Digital Bazaar (W3C specification editors) | BSD-3 | JavaScript | Reference-quality implementations of the W3C Recommendations |
+| [spruceid/ssi](https://github.com/spruceid/ssi), [SpruceKit Mobile](https://github.com/spruceid/sprucekit-mobile) | SpruceID (built the CA DMV Wallet) | Apache-2.0 | Rust, Swift, Kotlin | VC, JOSE/COSE, SD-JWT, mdoc; very active (Dec 2026) |
+| [Credo](https://github.com/openwallet-foundation/credo-ts), [ACA-Py](https://github.com/openwallet-foundation/acapy), [Bifold wallet](https://github.com/openwallet-foundation/bifold-wallet) | OpenWallet Foundation (Linux Foundation) | Apache-2.0 | TypeScript, Python | OpenID4VCI/VP, SD-JWT VC, mdoc, W3C VC |
+| [Multipaz](https://github.com/openwallet-foundation/multipaz) | OpenWallet Foundation (from Google) | Apache-2.0 | Kotlin | ISO 18013-5/-7 mdoc and the Digital Credentials API, for the mdoc side of dual issuance |
+| [walt.id identity](https://github.com/walt-id/waltid-identity) | walt.id | Apache-2.0 | Kotlin | Issuer, verifier and wallet APIs; all three formats |
+| [Veramo](https://github.com/decentralized-identity/veramo) | Decentralized Identity Foundation | Apache-2.0 | TypeScript | Modular VC/DID agent |
+| [Traction](https://github.com/bcgov/traction), [BC Wallet](https://github.com/bcgov/bc-wallet-mobile), [vc-authn-oidc](https://github.com/bcgov/vc-authn-oidc) | **Province of British Columbia** | Apache-2.0 | TypeScript, Python | A Canadian government precedent for open-source credential infrastructure |
+| [Learner Credential Wallet](https://github.com/digitalcredentials/learner-credential-wallet) | MIT Digital Credentials Consortium | MIT | TypeScript | VC wallet |
+| [Inji Wallet](https://github.com/mosip/inji-wallet) | MOSIP | MIT | TypeScript | National-scale VC wallet; OpenID4VCI |
+| [OpenCred](https://github.com/stateofca/opencred) | California DMV | BSD-3 | JavaScript | Production government verifier |
+| [VCDM 2.0 test suite](https://github.com/w3c/vc-data-model-2.0-test-suite) | W3C VC WG | W3C | JavaScript | Conformance testing for procurement acceptance |
+
+A vendor selected by a jurisdiction does not need to build credential cryptography, status lists or protocol handling from scratch. That lowers cost and risk and avoids lock-in to proprietary code. Public procurement can require conformance to the W3C test suites and the OpenID Foundation conformance tests.
+
+## 5. Recommendations for jurisdictions
+
+1. **Architect for multiple formats and multiple credentials.** Issue the mDL as an ISO mdoc to meet AAMVA and ISO requirements. Also issue it as a W3C VC using the VDL vocabulary, and use the same issuance and trust infrastructure for vehicle and business credentials. Present all of them through OpenID4VP and the Digital Credentials API.
+2. **Adopt the open, community-governed vocabularies:** VDL for the licence, VVC for vehicles. Contribute regional extensions rather than defining proprietary schemas.
+3. **Require no-phone-home verification.** Use device retrieval only, privacy-preserving status lists, and issuer keys published in a trust registry.
+4. **Separate driving privileges from identity,** so that suspensions and class changes do not revoke proof of identity.
+5. **Require conformance testing** against the W3C and OpenID Foundation test suites, and encourage vendors to build on maintained open-source components.
+
+## 6. Open items before citing externally
+
+- The VVC specification page still says "This is an experimental vocabulary." Update it with the v1 release.
+- Figures for California DMV mDL adoption differ between sources: about 1.9M provisioned (DMV pilot report, June 2026) versus more than 3.5M applications (Governor's release, July 2026). Quote one, with its source.
+- Check whether the Sep 2026 ISO announcement on sponsored free access to the 18013 and 23220 series applies, before contrasting the access terms of ISO and W3C.
+- Status of BBS (Candidate Recommendation) and SD-JWT VC (IETF Internet-Draft) as of the citation date.
+
+## Related reports in this repository
+
+- [Vehicle Verifiable Credentials explainer](vehicle-verifiable-credentials-explainer.md)
+- [Why motor vehicle agencies should adopt VVC](dmv-vvc-adoption-business-case.md)
+- [OEM VVC adoption business case](oem-vvc-adoption-business-case.md)
+- [VC automotive insurance business case](vc-automotive-insurance-business-case.md)
+- [Digital driver's licence global status](vc-driver-license-global-status-2025.md)
+- [Open-source wallets for AOSP](aosp-open-source-wallets-comparison.md)
