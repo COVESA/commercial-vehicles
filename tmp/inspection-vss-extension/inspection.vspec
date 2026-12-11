@@ -1,12 +1,14 @@
 # COVESA VSS overlay — proposed signals for vehicle inspection evidence
 # Companion to reports/vehicle-inspection-credential-data-requirements.md §11.11
-# Base: VSS 6.1. Apply with vss-tools: --overlays tmp/inspection-vss-extension/inspection.vspec
+# Base: VSS 6.1. Apply with vss-tools: vspec export <format> ... -l inspection.vspec
+# Paths are written without instance names (Axle.Wheel.Tire, Axle.Brake, Seat.Seatbelt) so
+# vss-tools instantiates them on every axle, wheel and seat (1479 leaves with VSS 6.1).
 # Status: PROPOSAL for discussion in the COVESA Commercial and Fleet Vehicle Group; not adopted.
 
 #
 # Tire tread depth — per wheel, alongside existing Tire.Pressure / RubberTemperature
 #
-Vehicle.Chassis.Axle.Row1.Wheel.Left.Tire.TreadDepth:
+Vehicle.Chassis.Axle.Wheel.Tire.TreadDepth:
   datatype: float
   type: sensor
   unit: mm
@@ -14,51 +16,51 @@ Vehicle.Chassis.Axle.Row1.Wheel.Left.Tire.TreadDepth:
   description: Minimum remaining tread depth across the main grooves.
   comment: Measured (gauge, drive-over scanner) or estimated (wheel-speed or tire-mounted-sensor model); see TreadDepthSource.
 
-Vehicle.Chassis.Axle.Row1.Wheel.Left.Tire.TreadDepthInner:
+Vehicle.Chassis.Axle.Wheel.Tire.TreadDepthInner:
   datatype: float
   type: sensor
   unit: mm
   min: 0
   description: Remaining tread depth in the innermost main groove.
 
-Vehicle.Chassis.Axle.Row1.Wheel.Left.Tire.TreadDepthCenter:
+Vehicle.Chassis.Axle.Wheel.Tire.TreadDepthCenter:
   datatype: float
   type: sensor
   unit: mm
   min: 0
   description: Remaining tread depth in the central main groove(s).
 
-Vehicle.Chassis.Axle.Row1.Wheel.Left.Tire.TreadDepthOuter:
+Vehicle.Chassis.Axle.Wheel.Tire.TreadDepthOuter:
   datatype: float
   type: sensor
   unit: mm
   min: 0
   description: Remaining tread depth in the outermost main groove.
 
-Vehicle.Chassis.Axle.Row1.Wheel.Left.Tire.IsTreadDepthLow:
+Vehicle.Chassis.Axle.Wheel.Tire.IsTreadDepthLow:
   datatype: boolean
   type: sensor
   description: True when TreadDepth is at or below the applicable legal or fleet threshold.
   comment: Threshold is jurisdiction- and axle-specific (e.g. 1.6 mm; 3.2 mm steer axle in China and US commercial vehicles).
 
-Vehicle.Chassis.Axle.Row1.Wheel.Left.Tire.TreadDepthSource:
+Vehicle.Chassis.Axle.Wheel.Tire.TreadDepthSource:
   datatype: string
   type: sensor
   allowed: ['MEASURED_GAUGE', 'MEASURED_SCANNER', 'ESTIMATED_WHEEL_SPEED', 'ESTIMATED_TIRE_SENSOR', 'UNKNOWN']
   description: Provenance of the TreadDepth value.
 
-Vehicle.Chassis.Axle.Row1.Wheel.Left.Tire.TreadDepthTimestamp:
+Vehicle.Chassis.Axle.Wheel.Tire.TreadDepthTimestamp:
   datatype: string
   type: sensor
   unit: iso8601
   description: Time at which TreadDepth was last measured or estimated.
 
-Vehicle.Chassis.Axle.Row1.Wheel.Left.Tire.Identifier:
+Vehicle.Chassis.Axle.Wheel.Tire.Identifier:
   datatype: string
   type: attribute
   description: Tire identity (DOT/TIN serial or RFID EPC) so wear history follows the tire rather than the wheel position.
 
-Vehicle.Chassis.Axle.Row1.Wheel.Left.Tire.IsRetread:
+Vehicle.Chassis.Axle.Wheel.Tire.IsRetread:
   datatype: boolean
   type: attribute
   description: True if the fitted tire is a retread.
@@ -108,11 +110,11 @@ Vehicle.Chassis.SteeringWheel.IsPowerSteeringError:
   type: sensor
   description: Power-steering system fault detected.
 
-Vehicle.Chassis.Axle.Row1.Wheel.Left.Suspension:
+Vehicle.Chassis.Axle.Wheel.Suspension:
   type: branch
   description: Suspension condition at this wheel.
 
-Vehicle.Chassis.Axle.Row1.Wheel.Left.Suspension.IsDamperDefect:
+Vehicle.Chassis.Axle.Wheel.Suspension.IsDamperDefect:
   datatype: boolean
   type: sensor
   description: Shock absorber / damper fault detected (vehicles with electronic damping or ride-height sensing).
@@ -120,18 +122,18 @@ Vehicle.Chassis.Axle.Row1.Wheel.Left.Suspension.IsDamperDefect:
 #
 # Brakes — add service-brake performance where the vehicle can measure it
 #
-Vehicle.Chassis.Axle.Row1.Brake:
+Vehicle.Chassis.Axle.Brake:
   type: branch
   description: Axle-level service brake performance (wheel-level brake signals are under Wheel.*.Brake).
 
-Vehicle.Chassis.Axle.Row1.Brake.EfficiencyRatio:
+Vehicle.Chassis.Axle.Brake.EfficiencyRatio:
   datatype: float
   type: sensor
   unit: percent
   description: Axle braking force as a percentage of axle load, as measured on a roller brake tester or estimated from deceleration and load.
   comment: EU Directive 2014/45/EU Annex I minimum service-brake efficiency thresholds apply per category.
 
-Vehicle.Chassis.Axle.Row1.Brake.ImbalanceRatio:
+Vehicle.Chassis.Axle.Brake.ImbalanceRatio:
   datatype: float
   type: sensor
   unit: percent
@@ -158,11 +160,11 @@ Vehicle.Exterior.NoiseLevel:
 #
 # Restraints
 #
-Vehicle.Cabin.Seat.Row1.DriverSide.Seatbelt:
+Vehicle.Cabin.Seat.Seatbelt:
   type: branch
   description: Seat-belt condition for this seat.
 
-Vehicle.Cabin.Seat.Row1.DriverSide.Seatbelt.IsDefect:
+Vehicle.Cabin.Seat.Seatbelt.IsDefect:
   datatype: boolean
   type: sensor
   description: Seat-belt buckle, pretensioner or retractor fault detected.
@@ -170,13 +172,13 @@ Vehicle.Cabin.Seat.Row1.DriverSide.Seatbelt.IsDefect:
 #
 # Derived / calculated signals — no direct sensor; description states the computation and how a value is assigned
 #
-Vehicle.Chassis.Axle.Row1.Wheel.Left.Tire.WearRate:
+Vehicle.Chassis.Axle.Wheel.Tire.WearRate:
   datatype: float
   type: sensor
   unit: mm
   description: Tread loss per 10,000 km, derived from successive TreadDepth values (measured or estimated) divided by TraveledDistance between them; refined by load, pressure and road-class history where available.
 
-Vehicle.Chassis.Axle.Row1.Wheel.Left.Tire.EstimatedRemainingDistance:
+Vehicle.Chassis.Axle.Wheel.Tire.EstimatedRemainingDistance:
   datatype: float
   type: sensor
   unit: km
@@ -188,7 +190,7 @@ Vehicle.Chassis.SteeringWheel.FreePlayAngle:
   unit: degrees
   description: Steering free play, derived as the SteeringWheel.Angle travelled before Axle.Row1.SteeringAngle begins to respond, measured over slow steering reversals at standstill or low speed. Exceeding the jurisdiction's limit (typically 10-30 degrees depending on vehicle class) indicates linkage wear; equivalent to the inspector's manual play check.
 
-Vehicle.Chassis.Axle.Row1.Wheel.Left.Suspension.DampingRatio:
+Vehicle.Chassis.Axle.Wheel.Suspension.DampingRatio:
   datatype: float
   type: sensor
   unit: percent
