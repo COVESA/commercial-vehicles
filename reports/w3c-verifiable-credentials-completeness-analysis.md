@@ -13,7 +13,7 @@
   - built-in internationalization;
   - royalty-free licensing under the W3C Patent Policy;
   - a choice of wallets and vendors.
-- **VC and ISO mdoc work together.** The California DMV issues its digital driver's licence both as an ISO mdoc and as a W3C VC. It uses W3C VCs for vehicle credentials as well. A credential-format-neutral architecture lets a jurisdiction meet AAMVA and ISO requirements for proximity identity checks, and use VCs for the wider set of driver, vehicle and business credentials.
+- **VC and ISO mdoc work together.** The California DMV issues its digital driver's licence both as an ISO mdoc and as a W3C VC. Since late 2025 it has also printed a W3C VC barcode on new physical licences and ID cards. It uses W3C VCs for vehicle credentials as well. A credential-format-neutral architecture lets a jurisdiction meet AAMVA and ISO requirements for proximity identity checks, and use VCs for the wider set of driver, vehicle and business credentials.
 - **The open vocabularies are in production and actively maintained.** They are the COVESA Vehicle Credentials Vocabulary (VVC) and the W3C CCG Verifiable Driver's License (VDL) vocabulary. Work on inspection and insurance First Notice of Loss (FNOL) credentials is under way. Mature open-source implementations exist, including the California DMV's own verifier.
 
 ## 1. The W3C VC specification family
@@ -33,7 +33,7 @@
 
 Non-normative guides: the [Verifiable Credentials Overview](https://www.w3.org/TR/vc-overview/) (v1.0 Group Note, 30 Jul 2026; v1.1 published 16 Sep 2026) maps the whole family, and [Verifiable Credentials Use Cases](https://www.w3.org/TR/vc-use-cases/) (Group Note, 9 Dec 2026) lists the requirements it serves.
 
-Announcement: [The Verifiable Credentials 2.0 family of specifications is now a W3C Recommendation](https://www.w3.org/news/2025/the-verifiable-credentials-2-0-family-of-specifications-is-now-a-w3c-recommendation/) (W3C, 15 May 2025).
+Announcement: [The Verifiable Credentials 2.0 family of specifications is now a W3C Recommendation](https://www.w3.org/news/2025/the-verifiable-credentials-2-0-family-of-specifications-is-now-a-w3c-recommendation/) (W3C, 15 May 2025). The accompanying [press release](https://www.w3.org/press-releases/2025/verifiable-credentials-2-0/) includes testimonials from W3C Members that implement the specifications.
 
 ### 1.2 Companion specifications from other bodies that complete the stack
 
@@ -56,7 +56,10 @@ OpenID4VCI and OpenID4VP carry **all three** major formats: W3C VC, IETF SD-JWT 
 | [VCALM 1.0](https://www.w3.org/TR/vcalm-1.0/) (successor to the VC API) | Working Draft | HTTP APIs for issue, verify and exchange; OpenID4VCI and OpenID4VP are the Final alternatives |
 | [Recognized Entities v1.0](https://www.w3.org/TR/vc-recognized-entities-1.0/) | Working Draft, 9 Dec 2026. Its status section calls it experimental and not yet fit for production. A move to Candidate Recommendation has been proposed (not verified). | Links an issuer or credential to a credential from another organization that recognizes it, for example a conformity body linked to its national accreditation. Designed to interoperate with X.509 certificate authority lists and ETSI Trust Service Lists. A threat model is in development alongside it. |
 | [Verifiable Credentials Data Model v2.1](https://www.w3.org/TR/vc-data-model-2.1/) | Working Draft, 29 Nov 2026 | Minor revision of v2.0, planned for completion in 2027 (stated in the W3C submission to ISO/IEC JTC 1). v2.0 remains the Recommendation. |
-| [VC Render Method](https://www.w3.org/TR/vc-render-method/), [Confidence Method](https://www.w3.org/TR/vc-confidence-method/), [VC Barcodes](https://www.w3.org/TR/vc-barcodes-1.0/), Quantum-Resistant Cryptosuites | Working Drafts | Display, holder binding, bridges to physical cards (PDF417 and MRZ), post-quantum agility |
+| [VC Barcodes 1.0](https://www.w3.org/TR/vc-barcodes-1.0/) | Recommendation track, with a published [threat model](https://w3c.github.io/vc-barcodes/threat-model/) | Secures physical documents such as driver's licences by placing a signed VC in the card's barcode (PDF417 and MRZ), revocable through Bitstring Status List. The California DMV has printed it on new licences and ID cards since late 2025 ([W3C, 7 Oct 2026](https://www.w3.org/press-releases/2026/data-breaches-identity-theft-and-revocation-a-real-world-case-study-on-why-w3c-is-developing-verifiable-credential-barcodes/)). |
+| [VC Forgery Defense 1.0](https://www.w3.org/TR/vc-forgery-defense-1.0/) | In development (exact status not verified) | Hardens verifiable credentials against quantum attacks and issuer key compromise |
+| Bitstring Status List v1.1 | In development | Revision of the v1.0 Recommendation |
+| [VC Render Method](https://www.w3.org/TR/vc-render-method/), [Confidence Method](https://www.w3.org/TR/vc-confidence-method/), Quantum-Resistant Cryptosuites | Working Drafts | Display, holder binding, post-quantum agility |
 
 **Conclusion.** Every layer a production deployment needs is final today. That covers the data model, signatures (Data Integrity or JOSE/COSE), selective disclosure (ECDSA-SD or SD-JWT), status and revocation, issuer identifiers, and issuance and presentation protocols (OpenID4VCI and OpenID4VP). The in-progress items add capabilities, such as BBS unlinkability and post-quantum suites. None of them is a prerequisite.
 
@@ -79,6 +82,7 @@ OpenID4VCI and OpenID4VP carry **all three** major formats: W3C VC, IETF SD-JWT 
 | "VC doesn't scale because it phones home." | It does not. Issuer keys, status lists and linked resources such as JSON-LD context files are fetched occasionally, then cached. After that any number of credentials verify locally. |
 | "JSON-LD makes VC insecure." | Digests of externally linked resources can be included in the credential, so changed resources are detectable. The specification publishes hashes of the core context files, and the same practice is encouraged for other vocabularies. |
 | "VC has no way to discover anything about the issuer." | The Recognized Entities specification (section 1.3) links an issuer or credential to another organization's credential that recognizes it, and is designed to interoperate with X.509 CA lists and ETSI Trust Service Lists. It is still a Working Draft. Issuer keys can be discovered today through the finished Controlled Identifiers and DID specifications, web PKI or a jurisdictional trust registry. |
+| "A digitally signed credential or barcode cannot be misused." | A signature proves the data is genuine, not that the person presenting it is entitled to it. Signed barcodes and document images can be copied, and a copy passes signature checks. In September 2026, scans of about 160 million US and Canadian driver's licences were reportedly offered for sale after an identity-verification service was compromised. The defence is issuer-controlled revocation: once a document is known to be compromised, a status check through Bitstring Status List makes every later verification fail ([W3C, 7 Oct 2026](https://www.w3.org/press-releases/2026/data-breaches-identity-theft-and-revocation-a-real-world-case-study-on-why-w3c-is-developing-verifiable-credential-barcodes/)). |
 | "JSON-LD is too heavy." | It is a fair point for some pipelines. W3C also standardizes JOSE/COSE securing, which needs no canonicalization, and CBOR-LD for compact barcodes. |
 
 ### 1.6 Adoption beyond California and ISO submission
@@ -87,8 +91,8 @@ OpenID4VCI and OpenID4VP carry **all three** major formats: W3C VC, IETF SD-JWT 
 - The report cites these deployments. They are self-reported by W3C and the deployers and were **not independently verified**:
   - California DMV: driver's licences as both mdoc and W3C VC; vehicle titles issued only as W3C VC.
   - MOSIP: about 180 million users of W3C VC for national identity.
-  - Connexus and the National Association of Convenience Stores (NACS): several deployments, including TruAge.
-  - GS1: being brought into production to verify identifiers of products, medicines, shipments, locations and businesses ([GS1 VC vocabulary](https://ref.gs1.org/gs1/vc/)).
+  - Conexxus and the National Association of Convenience Stores (NACS): several deployments, including TruAge.
+  - GS1: being brought into production to verify identifiers of products, medicines, shipments, locations and businesses ([GS1 VC vocabulary](https://ref.gs1.org/gs1/vc/)). In May 2025, after a number of pilots, GS1 described its implementation as cautious for now, in anticipation of a larger rollout.
   - [UN Transparency Protocol](https://untp.unece.org/docs/specification/) for product verification and Digital Product Passports.
   - Government of Brazil: rollout under way for a farmers' payment system.
   - California Career Passport: names W3C VCDM 2.0 and Open Badges 3.0 as preferred standards.
@@ -116,6 +120,7 @@ OpenID4VCI and OpenID4VP carry **all three** major formats: W3C VC, IETF SD-JWT 
 - That matters in Ontario: since 1 July 2025, FIPPA, as amended by Bill 194, requires a privacy impact assessment before personal information is collected.
 - Revocation through [Bitstring Status List](https://www.w3.org/TR/vc-bitstring-status-list/) uses herd privacy: a verifier downloads a list covering many credentials, not one record. Its residual risks are documented openly (see [issue #146](https://github.com/w3c/vc-bitstring-status-list/issues/146)).
 - Verification works **offline** with cached issuer keys and status lists. That suits roadside checks, remote work sites and northern routes.
+- **Revocation freshness is a deployment choice.** The issuer can revoke a credential in real time, but an offline verifier only sees the revocation once it refreshes its cached status list. The refresh interval therefore sets the worst-case staleness at an offline check. A jurisdiction should set a maximum cache age for verifiers, shorter for high-risk checks.
 - Issuer keys can be discovered through web PKI, DIDs or a jurisdictional trust registry. No central ledger and no single vendor sits in the verification path.
 - Canada's [DIACC Pan-Canadian Trust Framework, Trust Registries](https://diacc.ca/wp-content/uploads/2024/10/PCTF-Trust-Registries_Final-Rec-V1.0_Compressed_ENG.pdf) uses the same issuer–holder–verifier model.
 
@@ -146,17 +151,18 @@ mdoc is the right format for in-person identity checks today, because:
 - Apple and Google Wallet support it natively;
 - it has mature NFC and BLE profiles.
 
-**California's approach is the recommended pattern: dual issuance.** One issuer key hierarchy and one set of data elements produce:
+**California's approach is the recommended pattern: multi-format issuance.** One issuer key hierarchy and one set of data elements produce:
 
 - an ISO mdoc for proximity and platform wallets;
 - a W3C VC for web, business and vehicle-related use;
+- a W3C VC barcode on the physical card, revocable through the same status mechanism;
 - optionally, an SD-JWT VC for alignment with the EU wallet.
 
 Jurisdictions should require device retrieval only, so that verifiers never call back to the issuer.
 
 ## 3. California DMV–originated open specifications
 
-The California DMV issues its licence in two forms, and both use open vocabularies that Ontario or any jurisdiction can adopt and help shape.
+The California DMV issues its digital licence in two forms, and both use open vocabularies that Ontario or any jurisdiction can adopt and help shape. Since late 2025 it has also secured new physical licences and ID cards with a W3C VC barcode (section 1.3).
 
 ### 3.1 W3C CCG Verifiable Driver's License (VDL) Vocabulary v2.0: the "W3C mDL"
 
@@ -223,6 +229,7 @@ A vendor selected by a jurisdiction does not need to build credential cryptograp
 3. **Require no-phone-home verification.** Use device retrieval only, privacy-preserving status lists, and issuer keys published in a trust registry.
 4. **Separate driving privileges from identity,** so that suspensions and class changes do not revoke proof of identity.
 5. **Require conformance testing** against the W3C and OpenID Foundation test suites, and encourage vendors to build on maintained open-source components.
+6. **Secure the physical card too.** Print a W3C VC barcode on the physical licence, tied to the same status list as the mDL. Then one revocation invalidates both the card and the mDL when a document is compromised.
 
 ## 6. Open items before citing externally
 
@@ -232,6 +239,9 @@ A vendor selected by a jurisdiction does not need to build credential cryptograp
 - The ISO/IEC JTC 1 PAS submission of VCDM 2.0 (section 1.6): confirm ballot status before citing it.
 - Recognized Entities: confirm whether it has moved beyond the 9 Dec 2026 Working Draft. The adoption figures in section 1.6 come from the W3C submission document and need independent sources before external use.
 - Status of BBS (Candidate Recommendation) and SD-JWT VC (IETF Internet-Draft) as of the citation date.
+- Confirm the current maturity of VC Barcodes, VC Forgery Defense and Bitstring Status List v1.1 (section 1.3).
+- The September 2026 breach of about 160 million licence scans (section 1.5) is based on initial reporting as summarized by W3C. Check for later reporting before citing figures or the source of the breach.
+- GS1 status (section 1.6): use "being brought into production" only if the JTC 1 submission or a newer GS1 source says so; the May 2025 release describes cautious implementation after pilots.
 
 ## Related reports in this repository
 
