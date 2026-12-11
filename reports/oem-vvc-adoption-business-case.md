@@ -96,7 +96,7 @@ These become line items in fleet procurement. A vehicle that produces them nativ
 
 **Problem.** The vehicle does not know who is driving, so personalisation, access control, car-sharing, rental hand-over and fleet assignment rely on key fobs, PINs and app accounts.
 
-**With a digital driver's licence verified by the vehicle:** licence class, validity and age can be confirmed at ignition or hand-over without the vehicle storing personal data; a rental or car-share can bind the trip to a verified driver; a fleet can enforce that only drivers with the right class and endorsements operate a given vehicle. The W3C [Verifiable Driver's License vocabulary](https://w3c-ccg.github.io/vdl-vocab/) gives the licence a VC form that works alongside VVC. See the [global status report](vc-driver-license-global-status-2025.md).
+**With a digital driver's licence verified by the vehicle:** licence class, validity and age can be confirmed at ignition or hand-over without the vehicle storing personal data; a rental or car-share can bind the trip to a verified driver; a fleet can enforce that only drivers with the right class and endorsements operate a given vehicle. The W3C [Verifiable Driver's License vocabulary](https://w3c-ccg.github.io/vdl-vocab/) gives the licence a W3C VC form, using the ISO/IEC 18013-5 data elements and in production in the CA DMV App, that works alongside VVC. See the [global status report](vc-driver-license-global-status-2025.md).
 
 ### 3.7 In-Vehicle Payments and Charging
 

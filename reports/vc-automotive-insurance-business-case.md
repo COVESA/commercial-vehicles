@@ -40,7 +40,7 @@ Each credential comes from the party that is authoritative for it. Credentials r
 | Vehicle Registration | DMV / registration authority | This vehicle (VIN, plate) is registered, and to whom | In VVC v1.0; CA DMV programme |
 | Vehicle Title | DMV | Ownership, liens, brand (e.g. salvage) | In VVC v1.0 |
 | **Proof of Insurance (POI)** | Insurer | This vehicle is covered by this policy, these limits, these dates, in these jurisdictions | In VVC v1.0 (`ProofOfInsuranceCredential`) |
-| Driver's licence (mDL / VC) | DMV | Identity and driving privileges of the person | ISO/IEC 18013-5 in production; W3C CCG [Verifiable Driver's License vocabulary](https://w3c-ccg.github.io/vdl-vocab/) |
+| Driver's licence (mDL / VC) | DMV | Identity and driving privileges of the person | ISO/IEC 18013-5 in production; W3C VC form using the W3C CCG [Verifiable Driver's License vocabulary](https://w3c-ccg.github.io/vdl-vocab/) in production in the CA DMV App |
 | FNOL submission | Vehicle / policyholder | An incident occurred, with signed vehicle evidence | Proposed (`fnolEndpoint` on the POI, FNOL submission profile) |
 | Other incident and claim reports (theft, police, repair, towing, total loss, etc.) | Vehicle, owner, police, repairer, other claim parties | The specific facts each party is authoritative for | Proposed; theft data model complete in COVESA S2DM |
 | Vehicle inspection | Inspector, service shop, or the vehicle itself | Roadworthiness and maintenance state | Proposed |

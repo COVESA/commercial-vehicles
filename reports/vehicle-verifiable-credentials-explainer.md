@@ -53,7 +53,7 @@ The Expert Group has documented requirements for, and is proposing, the followin
 
 ## 4. The digital driver's license
 
-The driver side is further along than the vehicle side. **Mobile driver's licences (mDLs)** based on ISO/IEC 18013-5 are issued in more than twenty US states, and California reported more than 3.5 million applications by mid-2026. The EU Digital Identity Wallet requires wallets to support both ISO mdoc and IETF SD-JWT VC formats, with W3C VC optional. The W3C Credentials Community Group's [Verifiable Driver's License vocabulary](https://w3c-ccg.github.io/vdl-vocab/) expresses the same licence attributes as a W3C VC, so a driver credential can sit alongside vehicle credentials in the same wallet and be verified in the same flow. The Expert Group tracks this in its [global status report](vc-driver-license-global-status-2025.md).
+The driver side is further along than the vehicle side. **Mobile driver's licences (mDLs)** based on ISO/IEC 18013-5 are issued in more than twenty US states, and California reported more than 3.5 million applications by mid-2026. The EU Digital Identity Wallet requires wallets to support both ISO mdoc and IETF SD-JWT VC formats, with W3C VC optional. The W3C Credentials Community Group's [Verifiable Driver's License vocabulary](https://w3c-ccg.github.io/vdl-vocab/) expresses the same ISO/IEC 18013-5 licence data elements as a W3C VC, and the California DMV uses it in production in the CA DMV App, so a driver credential can sit alongside vehicle credentials in the same wallet and be verified in the same flow. The Expert Group tracks this in its [global status report](vc-driver-license-global-status-2025.md).
 
 Why that matters for vehicles and fleets:
 
@@ -125,7 +125,7 @@ COVESA defines the **vehicle-side vocabulary and evidence packaging**: VVC terms
 | FNOL endpoint and consent terms | Proposed; builds on a first-responder crash report demonstrated by industry partners; in-vehicle prototype planned on the COVESA AOSP track |
 | Incident credentials | Theft model complete in S2DM; crash and unsafe-driving in progress |
 | In-vehicle wallet | Proposal before the COVESA AOSP App Framework group |
-| Digital driver's licence | Live at scale as mDL; W3C VC form available; fleet inbound verification under discussion |
+| Digital driver's licence | Live at scale as mDL; W3C VC form in production in the CA DMV App (Verifiable Driver's License vocabulary v2.0); fleet inbound verification under discussion |
 | Agency adoption | CA DMV issues mDLs and vehicle title credentials into its own wallet and publishes an open-source verifier ([OpenCred](https://www.dmv.ca.gov/portal/ca-dmv-wallet/mdl-for-business/)); outreach to other North American and international jurisdictions is under way. No agency has announced adoption of the COVESA extensions. |
 
 ## 10. How to take part

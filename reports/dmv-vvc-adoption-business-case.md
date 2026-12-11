@@ -165,7 +165,7 @@ Today every party that relies on a licence or vehicle document copies it, and th
 | Proof of Insurance credential | Defined in VVC; being discussed with one or more jurisdictions; no public adoption announced |
 | Inspection credential | Proposed; data requirements across US, Canada, EU, Japan, Korea, China and India documented; not yet in VVC |
 | FNOL and incident credentials | FNOL profile proposed (`fnolEndpoint` on POI); S2DM theft model complete, accident and unsafe-driving models in progress |
-| Mobile driver's licences | 21 US states plus Puerto Rico issue mDLs; W3C CCG VDL vocabulary available |
+| Mobile driver's licences | 21 US states plus Puerto Rico issue mDLs; the W3C CCG Verifiable Driver's License vocabulary (v2.0) expresses the same ISO 18013-5 data elements as a W3C VC and is in production in the CA DMV App |
 | Permits, placards, business licences | Candidate credentials; not yet defined in VVC |
 
 ---

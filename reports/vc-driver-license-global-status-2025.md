@@ -1,8 +1,8 @@
 # W3C Verifiable Credentials for Individual Identity and Driver's Licenses — Global Status (2025–2026)
 
-*Updated September 2026. Facts verified against primary sources where available; see Unverified Claims at the end.*
+*Updated September 2026; Verifiable Driver's License vocabulary and EUDI format wording updated November 2026. Facts verified against primary sources where available; see Unverified Claims at the end.*
 
-> **Note on standards overlap:** Two credential formats dominate digital driver's license (mDL) deployments: **ISO/IEC 18013-5** (mdoc, proximity presentation) and **W3C Verifiable Credentials Data Model** (JSON-LD/JWT, online presentation). These converge in practice — ISO/IEC TS 18013-7 (online mdoc presentation; first edition October 2024, second edition May 2025 adding the W3C Digital Credentials API as a normative transport) is being paired with W3C VC semantics in wallet architectures, and the EUDI Wallet mandate explicitly supports both formats. Where a deployment uses either or both, it is included here.
+> **Note on standards overlap:** Two credential formats dominate digital driver's license (mDL) deployments: **ISO/IEC 18013-5** (mdoc, proximity presentation) and **W3C Verifiable Credentials Data Model** (JSON-LD/JWT, online presentation). These converge in practice — ISO/IEC TS 18013-7 (online mdoc presentation; first edition October 2024, second edition May 2025 adding the W3C Digital Credentials API as a normative transport) is being paired with W3C VC semantics in wallet architectures, and the EUDI Wallet mandates ISO mdoc and IETF SD-JWT VC, with W3C VC optional. Where a deployment uses either or both, it is included here.
 
 ---
 
@@ -24,7 +24,7 @@ The [W3C press release](https://www.w3.org/press-releases/2025/verifiable-creden
 
 ## W3C VC vs. ISO 18013-5 (mDL/mdoc) — Comparison
 
-These two standards emerged from different communities with different primary use cases. They are complementary rather than competing, and major deployments (notably the EUDI Wallet) mandate support for both.
+These two standards emerged from different communities with different primary use cases. They are complementary rather than competing. The EUDI Wallet mandates ISO mdoc alongside IETF SD-JWT VC, and the California DMV issues the licence both as an ISO mdoc and, in the CA DMV App, as a W3C VC.
 
 ### Origins and Design Philosophy
 
@@ -136,10 +136,15 @@ The [W3C Digital Credentials API](https://www.w3.org/blog/2025/w3c-digital-crede
 
 #### 3. W3C CCG Verifiable Driver's License Vocabulary
 
-The W3C Credentials Community Group publishes the [Verifiable Driver's License (VDL) Vocabulary](https://w3c-ccg.github.io/vdl-vocab/), an experimental specification that maps W3C VC JSON-LD terms to the ISO 18013 mDL data model. A verifier that understands the VDL vocabulary can consume a W3C VC containing mDL-equivalent attributes. This is the semantic bridge — allowing a W3C VC to carry the same claims as an mdoc in an interoperable, human-readable, extensible format.
+The W3C Credentials Community Group publishes the [Verifiable Driver's License (VDL) Vocabulary v2.0](https://w3c-ccg.github.io/vdl-vocab/), edited by Manu Sporny (Digital Bazaar) and Timothée Haudebourg (Spruce Systems). The vocabulary uses the data element names and meanings of the ISO/IEC 18013-5 mDL data model and expresses them as a W3C Verifiable Credential. A verifier that understands the vocabulary can consume a W3C VC carrying the same claims as an mdoc.
+
+- **Relationship to ISO/IEC 18013-5.** The core properties use the data element identifiers of the ISO `org.iso.18013.5.1` namespace, such as `family_name` and `birth_date`, with the same meanings. The vocabulary does not replace the mdoc format, which defines how mDL data is sent and secured. It expresses the same data elements in a W3C VC, which a VC securing mechanism then protects. Some value encodings differ from the mdoc encodings: dates are `xsd:dateTime`, portraits are URLs such as `data:` URLs, age attestations are defined only for 18, 21, 25, 62 and 65, and the `biometric_template_xx` elements are not defined.
+- **AAMVA.** A companion AAMVA vocabulary (`https://w3id.org/vdl/aamva/v1`) covers the data element set of **version 1.2** of the AAMVA mDL Implementation Guidelines (22 November 2022). Jurisdictions requiring a later guidelines version should check for data elements added since.
+- **Production use.** The California DMV uses the vocabulary to express the digital driver's licence in the CA DMV App, and the open-source CA DMV [OpenCred](https://github.com/stateofca/opencred) verifier accepts credentials of type `Iso18013DriversLicenseCredential`.
 
 **Resource:**
-- [W3C CCG — Verifiable Driver's License Vocabulary v0.1](https://w3c-ccg.github.io/vdl-vocab/)
+- [W3C CCG — Verifiable Driver's License Vocabulary v2.0](https://w3c-ccg.github.io/vdl-vocab/) · [GitHub repository](https://github.com/w3c-ccg/vdl-vocab)
+- [CA DMV — mDL for Technology Developers (OpenCred)](https://www.dmv.ca.gov/portal/ca-dmv-wallet/mdl-for-technology-developers/)
 - [Identity Woman — Where the W3C Verifiable Credentials meets the ISO 18013-5 Mobile Driving License](https://medium.com/@identitywoman-in-business/where-the-w3c-verifiable-credentials-meets-the-iso-18013-5-mobile-driving-license-2b0a6c992920)
 
 #### 4. EUDI Wallet Architecture (Dual-Format Mandate)
@@ -242,7 +247,7 @@ As of September 2026, **21 US states plus Puerto Rico** have [TSA-accepted mDL p
 Platform wallets: Apple Wallet holds state IDs for 16 states plus Puerto Rico (Virginia added August 2026, Oklahoma September 2026), Google Wallet for 11 states plus Puerto Rico, and Samsung Wallet for about nine states (California added April 2026). In June 2026 TSA and Google launched [TSA PreCheck Touchless ID via Google Wallet](https://www.tsa.gov/news/press/releases/2026/06/24/tsa-google-wallet-launch-new-tsa-precheck-touchless-id-opt) at 65 airports.
 
 Selected enrollment figures:
-- **California**: more than [3.5 million applications](https://www.gov.ca.gov/2026/07/13/governor-newsom-signs-dmv-modernization-law-expands-mobile-drivers-license-access-for-millions-of-californians/) by July 2026, now leading nationally. SB 169 (signed 13 July 2026) raised the pilot cap from 15% to 60% of licensed drivers.
+- **California**: more than [3.5 million applications](https://www.gov.ca.gov/2026/07/13/governor-newsom-signs-dmv-modernization-law-expands-mobile-drivers-license-access-for-millions-of-californians/) by July 2026, now leading nationally. SB 169 (signed 13 July 2026) raised the pilot cap from 15% to 60% of licensed drivers. In the CA DMV App the licence is also expressed as a W3C VC using the [Verifiable Driver's License Vocabulary](https://w3c-ccg.github.io/vdl-vocab/), verifiable with CA DMV's open-source OpenCred.
 - **Louisiana**: ~1.8 million LA Wallet users (last public figure, May 2024)
 - **Arizona**: ~23% of licensed drivers (about 1.1 million) hold an mDL
 - **Georgia**: >800,000 downloads (GA DDS)
