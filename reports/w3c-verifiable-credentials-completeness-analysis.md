@@ -31,6 +31,8 @@
 | Identifiers and keys | [Controlled Identifiers v1.0](https://www.w3.org/TR/cid-1.0/) | Recommendation, 15 May 2025 |
 | Identifiers | [Decentralized Identifiers (DID) v1.0](https://www.w3.org/TR/did-core/) | Recommendation, 19 Jul 2022 |
 
+VC Data Integrity and the EdDSA and ECDSA cryptosuites are due for a quick republication in response to recent developments in cryptography. The republication moves their cryptographic algorithms to safer choices without touching the data model or the other Recommendations (section 1.4).
+
 Non-normative guides: the [Verifiable Credentials Overview](https://www.w3.org/TR/vc-overview/) (v1.0 Group Note, 30 Jul 2026; v1.1 published 16 Sep 2026) maps the whole family, and [Verifiable Credentials Use Cases](https://www.w3.org/TR/vc-use-cases/) (Group Note, 9 Dec 2026) lists the requirements it serves.
 
 Announcement: [The Verifiable Credentials 2.0 family of specifications is now a W3C Recommendation](https://www.w3.org/news/2025/the-verifiable-credentials-2-0-family-of-specifications-is-now-a-w3c-recommendation/) (W3C, 15 May 2025). The accompanying [press release](https://www.w3.org/press-releases/2025/verifiable-credentials-2-0/) includes testimonials from W3C Members that implement the specifications.
@@ -41,10 +43,11 @@ Announcement: [The Verifiable Credentials 2.0 family of specifications is now a 
 |---|---|---|
 | Issuance protocol | [OpenID for Verifiable Credential Issuance 1.0](https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html) | OpenID Foundation Final, 16 Sep 2025 |
 | Presentation protocol | [OpenID for Verifiable Presentations 1.0](https://openid.net/specs/openid-4-verifiable-presentations-1_0-final.html) | OpenID Foundation Final, Jul 2025 |
-| Selective disclosure for JWT | [IETF RFC 9901, SD-JWT](https://www.rfc-editor.org/info/rfc9901) | Proposed Standard, Nov 2025 |
 | Browser and OS wallet API | [W3C Digital Credentials API](https://www.w3.org/TR/digital-credentials/) | Working Draft (Dec 2026), shipping in Chrome |
 
 OpenID4VCI and OpenID4VP carry **all three** major formats: W3C VC, IETF SD-JWT VC and ISO mdoc. The Digital Credentials API is format-agnostic. The protocol layer is therefore shared, and the choice of credential format is not a lock-in decision.
+
+**IETF SD-JWT is not a companion specification.** [SD-JWT (RFC 9901)](https://www.rfc-editor.org/info/rfc9901) and the SD-JWT VC credential format built on it were developed at the IETF as a separate approach. They compete with the W3C [Securing VCs using JOSE and COSE](https://www.w3.org/TR/vc-jose-cose/) Recommendation rather than completing it. SD-JWT VC is treated as an alternative format in section 2.
 
 ### 1.3 In progress (stated openly)
 
@@ -53,20 +56,22 @@ OpenID4VCI and OpenID4VP carry **all three** major formats: W3C VC, IETF SD-JWT 
 | [Data Integrity BBS Cryptosuites](https://www.w3.org/TR/vc-di-bbs/) | Candidate Recommendation Draft, 10 Sep 2026 (last CR Snapshot 4 Apr 2024) | Unlinkable selective disclosure. Depends on IETF BBS signature drafts. BLS12-381 is not yet a NIST-approved curve. |
 | [VC JSON Schema](https://www.w3.org/TR/vc-json-schema/) | Candidate Recommendation | Structural validation |
 | [DID Resolution](https://www.w3.org/TR/did-resolution/), [DID 1.1](https://www.w3.org/TR/did-1.1/) | Candidate Recommendation | Not needed when issuer keys are published over HTTPS or in a trust registry |
-| [VCALM 1.0](https://www.w3.org/TR/vcalm-1.0/) (successor to the VC API) | Working Draft | HTTP APIs for issue, verify and exchange; OpenID4VCI and OpenID4VP are the Final alternatives |
-| [Recognized Entities v1.0](https://www.w3.org/TR/vc-recognized-entities-1.0/) | Working Draft, 9 Dec 2026. Its status section calls it experimental and not yet fit for production. A move to Candidate Recommendation has been proposed (not verified). | Links an issuer or credential to a credential from another organization that recognizes it, for example a conformity body linked to its national accreditation. Designed to interoperate with X.509 certificate authority lists and ETSI Trust Service Lists. A threat model is in development alongside it. |
+| [VCALM 1.0](https://www.w3.org/TR/vcalm-1.0/) | Working Draft | HTTP APIs for issue, verify and exchange. It complements, rather than replaces, the earlier VC API work. OpenID4VCI and OpenID4VP are the Final alternatives for issuance and presentation. |
+| [Recognized Entities v1.0](https://www.w3.org/TR/vc-recognized-entities-1.0/) | Working Draft, 9 Dec 2026. Transition to Candidate Recommendation approved; CR publication expected in the second half of December 2026. | Links an issuer or credential to a credential from another organization that recognizes it, for example a conformity body linked to its national accreditation. Designed to interoperate with X.509 certificate authority lists and ETSI Trust Service Lists. A threat model is in development alongside it. |
 | [Verifiable Credentials Data Model v2.1](https://www.w3.org/TR/vc-data-model-2.1/) | Working Draft, 29 Nov 2026 | Minor revision of v2.0, planned for completion in 2027 (stated in the W3C submission to ISO/IEC JTC 1). v2.0 remains the Recommendation. |
 | [VC Barcodes 1.0](https://www.w3.org/TR/vc-barcodes-1.0/) | Recommendation track, with a published [threat model](https://w3c.github.io/vc-barcodes/threat-model/) | Secures physical documents such as driver's licences by placing a signed VC in the card's barcode (PDF417 and MRZ), revocable through Bitstring Status List. The California DMV has printed it on new licences and ID cards since late 2025 ([W3C, 7 Oct 2026](https://www.w3.org/press-releases/2026/data-breaches-identity-theft-and-revocation-a-real-world-case-study-on-why-w3c-is-developing-verifiable-credential-barcodes/)). |
-| [VC Forgery Defense 1.0](https://www.w3.org/TR/vc-forgery-defense-1.0/) | In development (exact status not verified) | Hardens verifiable credentials against quantum attacks and issuer key compromise |
+| [VC Forgery Defense 1.0](https://www.w3.org/TR/vc-forgery-defense-1.0/) | Working Draft | An essential building block. Issuers publish lists of compact witnesses for the credentials they actually issued, so a verifier can detect a credential forged with a stolen issuer key or, in future, with a quantum computer. The witness list is itself a verifiable credential and can be secured with a post-quantum cryptosuite. |
 | Bitstring Status List v1.1 | In development | Revision of the v1.0 Recommendation |
-| [VC Render Method](https://www.w3.org/TR/vc-render-method/), [Confidence Method](https://www.w3.org/TR/vc-confidence-method/), Quantum-Resistant Cryptosuites | Working Drafts | Display, holder binding, post-quantum agility |
+| [Quantum-Resistant Cryptosuites v1.0](https://www.w3.org/TR/vc-di-quantum-resistant-1.0/) | First Public Working Draft, 16 Jun 2026 | Data Integrity cryptosuites using post-quantum signature algorithms such as ML-DSA |
+| [VC Render Method](https://www.w3.org/TR/vc-render-method/) | Working Draft | How a credential is displayed to people, for example in a wallet or on paper |
+| [VC Confidence Method](https://www.w3.org/TR/vc-confidence-method/) | Working Draft | How a verifier gains confidence in the holder or subject, for example holder binding |
 
 **Conclusion.** Every layer a production deployment needs is final today. That covers the data model, signatures (Data Integrity or JOSE/COSE), selective disclosure (ECDSA-SD or SD-JWT), status and revocation, issuer identifiers, and issuance and presentation protocols (OpenID4VCI and OpenID4VP). The in-progress items add capabilities, such as BBS unlinkability and post-quantum suites. None of them is a prerequisite.
 
 ### 1.4 Why the modular approach is a strength
 
 - **Independent maturity.** Under the W3C Process, a finished layer is not held back by one still being designed. The 15 May 2025 publication shows this: seven specifications reached Recommendation together, while BBS continued on its own track.
-- **Crypto-agility.** New cryptosuites, including post-quantum ones, slot in without changing the data model or the credentials vocabulary. A monolithic specification has to be reopened as a whole to change its cryptography.
+- **Crypto-agility.** New cryptosuites, including post-quantum ones, slot in without changing the data model or the credentials vocabulary. A monolithic specification has to be reopened as a whole to change its cryptography. The planned republication of Data Integrity and the EdDSA and ECDSA cryptosuites (section 1.1) shows this in practice: the algorithms move to safer choices while every other Recommendation stays unchanged.
 - **Choice of securing mechanism.** Deployers can use Data Integrity (JSON-LD, and selective disclosure through ECDSA-SD or BBS) or JOSE/COSE (JWT and SD-JWT tooling). Both are Recommendations.
 - **Separate governance of vocabularies.** Communities extend the data model with their own vocabularies, such as VDL for driver's licences and VVC for vehicles. They need no new W3C or ISO work item.
 - **Interoperability is tested.** The [VCDM 2.0 interoperability report](https://w3c.github.io/vc-data-model-2.0-test-suite/) (Dec 2026) lists 11 implementers. Each cryptosuite and the status list have their own W3C test suites.
@@ -121,6 +126,7 @@ OpenID4VCI and OpenID4VP carry **all three** major formats: W3C VC, IETF SD-JWT 
 - Revocation through [Bitstring Status List](https://www.w3.org/TR/vc-bitstring-status-list/) uses herd privacy: a verifier downloads a list covering many credentials, not one record. Its residual risks are documented openly (see [issue #146](https://github.com/w3c/vc-bitstring-status-list/issues/146)).
 - Verification works **offline** with cached issuer keys and status lists. That suits roadside checks, remote work sites and northern routes.
 - **Revocation freshness is a deployment choice.** The issuer can revoke a credential in real time, but an offline verifier only sees the revocation once it refreshes its cached status list. The refresh interval therefore sets the worst-case staleness at an offline check. A jurisdiction should set a maximum cache age for verifiers, shorter for high-risk checks.
+- **A stolen issuer key need not be fatal.** In a decentralized model the verifier trusts the issuer's signature. [VC Forgery Defense](https://www.w3.org/TR/vc-forgery-defense-1.0/) lets the issuer also publish a list of witnesses for the credentials it really issued, so a verifier can reject credentials an attacker signed with a stolen key, still without contacting the issuer about the individual credential.
 - Issuer keys can be discovered through web PKI, DIDs or a jurisdictional trust registry. No central ledger and no single vendor sits in the verification path.
 - Canada's [DIACC Pan-Canadian Trust Framework, Trust Registries](https://diacc.ca/wp-content/uploads/2024/10/PCTF-Trust-Registries_Final-Rec-V1.0_Compressed_ENG.pdf) uses the same issuer–holder–verifier model.
 
@@ -237,9 +243,11 @@ A vendor selected by a jurisdiction does not need to build credential cryptograp
 - Figures for California DMV mDL adoption differ between sources: about 1.9M provisioned (DMV pilot report, June 2026) versus more than 3.5M applications (Governor's release, July 2026). Quote one, with its source.
 - Check whether the Sep 2026 ISO announcement on sponsored free access to the 18013 and 23220 series applies, before contrasting the access terms of ISO and W3C.
 - The ISO/IEC JTC 1 PAS submission of VCDM 2.0 (section 1.6): confirm ballot status before citing it.
-- Recognized Entities: confirm whether it has moved beyond the 9 Dec 2026 Working Draft. The adoption figures in section 1.6 come from the W3C submission document and need independent sources before external use.
+- Recognized Entities: confirm the Candidate Recommendation has been published (expected late December 2026). The adoption figures in section 1.6 come from the W3C submission document and need independent sources before external use.
 - Status of BBS (Candidate Recommendation) and SD-JWT VC (IETF Internet-Draft) as of the citation date.
 - Confirm the current maturity of VC Barcodes, VC Forgery Defense and Bitstring Status List v1.1 (section 1.3).
+- VCALM: confirm with the editors how it relates to the earlier VC API before describing it in detail.
+- Republication of Data Integrity, EdDSA and ECDSA (section 1.1): confirm the date and the algorithm changes before citing them.
 - The September 2026 breach of about 160 million licence scans (section 1.5) is based on initial reporting as summarized by W3C. Check for later reporting before citing figures or the source of the breach.
 - GS1 status (section 1.6): use "being brought into production" only if the JTC 1 submission or a newer GS1 source says so; the May 2025 release describes cautious implementation after pilots.
 
