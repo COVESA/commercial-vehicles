@@ -116,7 +116,7 @@ The Expert Group also intends to actively follow UNECE and other regulatory bodi
 
 ### 2.3 Cross-Industry Collaboration
 
-COVESA's work on ADS-related data standards involves active collaboration across the automotive, insurance, telematics, and fleet management industries. Major insurers participate in COVESA's Commercial and Fleet Vehicles Expert Group, contributing insurance domain expertise to the data standardization process. Discussions are also underway with national insurance industry associations regarding the harmonization of digital proof of insurance — a domain where standardized vehicle identity and status data is fundamental.
+COVESA's work on ADS-related data standards involves active collaboration across the automotive, insurance, telematics, and fleet management industries. Major insurers participate in COVESA's Commercial and Fleet Vehicles Expert Group, contributing insurance domain expertise to the data standardization process. Discussions are also underway with national insurance industry associations regarding the harmonization of digital proof of insurance — a domain where standardized vehicle identity and status data is fundamental. COVESA's [Vehicle Credentials Vocabulary](https://github.com/COVESA/vehicle-credentials-vocabulary) already defines a W3C Verifiable Credential for proof of insurance. See the [business case](vc-automotive-insurance-business-case.md) and the [FNOL report](connected-vehicle-fnol-vc-standards.md).
 
 The COVESA All Member Meeting (AMM) program includes dedicated sessions on fleet safety and insurance data topics, bringing together contributors from the Commercial and Fleet Vehicles Expert Group, automotive Original Equipment Manufacturers (OEMs), telematics providers, fleet operators, and insurers to advance standardized vehicle data for public safety and commercial applications.
 
@@ -350,7 +350,7 @@ A standardized on-board API and compute platform would:
 
 2. **Develop ADS-aware safety and risk models.** The availability of standardized ADS operational data enables the development of new assessment models that properly account for the distinct safety profiles and risk characteristics of human-driven, ADS-assisted, and fully autonomous vehicle operation.
 
-3. **Support the harmonization of digital proof of insurance.** As digital vehicle identity and insurance documentation evolve, alignment with standardized vehicle data taxonomies will reduce friction and support more responsive, data-driven safety oversight.
+3. **Support the harmonization of digital proof of insurance.** As digital vehicle identity and insurance documentation evolve, alignment with standardized vehicle data taxonomies will reduce friction and support more responsive, data-driven safety oversight. Signed credentials are one route; the [W3C VC 2.0 family](w3c-verifiable-credentials-completeness-analysis.md#11-finished-w3c-recommendations) has been a W3C Recommendation since 15 May 2025.
 
 4. **Collaborate with the research community.** Insurers and other third parties should support initiatives like the [PIVOT project](https://pivot-auto.org/) that facilitate open data sharing for autonomous vehicle safety research, contributing to a broader evidence base for ADS risk assessment.
 

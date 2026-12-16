@@ -1,8 +1,8 @@
 # Vehicle Inspection Credential: Required Data Points
 
 **Jurisdictions covered:** United States, Canada, European Union, Japan, South Korea, China, India  
-**Last updated:** 2026-10-27 (section 14 on automated vehicles added; 2026-09-21 fact-checked revision of the 2026-07-23 draft — see Revision Notes at end)  
-**Related work:** [Connected Vehicle FNOL via Verifiable Credentials](connected-vehicle-fnol-vc-standards.md) and the POI/FNOL credential sketches in `tmp/poi-credential/` — W3C VC Data Model 2.0 and the [COVESA Vehicle Credentials Vocabulary](`https://w3id.org/vvc`); [Digital Wallet for the COVESA AOSP Platform](aosp-vc-wallet-use-cases-standards.md); [Insuring Autonomous Vehicles: Data Requirements](COVESA_Whitepaper_Insuring_Autonomous_Vehicles_Data_Requirements.md) (companion for the automated-vehicle material in section 14)
+**Last updated:** 2026-12-16 (EU roadworthiness package status and VC architecture notes updated; 2026-10-27 section 14 on automated vehicles added; 2026-09-21 fact-checked revision of the 2026-07-23 draft — see Revision Notes at end)  
+**Related work:** [Connected Vehicle FNOL via Verifiable Credentials](connected-vehicle-fnol-vc-standards.md) and the POI/FNOL credential sketches in `tmp/poi-credential/` — [W3C VC Data Model 2.0](https://www.w3.org/TR/vc-data-model-2.0/) and the [COVESA Vehicle Credentials Vocabulary (VVC)](https://github.com/COVESA/vehicle-credentials-vocabulary) ([specification](https://covesa.github.io/vehicle-credentials-vocabulary/), namespace `https://w3id.org/vvc`); [W3C VC completeness analysis](w3c-verifiable-credentials-completeness-analysis.md) (status of the W3C specification family); [Digital Wallet for the COVESA AOSP Platform](aosp-vc-wallet-use-cases-standards.md); [Insuring Autonomous Vehicles: Data Requirements](COVESA_Whitepaper_Insuring_Autonomous_Vehicles_Data_Requirements.md) (companion for the automated-vehicle material in section 14)
 
 ---
 
@@ -250,7 +250,7 @@ Directly relevant to a `VehicleInspectionCredential`: on 24 April 2025 the Commi
 - Six-month temporary cross-border certificate for vehicles re-registered in another member state
 - Removal of the motorcycle opt-out and annual testing of vehicles over 10 years (both contested)
 
-**Status (September 2026):** Council general approach adopted 4 December 2025 (kept current test frequencies and the motorcycle opt-out); European Parliament TRAN vote 5 May 2026 and plenary mandate 21 May 2026 (rejected annual testing for >10-year vehicles, supported motorcycle PTI); trilogues held 2 July, 7 September and 10 September 2026 with the aim of agreement by end of 2026. No provisional agreement yet. Whatever the final text, the EU is moving to a mandatory machine-readable inspection record, which makes the EU the most likely first large jurisdiction to consume or issue an inspection credential.
+**Status (December 2026):** Council and Parliament reached a provisional political agreement on 2 December 2026 ([Council press release](https://www.consilium.europa.eu/en/press/press-releases/2026/12/02/roadworthiness-package-council-and-parliament-agree-on-updated-eu-rules-on-inspections-of-vehicles-and-their-registration/); [Commission, 3 Dec 2026](https://transport.ec.europa.eu/news-events/news/commission-welcomes-political-agreement-modernising-eus-road-safety-and-vehicle-registration-rules-2026-12-03_en)). The Commission states that the revised rules introduce digital registration and roadworthiness certificates, simplified cross-border data sharing and measures against odometer tampering, and that a person temporarily resident in another member state can be tested there, with the certificate valid for six months. According to [ETSC](https://etsc.eu/eu-drops-annual-checks-for-older-cars-in-vehicle-inspection-deal/), the deal drops the proposed annual testing of cars and vans over ten years old, includes ADAS in periodic tests and roadside inspections, and leaves the motorcycle opt-out in place. The text still needs formal adoption by Parliament and Council and then transposition by member states; application dates and the final data set were not confirmed in the sources checked. Earlier steps: Council general approach 4 December 2025; European Parliament plenary mandate 21 May 2026; trilogues from July 2026. The EU is moving to a mandatory machine-readable inspection record, which makes the EU the most likely first large jurisdiction to consume or issue an inspection credential.
 
 **Resources:**
 - [Directive 2014/45/EU (consolidated) — EUR-Lex](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02014L0045-20220927)
@@ -472,7 +472,7 @@ The following data points appear on inspection certificates across all or most j
 Following the design pattern of the POI and FNOL credentials, a `VehicleInspectionCredential` would:
 
 - Reference the `VehicleRegistrationCredential` by UUID (VIN, plate, make/model live there — not restated)
-- Be issued by a DID representing the authorized inspection authority or inspection station
+- Be issued by an identifier (a DID, or an HTTPS URL resolvable through web PKI or a trust registry) representing the authorized inspection authority or inspection station
 - Encode the inspection result, expiry, and defect data
 
 ### Minimal cross-jurisdictional field set
@@ -486,7 +486,6 @@ Following the design pattern of the POI and FNOL credentials, a `VehicleInspecti
   "type": ["VerifiableCredential", "VehicleInspectionCredential"],
   "issuer": "did:example:inspection-station-12345",
   "validFrom": "2026-07-22T00:00:00Z",
-  "validUntil": "2028-07-22T00:00:00Z",
   "credentialSubject": {
     "registrationCredential": "urn:uuid:...",
     "inspectionType": "safety+emissions",
@@ -510,6 +509,20 @@ Following the design pattern of the POI and FNOL credentials, a `VehicleInspecti
 }
 ```
 
+### Status of the credential and the standards it relies on
+
+`VehicleInspectionCredential` is **proposed**: it is not yet defined in the [COVESA Vehicle Credentials Vocabulary](https://github.com/COVESA/vehicle-credentials-vocabulary), which currently covers title, registration and proof-of-insurance credentials. The `https://w3id.org/vvc/v1` context in the sketch above is illustrative; check the published context and release (the VVC repository carries release candidates) before using it, and treat `did:example` as a placeholder. The VVC specification page still describes the vocabulary as experimental; a change to its status text is proposed in [COVESA/vehicle-credentials-vocabulary#17](https://github.com/COVESA/vehicle-credentials-vocabulary/pull/17) and is not yet merged. The core of the W3C specification family underneath is final: the VC Data Model 2.0, Data Integrity, the JOSE/COSE securing mechanism, Bitstring Status List and Controlled Identifiers became W3C Recommendations on 15 May 2025 ([completeness analysis, section 1.1](w3c-verifiable-credentials-completeness-analysis.md#1-the-w3c-vc-specification-family)). The same analysis lists what is still in progress (section [1.3](w3c-verifiable-credentials-completeness-analysis.md#13-in-progress-stated-openly)).
+
+Design points for an inspection credential:
+
+- **Securing.** Either a W3C [Data Integrity](https://www.w3.org/TR/vc-data-integrity/) proof or [JOSE/COSE](https://www.w3.org/TR/vc-jose-cose/) is possible, and both are Recommendations. Data Integrity and its EdDSA and ECDSA cryptosuites are due for a quick republication that moves their algorithms to safer choices; check the current versions before fixing a profile. IETF SD-JWT VC (RFC 9901) is a separate, competing approach to the W3C JOSE/COSE mechanism rather than a W3C companion. Jurisdictions that mandate SD-JWT VC or ISO mdoc can carry the same inspection data in those formats. OpenID4VCI and OpenID4VP (OpenID Foundation Final specifications) carry all of them.
+- **Revocation and offline checks.** A failed or voided inspection is revoked through [Bitstring Status List](https://www.w3.org/TR/vc-bitstring-status-list/). Roadside verification can work offline from cached issuer keys and status lists, so the jurisdiction should set a maximum cache age; this matters most for commercial vehicles checked at remote sites.
+- **Who may issue.** A verifier needs to know that the station or inspector is accredited. [Recognized Entities](https://www.w3.org/TR/vc-recognized-entities-1.0/) (W3C Working Draft of 9 Dec 2026, transition to Candidate Recommendation approved) links an issuer to the body that recognizes it, designed to interoperate with X.509 CA lists and ETSI Trust Service Lists. It is a good fit for the `stationIdentifier` and `inspectorId` claims above, but its status section still calls it experimental, so a jurisdictional trust registry remains the production option today.
+- **Paper certificates and stickers.** [VC Barcodes](https://www.w3.org/TR/vc-barcodes-1.0/) place a signed, revocable VC in a barcode on a physical document; the California DMV has printed one on new driver's licences and ID cards since late 2025. The same approach could secure a printed inspection certificate or windshield sticker. [VC Render Method](https://www.w3.org/TR/vc-render-method/) (Working Draft) covers how a credential is displayed to people, on screen or on paper.
+- **Stolen issuer keys and the post-quantum future.** [VC Forgery Defense](https://www.w3.org/TR/vc-forgery-defense-1.0/) (Working Draft, 25 Aug 2026) lets an issuer publish witness lists so a verifier can detect a credential forged with a stolen signing key, which suits inspection stations whose keys sit in many shops. The [Quantum-Resistant Cryptosuites](https://www.w3.org/TR/vc-di-quantum-resistant-1.0/) (First Public Working Draft, 16 Jun 2026) are experimental and not for production use.
+- **Selective disclosure.** The insurer use case in 13.5 relies on proving "all tires above 3 mm and no active DTCs" without revealing more. ECDSA-SD (a Recommendation) and SD-JWT VC provide selective disclosure today; the BBS cryptosuites for unlinkable disclosure remain a Candidate Recommendation Draft.
+- **Driver and operator checks.** The driver side of a roadside check can use the [W3C CCG VDL vocabulary](https://w3c-ccg.github.io/vdl-vocab/) (the VC form of the ISO mDL data elements) or ISO mdoc; see the [DMV adoption business case](dmv-vvc-adoption-business-case.md) and the [driver's licence status report](vc-driver-license-global-status-2025.md).
+
 ### Extension points by jurisdiction
 
 | Extension field | Jurisdictions | Purpose |
@@ -532,7 +545,7 @@ Following the design pattern of the POI and FNOL credentials, a `VehicleInspecti
 |-------------|-----------|----------------|
 | USA | State DMVs / DPS; EPA (emissions) | State vehicle inspection statutes; 40 CFR Part 51 Subpart S (EPA I/M program requirements); FMVSS 138 (TPMS) |
 | Canada | Provincial transport ministries; CCMTA | Provincial Motor Vehicle / Highway Traffic Acts; NSC Standard 11 — Commercial Vehicle Maintenance and Periodic Inspection |
-| EU | European Commission DG MOVE | Directive 2014/45/EU (periodic roadworthiness), 2014/46/EU (registration documents), 2014/47/EU (roadside inspection); UN Regulation 141 (TPMS); COM(2025) 179/180 revision (pending) |
+| EU | European Commission DG MOVE | Directive 2014/45/EU (periodic roadworthiness), 2014/46/EU (registration documents), 2014/47/EU (roadside inspection); UN Regulation 141 (TPMS); COM(2025) 179/180 revision (provisional agreement 2 Dec 2026, formal adoption pending) |
 | Germany | KBA; TÜV/DEKRA/GTÜ/KÜS | StVZO §29 with Anlage VIIIa (HU including emissions test; former §47a AU repealed 2009) |
 | France | Ministry of Transport (DGEC/OTC), DREAL | Arrêté du 18 juin 1991 (Contrôle Technique, light vehicles ≤3.5 t); Arrêté du 27 juillet 2004 (heavy vehicles) |
 | UK (post-Brexit) | DVSA | Road Traffic Act 1988 ss.45–47; Motor Vehicles (Tests) Regulations 1981 (SI 1981/1694); MOT scheme |
@@ -1082,7 +1095,7 @@ The inspection credential can be introduced without waiting for sensors or regul
 
 ### Stage 1 — Physical inspection, inspector-issued credential
 
-The authorised inspector performs today's inspection unchanged, but the outcome is issued as a `VehicleInspectionCredential` signed by the station's DID and referencing the `VehicleRegistrationCredential`. The credential holds exactly what the paper certificate holds (section 9) plus inspector-measured values that most jurisdictions do not currently record numerically — tread depth per tire, headlight aim, brake-tester efficiency, tailpipe values. The holder (owner's wallet or the vehicle) presents it to the registration authority, enforcement or an insurer. No vehicle software is needed, and the EU's pending mandatory electronic certificate (section 3.4) would be satisfied by this stage alone.
+The authorised inspector performs today's inspection unchanged, but the outcome is issued as a `VehicleInspectionCredential` signed by the station's DID and referencing the `VehicleRegistrationCredential`. The credential holds exactly what the paper certificate holds (section 9) plus inspector-measured values that most jurisdictions do not currently record numerically — tread depth per tire, headlight aim, brake-tester efficiency, tailpipe values. The holder (owner's wallet or the vehicle) presents it to the registration authority, enforcement or an insurer. No vehicle software is needed, and the EU's mandatory electronic certificate (provisionally agreed in December 2026, section 3.4) would be satisfied by this stage alone.
 
 ### Stage 2 — Head-unit inspection assistant capturing VSS evidence
 
@@ -1096,7 +1109,7 @@ With telemetry flowing between inspections, the vehicle or its telematics platfo
 
 ### Stage 4 — Automated, online routine inspection with regulatory submission
 
-For the subset of items a jurisdiction accepts from vehicle evidence, routine inspection becomes an online event: on schedule (or continuously), the vehicle assembles a signed `VSSSnapshot`, an authorised issuer (the OEM, a certified telematics provider, or the inspection body acting remotely) verifies it against the jurisdiction's thresholds, issues the `VehicleInspectionCredential`, and the holder submits it to the DMV or transport authority through the same channel used for the registration credential — OpenID4VCI/VC API issuance and OpenID4VP presentation, or the cloud-to-cloud pattern of the FNOL report. The registration authority verifies signatures and revocation status, links the inspection credential to the `VehicleRegistrationCredential`, and renews registration without a station visit. Physical inspection persists only for items that remain uninstrumented (structural integrity, headlight aim until standardised, tread depth until estimates are certified) and for random or risk-based audits, which also continue to supply ground truth.
+For the subset of items a jurisdiction accepts from vehicle evidence, routine inspection becomes an online event: on schedule (or continuously), the vehicle assembles a signed `VSSSnapshot`, an authorised issuer (the OEM, a certified telematics provider, or the inspection body acting remotely) verifies it against the jurisdiction's thresholds, issues the `VehicleInspectionCredential`, and the holder submits it to the DMV or transport authority through the same channel used for the registration credential — OpenID4VCI issuance (or the W3C VC API / [VCALM](https://www.w3.org/TR/vcalm-1.0/) HTTP APIs) and OpenID4VP presentation, or the cloud-to-cloud pattern of the FNOL report. The registration authority verifies signatures and revocation status, links the inspection credential to the `VehicleRegistrationCredential`, and renews registration without a station visit. Physical inspection persists only for items that remain uninstrumented (structural integrity, headlight aim until standardised, tread depth until estimates are certified) and for random or risk-based audits, which also continue to supply ground truth.
 
 ### 13.5 Business Use Case: Consent-Based Routine Inspection Credentials for Insurers
 
@@ -1117,7 +1130,7 @@ The regulatory path above depends on states and provinces choosing to accept veh
 - An `inspectionType` enumeration (`periodic-regulatory`, `routine-self`, `service-visit`, `pre-trip`) and an `inspectionEndpoint` property on `VehicleInsuranceCredential` for the consent-based insurer programme of 13.5
 - VSS additions for the gaps in section 11.9, starting with `Tire.TreadDepth*` and `Diagnostics.IsMILOn`
 - The paired-record schema for section 12.5 so ground truth and telemetry can be pooled across fleets and stations
-- Alignment with the EU electronic roadworthiness certificate data set once COM(2025) 180 is adopted, and with CA DMV's vehicle credentials programme, so the same credential is accepted on both sides of the Atlantic
+- Alignment with the EU electronic roadworthiness certificate data set once the revised Directive (COM(2025) 180) is formally adopted, and with CA DMV's vehicle credentials programme, so the same credential is accepted on both sides of the Atlantic
 - The automated-vehicle extension of section 14: `ads-periodic` and `ads-in-service` inspection types, the `adsCompliance` block, and the driverless `pre-trip` properties
 
 ---
@@ -1258,7 +1271,24 @@ The AV case does not add a stage to section 13; it enters the path at Stage 3 an
 
 ---
 
-## Revision Notes (2026-10-27 and 2026-09-21)
+## Related reports in this repository
+
+- [W3C VC completeness analysis](w3c-verifiable-credentials-completeness-analysis.md): status of the W3C VC specification family and the VVC and VDL vocabularies
+- [Vehicle Verifiable Credentials explainer](vehicle-verifiable-credentials-explainer.md) (includes an inspection example)
+- [Why motor vehicle agencies should adopt VVC](dmv-vvc-adoption-business-case.md) (section 2.5, inspection and emissions)
+- [OEM VVC adoption business case](oem-vvc-adoption-business-case.md)
+- [VC automotive insurance business case](vc-automotive-insurance-business-case.md) (relevant to 13.5)
+- [Connected vehicle FNOL via verifiable credentials](connected-vehicle-fnol-vc-standards.md)
+- [Digital wallet for the COVESA AOSP platform](aosp-vc-wallet-use-cases-standards.md) and [open-source wallets for AOSP](aosp-open-source-wallets-comparison.md)
+- [Digital driver's licence global status](vc-driver-license-global-status-2025.md)
+- [Insuring autonomous vehicles: data requirements](COVESA_Whitepaper_Insuring_Autonomous_Vehicles_Data_Requirements.md) (section 14)
+- [VSS gaps analysis](COVESA_VSS_Gaps_Feb2025_Analysis.md)
+
+---
+
+## Revision Notes (2026-12-16, 2026-10-27 and 2026-09-21)
+
+**2026-12-16.** EU roadworthiness package status updated to the 2 December 2026 provisional agreement. Added a section 9 subsection on credential status and the W3C, OpenID and IETF standards it relies on (securing mechanisms, status lists, Recognized Entities, VC Barcodes, Forgery Defense), corrected the malformed VVC link in the header, and added related reports.
 
 **2026-10-27.** New section 14 covers regulator-required inspection and in-service monitoring of automated vehicles: rationale (software identity, sensor drift, ODD, cybersecurity, no driver for the pre-trip inspection, mandated self-monitoring); a jurisdiction table verified against primary texts (UN R157 incl. its Annex 4 PTI documentation requirement and DSSAD, R155/R156 RxSWIN, R171 02 series, UN GTR 26 / R185 adopted 24 June 2026, the 1997 Agreement PTI Rules and WP.29 IWG PTI scan-tool work, EU 2022/1426 Annex II point 12 and Part 5 reporting as amended by 2026/481, COM(2025) 180 Section 10, Germany StVG §1g and AFGBV §13 daily and 90-day checks, France's OQA annual audit, the UK Automated Vehicles Act 2024 and SI 2026/439, NHTSA SGO Third Amended and the June 2026 withdrawal of AV STEP, California's 13 CCR Art. 3.7–3.8 as adopted 28 April 2026 with monthly test-permit and quarterly deployment reporting in place of the former annual disengagement report and SGO crash reports in place of form OL 316, CPUC D.24-11-002, Texas SB 2807, Arizona, FMCSA 396.11/13 and the CVSA Enhanced CMV Inspection electronic decal, Japan's 2020/2023 Acts and OBD検査, China's 2023 pilot notice, GB 44497-2024 and the Beijing and Shenzhen regulations, Korea's 2025 Level 4 certification regime, Singapore, Australia, Canada); the `adsCompliance` credential block and its VSS 6.1 mapping (only `ADAS.ActiveAutonomyLevel`/`SupportedAutonomyLevel` and per-system `IsError` exist; `Vehicle.Software`, `Vehicle.ADAS.ADS`, `Vehicle.ADAS.Sensor`, `Vehicle.EDR` and `Vehicle.Inspection.ADS`/`.PreTrip` proposed); and its fit with the section 13 stages and the driverless `pre-trip` inspection. Items confirmed only from secondary coverage are marked as such in 14.2; unece.org blocks automated retrieval, so UN texts were read from mirrors and the GlobalAutoRegs register. Cross-references added to the Overview, 11.9, 11.11 and 13. Note for the companion whitepaper: the GlobalAutoRegs register and the UN document system list ECE/TRANS/WP.29/2026/137 as the UN R185 proposal and WP.29/2026/139 as the GTR proposal; the whitepaper cites 2026/137 for the GTR and should swap the two numbers. Its 30-day short-term report and annual periodic report are confirmed in the adopted text (R185 §7.4.8.2 and §7.4.9.3); note that the R185 annexes are numbered 3 to 8 where the GTR's are 1 to 6, so the whitepaper's "Annex 6" DSSAD reference is correct for the GTR only.
 

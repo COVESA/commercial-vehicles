@@ -1,8 +1,8 @@
 # W3C Verifiable Credentials for Individual Identity and Driver's Licenses — Global Status (2025–2026)
 
-*Updated September 2026; Verifiable Driver's License vocabulary and EUDI format wording updated November 2026. Facts verified against primary sources where available; see Unverified Claims at the end.*
+*Originally written in 2025. Substantially updated through 16 December 2026 (the filename keeps "2025"); the 2026 updates cover EUDI wallet status, TSA and wallet state lists, AAMVA guidelines, ISO edition status, the UK, Australia, Canada and the W3C VC 2.0 family. Facts verified against primary sources where available; see Unverified Claims at the end. For the W3C specification family itself, see the [completeness analysis](w3c-verifiable-credentials-completeness-analysis.md).*
 
-> **Note on standards overlap:** Two credential formats dominate digital driver's license (mDL) deployments: **ISO/IEC 18013-5** (mdoc, proximity presentation) and **W3C Verifiable Credentials Data Model** (JSON-LD/JWT, online presentation). These converge in practice — ISO/IEC TS 18013-7 (online mdoc presentation; first edition October 2024, second edition May 2025 adding the W3C Digital Credentials API as a normative transport) is being paired with W3C VC semantics in wallet architectures, and the EUDI Wallet mandates ISO mdoc and IETF SD-JWT VC, with W3C VC optional. Where a deployment uses either or both, it is included here.
+> **Note on standards overlap:** Two credential formats dominate digital driver's license (mDL) deployments: **ISO/IEC 18013-5** (mdoc, proximity presentation) and **W3C Verifiable Credentials Data Model** (JSON-LD, secured with Data Integrity or JOSE/COSE; usable online and, with [VC Barcodes](https://www.w3.org/TR/vc-barcodes-1.0/), on physical documents). ISO/IEC 18013-5 covers proximity presentation only; remote presentation is ISO/IEC TS 18013-7, a Technical Specification that uses OpenID4VP and, since its second edition (May 2025), the W3C Digital Credentials API. The two converge in practice: the California DMV issues the licence both as an mdoc and as a W3C VC. The EUDI Wallet mandates ISO mdoc and IETF SD-JWT VC, with W3C VC optional. IETF SD-JWT VC is a separate, competing approach to W3C's own JOSE/COSE securing, not a W3C companion. Where a deployment uses any of these, it is included here.
 
 ---
 
@@ -10,38 +10,40 @@
 
 | Spec | Status | Relevance |
 |---|---|---|
-| [W3C VC Data Model v2.0](https://www.w3.org/TR/vc-data-model-2.0/) | **W3C Recommendation**, May 2025 | Core VC format |
-| [ISO/IEC 18013-5:2021](https://www.iso.org/standard/69084.html) | Published 2021; [revision at DIS stage](https://www.iso.org/standard/91081.html) (2026) | Proximity mDL (mdoc) |
+| [W3C VC Data Model v2.0](https://www.w3.org/TR/vc-data-model-2.0/) | **W3C Recommendation**, 15 May 2025 (a [v2.1 Working Draft](https://www.w3.org/TR/vc-data-model-2.1/) is a minor revision in progress) | Core VC format |
+| W3C VC 2.0 family: [Data Integrity 1.0](https://www.w3.org/TR/vc-data-integrity/), [EdDSA](https://www.w3.org/TR/vc-di-eddsa/) and [ECDSA](https://www.w3.org/TR/vc-di-ecdsa/) cryptosuites, [JOSE/COSE](https://www.w3.org/TR/vc-jose-cose/), [Bitstring Status List](https://www.w3.org/TR/vc-bitstring-status-list/), [Controlled Identifiers](https://www.w3.org/TR/cid-1.0/) | **W3C Recommendations**, 15 May 2025. Data Integrity and the EdDSA and ECDSA cryptosuites are due for a quick republication with safer algorithms | Securing, selective disclosure (ECDSA-SD), revocation, issuer keys |
+| [W3C VC Barcodes 1.0](https://www.w3.org/TR/vc-barcodes-1.0/) | Recommendation track | Signed VC in the PDF417 barcode of a physical licence; CA DMV prints it on new licences since late 2025 |
+| [ISO/IEC 18013-5:2021](https://www.iso.org/standard/69084.html) | Published 2021; 2nd edition [at DIS](https://www.iso.org/standard/91081.html) (ballot closed 27 March 2026; outcome not verified, no later stage seen) | Proximity mDL (mdoc) only |
 | [ISO/IEC TS 18013-7:2025](https://www.iso.org/standard/91154.html) | Ed. 2 published May 2025 (supersedes 2024 Ed. 1); adds normative Annex C for W3C Digital Credentials API | Online mDL presentation |
 | [ISO/IEC TS 23220 series](https://www.iso.org/standard/86783.html) | Parts 2, 3 and 4 published 2026; Part 5 in development | Building blocks for mobile eID / mdoc-based credentials |
 | [IETF RFC 9901 (SD-JWT)](https://datatracker.ietf.org/doc/rfc9901/) | Proposed Standard, Nov 2025 | Selective disclosure for JWT-based VCs |
-| [IETF SD-JWT VC](https://datatracker.ietf.org/doc/draft-ietf-oauth-sd-jwt-vc/) | Draft -19 (Aug 2026), in IESG evaluation | VC profile of SD-JWT used by EUDI |
+| [IETF SD-JWT VC](https://datatracker.ietf.org/doc/draft-ietf-oauth-sd-jwt-vc/) | Draft -19 (Aug 2026), in IESG evaluation | IETF credential format built on SD-JWT, used by EUDI. A competing approach to W3C's JOSE/COSE securing, not a W3C companion |
 | [IETF BBS Signatures](https://datatracker.ietf.org/doc/draft-irtf-cfrg-bbs-signatures/) | IRTF draft -12 (Sep 2026), not an RFC | Unlinkable selective disclosure |
 
-The [W3C press release](https://www.w3.org/press-releases/2025/verifiable-credentials-2-0/) calls VC 2.0's Recommendation status a "critical signal to governments to build digital trust upon interoperable, trustworthy, and privacy-aware open web standards." Seven related specifications were elevated simultaneously, including data integrity proofs and the bitstring status list.
+The [W3C press release](https://www.w3.org/press-releases/2025/verifiable-credentials-2-0/) calls VC 2.0's Recommendation status a "critical signal to governments to build digital trust upon interoperable, trustworthy, and privacy-aware open web standards." Seven specifications, including the data model itself, data integrity proofs and the bitstring status list, became Recommendations together on 15 May 2025. See the [completeness analysis](w3c-verifiable-credentials-completeness-analysis.md#11-finished-w3c-recommendations) for the whole family and what is still in progress.
 
 ---
 
 ## W3C VC vs. ISO 18013-5 (mDL/mdoc) — Comparison
 
-These two standards emerged from different communities with different primary use cases. They are complementary rather than competing. The EUDI Wallet mandates ISO mdoc alongside IETF SD-JWT VC, and the California DMV issues the licence both as an ISO mdoc and, in the CA DMV App, as a W3C VC.
+These two standards emerged from different communities with different primary use cases. They are largely complementary. The EUDI Wallet mandates ISO mdoc alongside IETF SD-JWT VC, and the California DMV issues the licence both as an ISO mdoc and, in the CA DMV App, as a W3C VC. The competing pair is on the JSON side: IETF SD-JWT VC and W3C's JOSE/COSE and Data Integrity securing.
 
 ### Origins and Design Philosophy
 
 | Dimension | W3C Verifiable Credentials | ISO/IEC 18013-5 (mDL/mdoc) |
 |---|---|---|
 | **Origin** | Web/open identity community (W3C) | Government/DMV/ISO working group |
-| **Primary use case** | Online / remote credential exchange | In-person, proximity (police stop, airport, bar) |
-| **Standardization body** | W3C (with IETF for SD-JWT variant) | ISO/IEC JTC 1/SC 17 |
-| **First published** | VC DM 1.0: 2019; v2.0 W3C Rec: May 2025 | ISO 18013-5:2021 |
-| **Online extension** | Native (HTTP-based presentation) | ISO/IEC TS 18013-7:2025 (OID4VP and W3C Digital Credentials API) |
+| **Primary use case** | General purpose: people, organizations and things (vehicles); online, and in person via VC Barcodes | In-person, proximity (police stop, airport, bar); remote only via the separate TS 18013-7 |
+| **Standardization body** | W3C (IETF SD-JWT VC is a separate, competing format) | ISO/IEC JTC 1/SC 17 |
+| **First published** | VC DM 1.0: 2019; v2.0 W3C Rec: 15 May 2025 | ISO 18013-5:2021 |
+| **Online extension** | Native (carried by OpenID4VP and the Digital Credentials API) | ISO/IEC TS 18013-7:2025, a Technical Specification (OID4VP and W3C Digital Credentials API) |
 
 ### Data Format and Encoding
 
-| Dimension | W3C VC (JSON-LD / SD-JWT VC) | ISO mdoc (CBOR/COSE) |
+| Dimension | W3C VC (JSON-LD; IETF SD-JWT VC is a separate JWT-based format) | ISO mdoc (CBOR/COSE) |
 |---|---|---|
-| **Serialization** | JSON / JSON-LD (text-based, web-native) | CBOR (binary, compact — 20–50% smaller than JSON) |
-| **Signature scheme** | ECDSA, EdDSA, BBS+ (via Data Integrity proofs) | COSE (CBOR Object Signing and Encryption) |
+| **Serialization** | JSON / JSON-LD (text-based, web-native) | CBOR (binary, compact) |
+| **Signature scheme** | ECDSA, EdDSA (Data Integrity Recommendations); BBS (Candidate Recommendation); JOSE/COSE | COSE (CBOR Object Signing and Encryption) |
 | **Transport** | HTTPS, QR, OpenID4VP | NFC, Bluetooth Low Energy, Wi-Fi Aware, QR; online via OID4VP (18013-7) |
 | **Vocabulary control** | Open/extensible — schema.org-style namespaced terms | ISO-controlled; attribute names defined in the standard |
 | **Developer familiarity** | High — JSON/JWT are ubiquitous in web development | Lower — CBOR/COSE requires specialized libraries |
@@ -53,29 +55,31 @@ Both standards support selective disclosure — the ability for a holder to reve
 **ISO mdoc (18013-5):**
 All data elements are encrypted and hidden by default at issuance. During a session the holder's device explicitly authorizes release of specific elements. The verifier receives only what was requested. This is tightly integrated with the device engagement and session encryption protocol.
 
-**W3C VC with SD-JWT (IETF RFC 9901; SD-JWT VC profile at draft -19, in IESG evaluation as of September 2026):**
-At issuance, each claim is individually salted and hashed. The holder receives a JWT containing hashes plus individual per-claim disclosure tokens. At presentation, the holder selects which disclosure tokens to release. Cryptographic linkability between claims is prevented by the salt/hash structure.
+**SD-JWT and SD-JWT VC (IETF RFC 9901; SD-JWT VC at draft -19, in IESG evaluation as of September 2026):**
+This is the IETF's approach, developed separately from and competing with W3C's [JOSE/COSE](https://www.w3.org/TR/vc-jose-cose/) securing (which also covers SD-JWT). At issuance, each claim is individually salted and hashed. The holder receives a JWT containing hashes plus individual per-claim disclosure tokens. At presentation, the holder selects which disclosure tokens to release. Cryptographic linkability between claims is prevented by the salt/hash structure.
 
-**W3C VC with BBS+ signatures:**
-Supports *unlinkable* selective disclosure — different presentations of the same credential are cryptographically indistinguishable from each other, preventing correlation across verifiers. This is stronger privacy than SD-JWT or mdoc for high-frequency use cases. BBS remains an IRTF draft (draft-irtf-cfrg-bbs-signatures-12, September 2026) with no RFC yet, so production deployments today rely on SD-JWT or mdoc selective disclosure.
+**W3C VC with ECDSA-SD:** The W3C [ECDSA cryptosuites](https://www.w3.org/TR/vc-di-ecdsa/) (Recommendation) provide selective disclosure for Data Integrity credentials using NIST curves.
+
+**W3C VC with BBS signatures:**
+Supports *unlinkable* selective disclosure — different presentations of the same credential are cryptographically indistinguishable from each other, preventing correlation across verifiers. This is stronger privacy than SD-JWT or mdoc for high-frequency use cases. BBS remains an IRTF draft (draft-irtf-cfrg-bbs-signatures-12, September 2026) with no RFC yet, and the W3C [BBS cryptosuite](https://www.w3.org/TR/vc-di-bbs/) is a Candidate Recommendation, so production deployments today rely on ECDSA-SD, SD-JWT or mdoc selective disclosure.
 
 ### Privacy Properties
 
-| Property | W3C VC (SD-JWT) | W3C VC (BBS+) | ISO mdoc |
+| Property | IETF SD-JWT VC | W3C VC (BBS) | ISO mdoc |
 |---|---|---|---|
 | **Selective disclosure** | Yes (hash-based) | Yes (ZKP-based) | Yes (element-level release) |
 | **Holder binding** | Optional (KB-JWT) | Yes | Yes (device key in MSO) |
 | **Issuer unlinkability** | No | Yes | No |
 | **Verifier unlinkability** | No (same credential nonce) | Yes | No (session transcript) |
 | **Offline presentation** | Limited | Limited | Yes (core design goal) |
-| **Revocation** | Bitstring status list, StatusList2021, OCSP | Same | MSO expiry + online check |
+| **Revocation** | Status lists (W3C [Bitstring Status List](https://www.w3.org/TR/vc-bitstring-status-list/) for W3C VC) | Bitstring Status List | MSO expiry + online check |
 
 ### Protocol Integration
 
 Both standards now converge on **OpenID for Verifiable Presentations (OID4VP)** as the presentation protocol for online flows, enabling a single relying party integration to accept either format.
 
 - **ISO/IEC TS 18013-7** (Ed. 1 October 2024; Ed. 2 May 2025) defines how mdoc credentials are presented over the internet using OID4VP and, since Ed. 2, the W3C Digital Credentials API (Annex C).
-- **OpenID4VCI** is the issuance protocol for both SD-JWT VCs and mdocs.
+- **OpenID4VCI** is the issuance protocol for W3C VCs, SD-JWT VCs and mdocs; OpenID4VP likewise carries all three. Both are OpenID Foundation Finals.
 - **eIDAS 2.0 EUDI Wallet** mandates support for both mdoc and SD-JWT VC at the wallet level, with OID4VP as the presentation layer — the clearest signal that both formats will coexist long-term.
 
 [July 2025 interoperability testing](https://www.biometricupdate.com/202507/openid-vc-spec-shows-interoperability-between-issuers-digital-wallets) demonstrated cross-vendor interoperability across OpenID4VCI v16, OID4VP High Assurance Interoperability Profile, ISO 18013-5, ISO 18013-7, and IETF SD-JWT draft 17.
@@ -89,12 +93,13 @@ Both standards now converge on **OpenID for Verifiable Presentations (OID4VP)** 
 | Online KYC / bank account opening | **ISO 18013-7 + OID4VP** or **SD-JWT VC** |
 | Cross-border EU credential verification | **Both** (EUDI Wallet carries both) |
 | Professional licence / educational credential | **W3C VC** (flexible vocabulary) |
-| Privacy-critical repeated presentation (healthcare, etc.) | **W3C VC + BBS+** |
-| Existing government DMV infrastructure | **ISO 18013-5** (dominant in US/AU state deployments) |
+| Privacy-critical repeated presentation (healthcare, etc.) | **W3C VC + BBS** (still a draft; ECDSA-SD in the meantime) |
+| Existing government DMV infrastructure (proximity) | **ISO 18013-5** (dominant in US/AU state deployments) |
+| Physical card, vehicle title, registration, insurance, inspection | **W3C VC** (VC Barcodes, [VVC](https://covesa.github.io/vehicle-credentials-vocabulary/)) |
 
 ### Standards Convergence and the EUDI Wallet
 
-The EUDI Wallet Architecture Reference Framework (ARF) explicitly mandates support for both formats. EU member-state wallet implementations must issue **mdoc** for proximity use and **SD-JWT VC** (a W3C-VC-aligned format) for online use. This dual-format mandate — backed by the world's largest digital identity regulation — is the clearest evidence that the future is multi-format. Neither standard is expected to displace the other; they address complementary layers of the identity stack.
+The EUDI Wallet Architecture Reference Framework (ARF) explicitly mandates support for both formats. EU wallets must support **mdoc** (proximity) and **IETF SD-JWT VC** (online); SD-JWT VC is an IETF format and a competitor to, not part of, W3C's JOSE/COSE securing, and W3C VC is optional. This dual-format mandate — backed by the world's largest digital identity regulation — is the clearest evidence that the future is multi-format. Neither standard is expected to displace the other; they address complementary layers of the identity stack.
 
 **Key resources:**
 - [Idura — How Verifiable Credentials Differ from ISO/IEC 18013-5 Ones](https://idura.eu/blog/verifiable-credentials-vs-iso-18013-5)
@@ -125,7 +130,7 @@ The [W3C Digital Credentials API](https://www.w3.org/blog/2025/w3c-digital-crede
 - **Firefox**: Mozilla's [standards position](https://github.com/mozilla/standards-positions/issues/1003) remains negative and no shipping implementation has been confirmed.
 - **iOS 26.1** ships [Apple Digital ID](https://www.apple.com/newsroom/2025/11/apple-introduces-digital-id-a-new-way-to-create-and-present-an-id-in-apple-wallet/) (November 2025), a US-passport-derived ID accepted at 250+ TSA checkpoints, and supports the Digital Credentials API for requesting mdocs from Safari/WebKit.
 - **ISO/IEC TS 18013-7:2025 (Ed. 2)** incorporates the W3C Digital Credentials API as a normative Annex C transport, embedding the W3C browser API in the ISO standard.
-- The W3C specification enumerates OpenID4VP and ISO 18013-7 Annex C as its exchange protocols. In June 2026 the [W3C Council overruled a formal objection](https://www.w3.org/2026/06/council-digital-credentials-report.html) to the normative reference to the fee-gated ISO Annex C, treating it as a narrow exception. The spec is a Working Draft (latest September 2026).
+- The W3C specification enumerates OpenID4VP and ISO 18013-7 Annex C as its exchange protocols. In June 2026 the [W3C Council overruled a formal objection](https://www.w3.org/2026/06/council-digital-credentials-report.html) to the normative reference to the fee-gated ISO Annex C, treating it as a narrow exception. On 1 September 2026 ISO, IEC, DIN and the OpenWallet Foundation announced sponsor-funded read-only access to the ISO/IEC 18013 and 23220 series ([IDTechWire](https://idtechwire.com/iso-and-partners-make-core-mobile-id-standards-free-to-read/)); the terms (registration, no copying, company use needs a licence) are not the same as W3C's free reuse. The [specification](https://www.w3.org/TR/digital-credentials/) is still a Working Draft, though shipping in Chrome.
 
 **Resources:**
 - [W3C Blog — Digital Credentials API: the next step to privacy-preserving identities on the web](https://www.w3.org/blog/2025/w3c-digital-credentials-api-publication-the-next-step-to-privacy-preserving-identities-on-the-web/)
@@ -136,11 +141,11 @@ The [W3C Digital Credentials API](https://www.w3.org/blog/2025/w3c-digital-crede
 
 #### 3. W3C CCG Verifiable Driver's License Vocabulary
 
-The W3C Credentials Community Group publishes the [Verifiable Driver's License (VDL) Vocabulary v2.0](https://w3c-ccg.github.io/vdl-vocab/), edited by Manu Sporny (Digital Bazaar) and Timothée Haudebourg (Spruce Systems). The vocabulary uses the data element names and meanings of the ISO/IEC 18013-5 mDL data model and expresses them as a W3C Verifiable Credential. A verifier that understands the vocabulary can consume a W3C VC carrying the same claims as an mdoc.
+The W3C Credentials Community Group publishes the [Verifiable Driver's License (VDL) Vocabulary v2.0](https://w3c-ccg.github.io/vdl-vocab/), edited by Manu Sporny (Digital Bazaar) and Timothée Haudebourg (Spruce Systems). The vocabulary uses the data element names and meanings of the ISO/IEC 18013-5 mDL data model and expresses them as a W3C Verifiable Credential. A verifier that understands the vocabulary can consume a W3C VC carrying the same claims as an mdoc. Version 2.0 was published on 25 November 2026 and is covered in the [completeness analysis](w3c-verifiable-credentials-completeness-analysis.md#31-w3c-ccg-verifiable-drivers-license-vdl-vocabulary-v20-the-w3c-mdl).
 
 - **Relationship to ISO/IEC 18013-5.** The core properties use the data element identifiers of the ISO `org.iso.18013.5.1` namespace, such as `family_name` and `birth_date`, with the same meanings. The vocabulary does not replace the mdoc format, which defines how mDL data is sent and secured. It expresses the same data elements in a W3C VC, which a VC securing mechanism then protects. Some value encodings differ from the mdoc encodings: dates are `xsd:dateTime`, portraits are URLs such as `data:` URLs, age attestations are defined only for 18, 21, 25, 62 and 65, and the `biometric_template_xx` elements are not defined.
-- **AAMVA.** A companion AAMVA vocabulary (`https://w3id.org/vdl/aamva/v1`) covers the data element set of **version 1.2** of the AAMVA mDL Implementation Guidelines (22 November 2022). Jurisdictions requiring a later guidelines version should check for data elements added since.
-- **Production use.** The California DMV uses the vocabulary to express the digital driver's licence in the CA DMV App, and the open-source CA DMV [OpenCred](https://github.com/stateofca/opencred) verifier accepts credentials of type `Iso18013DriversLicenseCredential`.
+- **AAMVA.** A companion AAMVA vocabulary (`https://w3id.org/vdl/aamva/v1`) covers the data element set of **version 1.2** of the AAMVA mDL Implementation Guidelines (22 November 2022). AAMVA released **v1.6** in July 2026, so the extension now lags the current guidelines; updating it is open work in the [vdl-vocab repository](https://github.com/w3c-ccg/vdl-vocab). Jurisdictions on a later guidelines version should check for data elements added since.
+- **Production use.** The California DMV uses the vocabulary to express the digital driver's licence in the CA DMV App, and the open-source CA DMV [OpenCred](https://github.com/stateofca/opencred) verifier accepts credentials of type `Iso18013DriversLicenseCredential`. Since late 2025 California also prints a W3C VC barcode on new physical licences and ID cards, and issues vehicle titles as W3C VCs using the [COVESA Vehicle Credentials Vocabulary](https://covesa.github.io/vehicle-credentials-vocabulary/) (see the [vehicle credentials explainer](vehicle-verifiable-credentials-explainer.md)). These adoption claims are largely self-reported by W3C and the deployers.
 
 **Resource:**
 - [W3C CCG — Verifiable Driver's License Vocabulary v2.0](https://w3c-ccg.github.io/vdl-vocab/) · [GitHub repository](https://github.com/w3c-ccg/vdl-vocab)
@@ -175,9 +180,9 @@ The UN Economic Commission for Europe, through its UN Centre for Trade Facilitat
 
 #### EU Digital Product Passport — ESPR and the European Business Wallet
 
-The **Ecodesign for Sustainable Products Regulation (ESPR)**, in force since July 2024, creates the legal basis for DPP obligations across product categories being phased in 2026–2030 (batteries first, then textiles, electronics, construction). The DPP must use "secure, verifiable digital credentials in a standardized format" — in practice, W3C VCs.
+The **Ecodesign for Sustainable Products Regulation (ESPR)**, in force since July 2024, creates the legal basis for DPP obligations across product categories being phased in 2026–2030 (batteries first, then textiles, electronics, construction). The ESPR does not itself name a credential format; W3C VCs are one candidate (UNTP uses them, and the W3C charter lists DPP vocabularies as a tentative deliverable).
 
-The **European Business Wallet (EBW)**, a business-facing counterpart to the EUDI citizen wallet, is at present a legislative [proposal](https://digital-strategy.ec.europa.eu/en/library/proposal-regulation-establishment-european-business-wallets) (Commission, 19 November 2025; [Council negotiating position](https://www.consilium.europa.eu/en/press/press-releases/2026/06/09/european-business-wallets-council-adopts-negotiating-position/) adopted 9 June 2026; political agreement targeted for end-2026). Once adopted it would enable companies to issue and receive verifiable credentials including DPPs, licences, and power-of-attorney attestations. It connects the EUDI/eIDAS identity infrastructure directly to the DPP supply chain use case — the same wallet infrastructure that carries a driving licence as an mdoc or SD-JWT VC can carry a DPP as a W3C VC.
+The **European Business Wallet (EBW)**, a business-facing counterpart to the EUDI citizen wallet, is, as of December 2026, still a legislative [proposal](https://digital-strategy.ec.europa.eu/en/library/proposal-regulation-establishment-european-business-wallets) (Commission, 19 November 2025; [Council negotiating position](https://www.consilium.europa.eu/en/press/press-releases/2026/06/09/european-business-wallets-council-adopts-negotiating-position/) adopted 9 June 2026). The Council and Parliament reached a [provisional political agreement on 11 December 2026](https://www.consilium.europa.eu/en/press/press-releases/2026/12/11/european-business-wallets-council-and-parliament-strike-deal-on-digital-tools-to-simplify-interactions-with-public-authorities/); both must still formally adopt the text. Once adopted it would enable companies to issue and receive verifiable credentials including DPPs, licences, and power-of-attorney attestations. It connects the EUDI/eIDAS identity infrastructure directly to the DPP supply chain use case — the same wallet infrastructure that carries a driving licence as an mdoc or SD-JWT VC can carry a DPP as a W3C VC.
 
 This is a significant forcing function: the EU intends that **identity credentials** (driving licence → EUDI wallet) and **product credentials** (DPP → European Business Wallet) share the same trust infrastructure, credential formats, and presentation protocols — pushing the entire ecosystem toward format convergence.
 
@@ -218,10 +223,10 @@ The protocol adheres to Self-Sovereign Identity (SSI) principles — decentraliz
 
 | Protocol | Status | Role | VC/mdoc Support |
 |---|---|---|---|
-| **OID4VP 1.0** | OpenID Final (9 Jul 2025) | Presentation layer for both formats | Both W3C VC and mdoc |
-| **OID4VCI 1.0** | OpenID Final (16 Sep 2025) | Issuance protocol | Both W3C VC and mdoc |
+| **OID4VP 1.0** | OpenID Final (9 Jul 2025) | Presentation layer for all formats | W3C VC, SD-JWT VC and mdoc |
+| **OID4VCI 1.0** | OpenID Final (16 Sep 2025) | Issuance protocol | W3C VC, SD-JWT VC and mdoc |
 | **OpenID4VC HAIP 1.0** | OpenID Final (24 Dec 2025) | High-assurance profile unifying both | SD-JWT VC + mdoc |
-| **W3C Digital Credentials API** | W3C Working Draft (Sep 2026); shipped in Chrome 141+, Safari 26 | Browser-level wallet request | Both (format-agnostic) |
+| **W3C Digital Credentials API** | W3C Working Draft; shipped in Chrome 141+, Safari 26 | Browser-level wallet request | Both (format-agnostic) |
 | **GNAP (RFC 9635)** | IETF RFC (Oct 2024) | Next-gen authorization; VC assertions supported | W3C VC assertions |
 | **GNAP4VP** | Research / preprint (May 2025) | GNAP + VP for Data Spaces, M2M | W3C VC + SSI |
 | **UNTP / JSON-LD** | UNECE Rec. 49 (active) | DPP supply chain data exchange | W3C VC VCDM 2.0 (mandatory) |
@@ -242,12 +247,12 @@ The protocol adheres to Self-Sovereign Identity (SSI) principles — decentraliz
 
 **Production deployments — TSA-accepted mDLs**
 
-As of September 2026, **21 US states plus Puerto Rico** have [TSA-accepted mDL programs](https://www.tsa.gov/digital-id/participating-states): Alaska, Arizona, Arkansas, California, Colorado, Georgia, Hawaii, Illinois, Iowa, Kentucky, Louisiana, Maryland, Montana, New Mexico, New York, North Dakota, Ohio, Oklahoma, Utah, Virginia, and West Virginia. Delaware's state app is not ISO 18013-5-based and is not TSA-accepted. The TSA published a final rule in October 2024 permitting mobile IDs at airport security checkpoints; since REAL ID enforcement began on 7 May 2025, TSA accepts only mDLs derived from REAL ID-compliant cards.
+As of December 2026, **22 US states plus Puerto Rico** are on the [TSA list of accepted mDLs](https://www.tsa.gov/digital-id/participating-states): Alaska, Arizona, Arkansas, California, Colorado, Connecticut, Georgia, Hawaii, Illinois, Iowa, Kentucky, Louisiana, Maryland, Montana, New Mexico, New York, North Dakota, Ohio, Oklahoma, Utah, Virginia, and West Virginia. TSA's page notes that Utah's mDL will no longer be accepted from 1 January 2027 and West Virginia's from 4 May 2027; it gives no reason, so check before relying on either. Delaware's state app is not ISO 18013-5-based and is not TSA-accepted. The TSA published a final rule in October 2024 permitting mobile IDs at airport security checkpoints; since REAL ID enforcement began on 7 May 2025, TSA accepts only mDLs derived from REAL ID-compliant cards.
 
-Platform wallets: Apple Wallet holds state IDs for 16 states plus Puerto Rico (Virginia added August 2026, Oklahoma September 2026), Google Wallet for 11 states plus Puerto Rico, and Samsung Wallet for about nine states (California added April 2026). In June 2026 TSA and Google launched [TSA PreCheck Touchless ID via Google Wallet](https://www.tsa.gov/news/press/releases/2026/06/24/tsa-google-wallet-launch-new-tsa-precheck-touchless-id-opt) at 65 airports.
+Platform wallets: Apple Wallet holds state IDs for 16 states plus Puerto Rico (Virginia added August 2026, Oklahoma September 2026; [MacRumors, 9 December 2026](https://www.macrumors.com/2026/12/09/iphone-apple-wallet-drivers-licenses-states/)), Google Wallet for 12 states plus Puerto Rico (Oklahoma added October 2026; [9to5Google](https://9to5google.com/2026/10/10/google-wallet-state-ids/)), and Samsung Wallet for about nine states (California added April 2026). In June 2026 TSA and Google launched [TSA PreCheck Touchless ID via Google Wallet](https://www.tsa.gov/news/press/releases/2026/06/24/tsa-google-wallet-launch-new-tsa-precheck-touchless-id-opt) at 65 airports.
 
 Selected enrollment figures:
-- **California**: more than [3.5 million applications](https://www.gov.ca.gov/2026/07/13/governor-newsom-signs-dmv-modernization-law-expands-mobile-drivers-license-access-for-millions-of-californians/) by July 2026, now leading nationally. SB 169 (signed 13 July 2026) raised the pilot cap from 15% to 60% of licensed drivers. In the CA DMV App the licence is also expressed as a W3C VC using the [Verifiable Driver's License Vocabulary](https://w3c-ccg.github.io/vdl-vocab/), verifiable with CA DMV's open-source OpenCred.
+- **California**: about 1.9 million mDLs provisioned since August 2023, per the [DMV's mDL pilot report](https://www.dmv.ca.gov/portal/file/mdl-pilot-program-2026-pdf) (June 2026), now leading nationally. The Governor's office cites a larger number, more than [3.5 million applications](https://www.gov.ca.gov/2026/07/13/governor-newsom-signs-dmv-modernization-law-expands-mobile-drivers-license-access-for-millions-of-californians/), which counts applicants rather than provisioned licences; the two are not comparable. SB 169 (signed 13 July 2026) raised the pilot cap from 15% to 60% of licensed drivers. In the CA DMV App the licence is also expressed as a W3C VC using the [Verifiable Driver's License Vocabulary](https://w3c-ccg.github.io/vdl-vocab/), verifiable with CA DMV's open-source OpenCred.
 - **Louisiana**: ~1.8 million LA Wallet users (last public figure, May 2024)
 - **Arizona**: ~23% of licensed drivers (about 1.1 million) hold an mDL
 - **Georgia**: >800,000 downloads (GA DDS)
@@ -255,9 +260,11 @@ Selected enrollment figures:
 
 No authoritative national total exists; AAMVA does not publish one.
 
-**Trust infrastructure:** AAMVA's Digital Trust Service is the US trust anchor for mDL verification, and its [mDL Implementation Guidelines v1.6](https://www.aamva.org/identity/mobile-driver-license-digital-trust-service/for-issuing-authorities) (July 2026) are now required for participating issuers.
+**Trust infrastructure:** AAMVA's Digital Trust Service is the US trust anchor for mDL verification, and its [mDL Implementation Guidelines v1.6](https://aamva.org/publications-news/aamva-news/now-available-aamva%E2%80%99s-mobile-driver-license-(mdl)-implementation-guidelines-v1-6) (July 2026) must be followed by issuing authorities that [join the DTS](https://www.aamva.org/identity/mobile-driver-license-digital-trust-service/for-issuing-authorities), together with ISO/IEC 18013-5. AAMVA describes the DTS as a minimum viable product, and v1.6 refers to Part 7 and the W3C Digital Credentials API.
 
 **Regulatory acceptance:** On 8 September 2026 FinCEN, together with the OCC, FDIC, Federal Reserve and NCUA, issued [FAQs](https://www.fincen.gov/news/news-releases/fincen-issues-frequently-asked-questions-regarding-treatment-verifiable-digital) confirming that an unexpired government-issued verifiable digital credential such as an mDL can satisfy the Customer Identification Program rule's "government-issued identification" requirement for in-person or remote account opening. The rule neither requires nor prohibits acceptance.
+
+**Why signatures are not enough:** In September 2026 scans of over 150 million US and Canadian driver's licences were reportedly offered for sale after an identity-verification service was compromised (initial reporting, as summarized by [W3C on 7 October 2026](https://www.w3.org/press-releases/2026/data-breaches-identity-theft-and-revocation-a-real-world-case-study-on-why-w3c-is-developing-verifiable-credential-barcodes/); not independently confirmed here). A signature proves the data is genuine, not that the presenter is entitled to it; a copied signed barcode or image still verifies. Issuer-controlled revocation, for example through Bitstring Status List, is the defence W3C's VC Barcodes work proposes.
 
 **Online presentation (ISO 18013-7 / W3C VC):** Remote ID verification via 18013-7 is in early-adopter stage; full W3C VC interoperability across states is an ongoing fragmentation challenge.
 
@@ -271,12 +278,13 @@ No authoritative national total exists; AAMVA does not publish one.
 
 ### Canada
 
-**Status: No provincial digital driver's licence in production; legislative and wallet groundwork under way**
+**Status: No provincial digital driver's licence in production; legislative and wallet groundwork under way, Ontario announced a phased plan in October 2026**
 
-No Canadian province has launched a digital driver's licence. **Alberta** launched the [Alberta Wallet](https://www.alberta.ca/alberta-wallet) in August 2025 with a mobile health card; a driver's licence is listed only as a potential future document. **British Columbia** offers the BC Services Card app (the former BC Wallet functions were folded into it), which is a login and identity credential rather than a driving licence. **Ontario** paused its digital ID programme in 2024 and **Saskatchewan** halted its digital ID plan in 2022. **Quebec** adopted [Bill 82, the Act respecting the national digital identity](https://www.assnat.qc.ca/fr/travaux-parlementaires/projets-loi/projet-loi-82-43-1.html), on 22 October 2025; rollout of the provincial wallet is phased with no published launch date for the driver's licence. Earlier reports of RCMP-verified QR licences, a federal "Fit-to-Drive" status API and a 2026 intergovernmental pact could not be confirmed against any government source and have been removed.
+No Canadian province has launched a digital driver's licence. **Alberta** launched the [Alberta Wallet](https://www.alberta.ca/alberta-wallet) in August 2025 with a mobile health card; a driver's licence is listed only as a potential future document. **British Columbia** offers the BC Services Card app (the former BC Wallet functions were folded into it), which is a login and identity credential rather than a driving licence. **Ontario** paused its digital ID programme in 2024, then on 23 October 2026 announced a phased plan for optional digital provincial credentials starting with the Ontario Photo Card, with digital driver's licences and health cards later and no launch date ([CityNews](https://ottawa.citynews.ca/2026/10/23/ontario-introducing-digital-provincial-credentials-guaranteeing-access-to-physical-id/), [Biometric Update](https://www.biometricupdate.com/202610/ontario-to-introduce-digital-credentials-in-phased-plan-starting-with-ontario-photo-card)). **Saskatchewan** halted its digital ID plan in 2022. **Quebec** adopted [Bill 82, the Act respecting the national digital identity](https://www.assnat.qc.ca/fr/travaux-parlementaires/projets-loi/projet-loi-82-43-1.html), on 22 October 2025; rollout of the provincial wallet is phased with no published launch date for the driver's licence. Earlier reports of RCMP-verified QR licences, a federal "Fit-to-Drive" status API and a 2026 intergovernmental pact could not be confirmed against any government source and have been removed.
 
 **Resources:**
 - [Alberta Wallet](https://www.alberta.ca/alberta-wallet)
+- [Biometric Update — Ontario to introduce digital credentials in phased plan (Oct 2026)](https://www.biometricupdate.com/202610/ontario-to-introduce-digital-credentials-in-phased-plan-starting-with-ontario-photo-card)
 - [BC Services Card / BC Wallet](https://www2.gov.bc.ca/gov/content/governments/government-id/bc-wallet)
 - [Assemblée nationale du Québec — Bill 82](https://www.assnat.qc.ca/fr/travaux-parlementaires/projets-loi/projet-loi-82-43-1.html) · [ID Tech Wire — Quebec passes landmark digital ID law](https://idtechwire.com/quebec-passes-landmark-digital-id-law-emphasizing-privacy-and-user-control/)
 - [Canada.ca — Trusted access to digital services](https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/digital-credentials.html)
@@ -287,13 +295,13 @@ No Canadian province has launched a digital driver's licence. **Alberta** launch
 
 ### European Union — EUDI Wallet / eIDAS 2.0
 
-**Status: Mandated; first-wave pilots concluded; first national wallets in production; all member-state wallets due by end of 2026**
+**Status: Mandated; first-wave pilots concluded; Denmark and Italy in public use; the 24 December 2026 deadline for every member state to offer a wallet is eight days away and many are expected to miss it**
 
-eIDAS 2.0 (Regulation (EU) 2024/1183) was published on 30 April 2024 and entered into force on 20 May 2024. It is the most comprehensive government mandate for VC-based identity globally. Following the implementing acts adopted on 28 November 2024, all 27 EU member states must provide citizens with [European Digital Identity (EUDI) Wallets](https://digital-strategy.ec.europa.eu/en/policies/eudi-regulation) by **December 2026**, and regulated private relying parties (banks, telecoms, transport, health and others) must accept them from **24 December 2027**. The wallet must carry electronic attestations including **driving licences, professional qualifications, and bank account access** as SD-JWT VC or mdoc credentials.
+eIDAS 2.0 (Regulation (EU) 2024/1183) was published on 30 April 2024 and entered into force on 20 May 2024. It is the most comprehensive government mandate for VC-based identity globally. Following the implementing acts adopted on 28 November 2024, all 27 EU member states must make at least one [European Digital Identity (EUDI) Wallet](https://digital-strategy.ec.europa.eu/en/policies/eudi-regulation) available to citizens who want one by **24 December 2026**, and regulated private relying parties (banks, telecoms, transport, health and others) must accept them from **24 December 2027**. The wallet must carry electronic attestations including **driving licences, professional qualifications, and bank account access** as SD-JWT VC or mdoc credentials.
 
 The **4th Driving Licence Directive** ([Directive (EU) 2025/2205](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32025L2205), in force 25 November 2025) makes a mobile driving licence issued into the EUDI Wallet the main format across the EU. Member states must apply it by 26 November 2029, with the digital licence available EU-wide by 2030.
 
-**First national wallets are live.** Italy's IT-Wallet has operated inside the IO app since December 2024. Denmark launched [AltID](https://www.biometricupdate.com/202606/denmark-launches-altid-digital-wallet-for-proof-of-age-identity) on 3 June 2026, the first Nordic EUDI wallet in production, with zero-knowledge age verification. Denmark, France and Italy are in production pending EU notification; Germany targets 2 January 2027.
+**Two national wallets are in public use.** Denmark launched [AltID](https://www.biometricupdate.com/202606/denmark-launches-altid-digital-wallet-for-proof-of-age-identity) on 3 June 2026, with zero-knowledge age verification, and added a health card on 3 December. Italy's IT-Wallet has operated inside the IO app since December 2024 and became publicly available in its EUDI form on 4 December 2026. Both are described as pre-certification ([eID Easy status update, 14 December 2026](https://www.eideasy.com/blog/eu-digital-identity-wallets-december-2026)). France plans to open its production relying-party registry on 24 December and Germany targets a 2 January 2027 launch; other states are in pilot, with launches reported from late 2026 into 2028. Trackers disagree on details, so treat country-level status as indicative ([iGrant tracker](https://eudi-wallet-tracker.igrant.io/), [Signicat tracker](https://www.signicat.com/eudi-wallet-live-tracker)). I could not verify the current ARF version or driving-licence availability in any live wallet.
 
 The **POTENTIAL large-scale pilot**, conducted across **19 EU Member States plus Ukraine** and concluded in 2025, was the largest of the four first-wave pilots (POTENTIAL, EWC, DC4EU, NOBID), all of which have now concluded. Its [final report](https://www.digital-identity-wallet.eu/wp-content/uploads/2025/10/Potential-Final-Press-Release.docx.pdf) counts more than 140 organisations, 1,300+ tests and 1,000+ successful transactions, 249 of them cross-border, covering bank account opening, SIM registration, e-government, driving licence and age-restricted purchases. Second-wave pilots **APTITUDE** and **WE BUILD** (business wallets) launched in 2025 and are active.
 
@@ -308,7 +316,9 @@ The **POTENTIAL large-scale pilot**, conducted across **19 EU Member States plus
 | 2025 | First-wave pilots (POTENTIAL, EWC, DC4EU, NOBID) conclude; APTITUDE and WE BUILD start |
 | 25 Nov 2025 | 4th Driving Licence Directive in force (mDL in EUDI Wallet as main format) |
 | 3 Jun 2026 | Denmark AltID launched |
-| End 2026 | All member states must offer EUDI wallets |
+| 4 Dec 2026 | Italy IT-Wallet publicly available in EUDI form |
+| 24 Dec 2026 | All member states must offer at least one EUDI wallet (many expected to miss it) |
+| 2 Jan 2027 | Germany launch targeted |
 | 24 Dec 2027 | Regulated private relying parties must accept EUDI wallets |
 | 26 Nov 2029 | Driving Licence Directive application deadline; EU-wide digital licence by 2030 |
 
@@ -323,11 +333,11 @@ The **POTENTIAL large-scale pilot**, conducted across **19 EU Member States plus
 
 ### United Kingdom
 
-**Status: GOV.UK Wallet live (2025); digital driving licence in private testing, public launch pending**
+**Status: GOV.UK Wallet not yet generally available; digital driving licence in private testing, expected from 2027**
 
 Post-Brexit, the UK operates under its own [Digital Identity and Attributes Trust Framework (DIATF)](https://www.gov.uk/government/publications/uk-digital-identity-and-attributes-trust-framework-04), now statutory under the **Data (Use and Access) Act 2025** (gamma v0.4 became the first statutory trust framework on 1 December 2025; OfDIA will announce during 2026 when [version 1.0](https://www.gov.uk/government/publications/uk-digital-verification-services-trust-framework-1-0/uk-digital-verification-services-trust-framework-1-0-pre-release) replaces it).
 
-The GOV.UK Wallet hosts government-issued W3C Verifiable Credentials. The DVLA (Driver and Vehicle Licensing Agency) will issue **digitally-signed mDLs** into the wallet. Rollout: HM Armed Forces Veteran Card went live in 2025. The driving licence entered private testing in December 2025 and GDS said in [January 2026](https://gds.blog.gov.uk/2026/01/21/making-the-governments-first-digital-wallet-a-reality/) it would launch "later this year"; as of September 2026 it is still listed as forthcoming. UK digital ID sector actors have raised concerns about wallet interoperability and market access.
+The GOV.UK Wallet is intended to hold government-issued credentials; earlier versions of this report said W3C Verifiable Credentials, but the October 2026 GDS post names no credential format, so that is not verified. The DVLA (Driver and Vehicle Licensing Agency) will issue a digital driving licence into the wallet. The digital Veteran Card was the first credential. The driving licence entered private testing in December 2025 and GDS said in [January 2026](https://gds.blog.gov.uk/2026/01/21/making-the-governments-first-digital-wallet-a-reality/) it would launch "later this year". On 19 October 2026 GDS opened a [wallet sandbox to digital verification services](https://gds.blog.gov.uk/2026/10/19/opening-gov-uk-wallet-sandbox-to-digital-verification-services/) and said the digital driving licence will be introduced "from next year", so the 2026 target has slipped to 2027. The [GOV.UK Wallet page](https://www.gov.uk/wallet) still lists the licence as future. Some press coverage claiming the licence is live conflicts with these official sources. UK digital ID sector actors have raised concerns about wallet interoperability and market access.
 
 **Resources:**
 - [GOV.UK — UK Digital Identity and Attributes Trust Framework](https://www.gov.uk/government/publications/uk-digital-identity-and-attributes-trust-framework-04)
@@ -343,7 +353,7 @@ The GOV.UK Wallet hosts government-issued W3C Verifiable Credentials. The DVLA (
 
 **Status: Production deployments, ISO 18013-5 aligned, international interoperability work underway**
 
-Digital driver licences are live in **New South Wales, Victoria, Queensland and South Australia**; the **Northern Territory** is launching before the end of 2026, **Western Australia** plans 2027, and Tasmania and the ACT are exploring. All jurisdictions agreed in June 2024 to align on ISO/IEC 18013 and 23220, and Austroads' [Digital Trust Service](https://austroads.gov.au/drivers-and-vehicles/digital-trust-service) is harmonising verification nationally.
+Digital driver licences are live in **New South Wales, Victoria, Queensland and South Australia**; the **Northern Territory** passed the Motor Vehicles Legislation Amendment (Digital Licences) Act 2026 (commenced 6 November 2026) and is aiming for availability by the end of 2026, with its [Territory Services](https://service.nt.gov.au/digital-driver-licence) apps still described as being developed and no go-live date confirmed; **Western Australia** plans 2027, and Tasmania and the ACT are exploring. All jurisdictions agreed in June 2024 to align on ISO/IEC 18013 and 23220, and Austroads' [Digital Trust Service](https://austroads.gov.au/drivers-and-vehicles/digital-trust-service) is harmonising verification nationally.
 - **Queensland**: First Australian mDL aligned with ISO 18013-5 (November 2023); more than [1.4 million Digital Licence app customers](https://statements.qld.gov.au/statements/105727) by July 2026. Cited as a potential global model for mDL deployment architecture.
 - **Victoria**: statewide digital driver licence launched **May 2024**.
 
@@ -459,11 +469,11 @@ South Africa's Department of Transport has announced a mobile driver's licence (
 
 | Region | Jurisdiction | Status | Format | Notes |
 |---|---|---|---|---|
-| **NA** | USA (21 states + PR) | Production | ISO 18013-5 / mdoc | TSA-accepted; CA >3.5M applications; FinCEN CIP acceptance Sep 2026 |
-| **NA** | Canada | No DDL in production | — | Alberta Wallet (health card) 2025; Quebec Bill 82 adopted Oct 2025 |
-| **EU** | EU 27 member states | Mandated law (EUDI) | SD-JWT VC + mdoc | Dec 2026 deadline; DK/IT/FR live; mDL directive in force Nov 2025 |
-| **EU** | UK | Wallet live; mDL pending | W3C VC (mDL via DVLA) | GOV.UK Wallet; DUA Act 2025; licence in private testing |
-| **APAC** | Australia (NSW, VIC, QLD, SA; NT 2026) | Production | ISO 18013-5 / 23220 | QLD >1.4M users; Austroads Digital Trust Service |
+| **NA** | USA (22 states + PR) | Production | ISO 18013-5 / mdoc | TSA list: 22 states + PR (UT, WV sunsetting 2027); CA ~1.9M provisioned (DMV, Jun 2026); FinCEN CIP acceptance Sep 2026 |
+| **NA** | Canada | No DDL in production | — | Alberta Wallet (health card) 2025; Quebec Bill 82 Oct 2025; Ontario phased plan announced Oct 2026 |
+| **EU** | EU 27 member states | Mandated law (EUDI) | SD-JWT VC + mdoc | 24 Dec 2026 deadline; DK and IT in public use, FR and DE imminent; mDL directive in force Nov 2025 |
+| **EU** | UK | Wallet limited; mDL pending | Not stated by GDS | GOV.UK Wallet; DUA Act 2025; licence in private testing, due 2027 |
+| **APAC** | Australia (NSW, VIC, QLD, SA; NT law passed Nov 2026) | Production | ISO 18013-5 / 23220 | QLD >1.4M users; Austroads Digital Trust Service |
 | **APAC** | Japan | Production | My Number Card (Android 2023, iPhone 2025) | Licence on physical card chip since Mar 2025; not yet on phone |
 | **APAC** | South Korea | Production | ISO 18013-5 | Trilateral interop (JP, AU) |
 | **APAC** | India | Production (DigiLocker) | Signed docs → W3C VC direction | ~717M users; DL legally accepted |
@@ -477,16 +487,28 @@ South Africa's Department of Transport has announced a mobile driver's licence (
 
 ## Unverified Claims
 
-The following statements are retained from earlier drafts but could not be confirmed against a primary source in the September 2026 review: Queensland's early "~15% digital penetration"; the Brazil–Uruguay "39 services by end-2025" figure; the Latin American VC pilot participant list (Argentina, Brazil, Costa Rica, Dominican Republic, Paraguay, Uruguay); the UAE "~60% adult digital ID coverage" figure; and the exact credential format used for My Number Card on iPhone.
+The following statements are retained from earlier drafts but could not be confirmed against a primary source in the September 2026 review (and not re-checked in December 2026, except where noted elsewhere): Queensland's early "~15% digital penetration"; the Brazil–Uruguay "39 services by end-2025" figure; the Latin American VC pilot participant list (Argentina, Brazil, Costa Rica, Dominican Republic, Paraguay, Uruguay); the UAE "~60% adult digital ID coverage" figure; and the exact credential format used for My Number Card on iPhone. Also unverified: the outcome of the ISO/IEC 18013-5 second-edition DIS ballot; the ballot outcome of W3C's PAS submission of VCDM 2.0 to ISO/IEC JTC 1; Samsung Wallet's "about nine states"; why TSA is dropping Utah and West Virginia in 2027; and the over-150-million licence-scan breach, which rests on initial reporting summarized by W3C.
 
 ---
 
 ## Key Cross-Cutting Resources
 
 - [W3C — Verifiable Credentials 2.0 press release](https://www.w3.org/press-releases/2025/verifiable-credentials-2-0/)
+- [W3C CCG — Verifiable Driver's License vocabulary repository](https://github.com/w3c-ccg/vdl-vocab)
+- [AAMVA — mDL Implementation Guidelines v1.6](https://aamva.org/publications-news/aamva-news/now-available-aamva%E2%80%99s-mobile-driver-license-(mdl)-implementation-guidelines-v1-6)
 - [Everycred — 2025 State of Verifiable Credential Report](https://everycred.com/blog/2025-state-of-verifiable-credential-report/)
 - [Trinsic — 2025 Landscape of Global Digital ID Adoption](https://trinsic.id/2025-landscape-of-global-digital-id-adoption/)
 - [FIDO Alliance — Passkeys and Verifiable Digital Credentials (White Paper, 2025)](https://fidoalliance.org/passkeys-and-verifiable-digital-credentials-a-harmonized-path-to-secure-digital-identity/)
 - [GS1 — VCs and DIDs Technical Landscape](https://ref.gs1.org/docs/2025/VCs-and-DIDs-tech-landscape)
 - [Regula — Mobile Driver's License 2026 Global Status](https://regulaforensics.com/blog/mobile-drivers-license-verification/)
 - [Corbado — ISO 18013-7 mDLs in Bank Onboarding and KYC (2026)](https://www.corbado.com/blog/iso-18013-7-mdl-bank-kyc-onboarding)
+
+---
+
+## Related reports in this repository
+
+- [W3C Verifiable Credentials: completeness, decentralization and ecosystem readiness](w3c-verifiable-credentials-completeness-analysis.md)
+- [Vehicle Verifiable Credentials explainer](vehicle-verifiable-credentials-explainer.md)
+- [Why motor vehicle agencies should adopt VVC](dmv-vvc-adoption-business-case.md)
+- [VC automotive insurance business case](vc-automotive-insurance-business-case.md)
+- [Open-source wallets for AOSP](aosp-open-source-wallets-comparison.md)

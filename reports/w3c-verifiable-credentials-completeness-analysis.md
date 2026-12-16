@@ -87,7 +87,7 @@ OpenID4VCI and OpenID4VP carry **all three** major formats: W3C VC, IETF SD-JWT 
 | "VC doesn't scale because it phones home." | It does not. Issuer keys, status lists and linked resources such as JSON-LD context files are fetched occasionally, then cached. After that any number of credentials verify locally. |
 | "JSON-LD makes VC insecure." | Digests of externally linked resources can be included in the credential, so changed resources are detectable. The specification publishes hashes of the core context files, and the same practice is encouraged for other vocabularies. |
 | "VC has no way to discover anything about the issuer." | The Recognized Entities specification (section 1.3) links an issuer or credential to another organization's credential that recognizes it, and is designed to interoperate with X.509 CA lists and ETSI Trust Service Lists. It is still a Working Draft. Issuer keys can be discovered today through the finished Controlled Identifiers and DID specifications, web PKI or a jurisdictional trust registry. |
-| "A digitally signed credential or barcode cannot be misused." | A signature proves the data is genuine, not that the person presenting it is entitled to it. Signed barcodes and document images can be copied, and a copy passes signature checks. In September 2026, scans of about 160 million US and Canadian driver's licences were reportedly offered for sale after an identity-verification service was compromised. The defence is issuer-controlled revocation: once a document is known to be compromised, a status check through Bitstring Status List makes every later verification fail ([W3C, 7 Oct 2026](https://www.w3.org/press-releases/2026/data-breaches-identity-theft-and-revocation-a-real-world-case-study-on-why-w3c-is-developing-verifiable-credential-barcodes/)). |
+| "A digitally signed credential or barcode cannot be misused." | A signature proves the data is genuine, not that the person presenting it is entitled to it. Signed barcodes and document images can be copied, and a copy passes signature checks. In September 2026, scans of over 150 million US and Canadian driver's licences were reportedly offered for sale after an identity-verification service was compromised. The defence is issuer-controlled revocation: once a document is known to be compromised, a status check through Bitstring Status List makes every later verification fail ([W3C, 7 Oct 2026](https://www.w3.org/press-releases/2026/data-breaches-identity-theft-and-revocation-a-real-world-case-study-on-why-w3c-is-developing-verifiable-credential-barcodes/)). |
 | "JSON-LD is too heavy." | It is a fair point for some pipelines. W3C also standardizes JOSE/COSE securing, which needs no canonicalization, and CBOR-LD for compact barcodes. |
 
 ### 1.6 Adoption beyond California and ISO submission
@@ -189,7 +189,8 @@ The California DMV issues its digital licence in two forms, and both use open vo
   - v1 is staged.
 - Open issue [#1](https://github.com/COVESA/vehicle-credentials-vocabulary/issues/1) collects minimum proof-of-insurance data requirements across US states, **Canadian provinces** and the EU.
 - **Editors include Ted Guild (Geotab)** alongside Manu Sporny (Digital Bazaar). MPL-2.0 licence; semantic versioning with release candidates; published JSON-LD contexts; public issue tracker.
-- The California DMV Wallet already holds vehicle title credentials.
+- The California DMV Wallet already holds vehicle title and registration credentials, both in production.
+- Background: the [VVC explainer](vehicle-verifiable-credentials-explainer.md) and the business cases for [motor vehicle agencies](dmv-vvc-adoption-business-case.md), [OEMs](oem-vvc-adoption-business-case.md) and [insurers](vc-automotive-insurance-business-case.md).
 
 ### 3.3 Planned extensions
 
@@ -199,9 +200,10 @@ Both are developed in the [COVESA commercial-vehicles](https://github.com/COVESA
   - A proposed `VehicleInspectionCredential` built on the VVC namespace.
   - Requirements surveyed across the US, Canada (including Ontario DriveON and the Safety Standards Certificate, and NSC Standard 13 commercial inspections), the EU and Asia.
   - A draft VSS overlay so that connected vehicles can produce inspection evidence automatically, including for automated vehicles.
+  - The [status of the credential and the standards it relies on](vehicle-inspection-credential-data-requirements.md#status-of-the-credential-and-the-standards-it-relies-on), including Recognized Entities for accredited stations and VC Barcodes for printed certificates.
 - **Insurance First Notice of Loss (FNOL).** See the [FNOL standards analysis](connected-vehicle-fnol-vc-standards.md).
-  - FNOL endpoint and consent terms on proof-of-insurance credentials.
-  - An in-vehicle prototype planned on the COVESA Android Automotive (AOSP) track.
+  - FNOL endpoint and consent terms on proof-of-insurance credentials. The insurer view is in the [insurance business case](vc-automotive-insurance-business-case.md).
+  - An in-vehicle prototype planned on the COVESA Android Automotive (AOSP) track. See the [AOSP wallet use cases and standards](aosp-vc-wallet-use-cases-standards.md).
 
 Regional requirements, such as Ontario licence classes, the Z air-brake endorsement, CVOR, the vehicle permit and DriveON inspections, belong in these vocabularies. The editors and the participating organizations are willing to address them. Changes are proposed through GitHub issues and pull requests and reviewed in the open.
 
@@ -216,15 +218,17 @@ Regional requirements, such as Ontario licence classes, the Z air-brake endorsem
 |---|---|---|---|---|
 | [digitalbazaar/vc](https://github.com/digitalbazaar/vc), [data-integrity](https://github.com/digitalbazaar/data-integrity), [ecdsa-sd-2023](https://github.com/digitalbazaar/ecdsa-sd-2023-cryptosuite), [bbs-2023](https://github.com/digitalbazaar/bbs-2023-cryptosuite), [vc-bitstring-status-list](https://github.com/digitalbazaar/vc-bitstring-status-list) | Digital Bazaar (W3C specification editors) | BSD-3 | JavaScript | Reference-quality implementations of the W3C Recommendations |
 | [spruceid/ssi](https://github.com/spruceid/ssi), [SpruceKit Mobile](https://github.com/spruceid/sprucekit-mobile) | SpruceID (built the CA DMV Wallet) | Apache-2.0 | Rust, Swift, Kotlin | VC, JOSE/COSE, SD-JWT, mdoc; very active (Dec 2026) |
-| [Credo](https://github.com/openwallet-foundation/credo-ts), [ACA-Py](https://github.com/openwallet-foundation/acapy), [Bifold wallet](https://github.com/openwallet-foundation/bifold-wallet) | OpenWallet Foundation (Linux Foundation) | Apache-2.0 | TypeScript, Python | OpenID4VCI/VP, SD-JWT VC, mdoc, W3C VC |
-| [Multipaz](https://github.com/openwallet-foundation/multipaz) | OpenWallet Foundation (from Google) | Apache-2.0 | Kotlin | ISO 18013-5/-7 mdoc and the Digital Credentials API, for the mdoc side of dual issuance |
+| [Credo](https://github.com/digital-credential-frameworks/credo-ts), [ACA-Py](https://github.com/digital-credential-frameworks/acapy), [Bifold wallet](https://github.com/digital-credential-frameworks/bifold-wallet) | `digital-credential-frameworks` GitHub organization (moved from the OpenWallet Foundation in Nov 2026) | Apache-2.0 | TypeScript, Python | OpenID4VCI/VP, SD-JWT VC, mdoc, W3C VC |
+| [Multipaz](https://github.com/openwallet-foundation/multipaz) | OpenWallet Foundation (from Google; OWF moves into LF Decentralized Trust on 1 Jan 2027) | Apache-2.0 | Kotlin | ISO 18013-5/-7 mdoc and the Digital Credentials API, for the mdoc side of dual issuance |
 | [walt.id identity](https://github.com/walt-id/waltid-identity) | walt.id | Apache-2.0 | Kotlin | Issuer, verifier and wallet APIs; all three formats |
 | [Veramo](https://github.com/decentralized-identity/veramo) | Decentralized Identity Foundation | Apache-2.0 | TypeScript | Modular VC/DID agent |
 | [Traction](https://github.com/bcgov/traction), [BC Wallet](https://github.com/bcgov/bc-wallet-mobile), [vc-authn-oidc](https://github.com/bcgov/vc-authn-oidc) | **Province of British Columbia** | Apache-2.0 | TypeScript, Python | A Canadian government precedent for open-source credential infrastructure |
 | [Learner Credential Wallet](https://github.com/digitalcredentials/learner-credential-wallet) | MIT Digital Credentials Consortium | MIT | TypeScript | VC wallet |
-| [Inji Wallet](https://github.com/mosip/inji-wallet) | MOSIP | MIT | TypeScript | National-scale VC wallet; OpenID4VCI |
+| [Inji Wallet](https://github.com/inji/inji-wallet) | MOSIP | MIT | TypeScript | National-scale VC wallet; OpenID4VCI |
 | [OpenCred](https://github.com/stateofca/opencred) | California DMV | BSD-3 | JavaScript | Production government verifier |
 | [VCDM 2.0 test suite](https://github.com/w3c/vc-data-model-2.0-test-suite) | W3C VC WG | W3C | JavaScript | Conformance testing for procurement acceptance |
+
+Project status, licences and recent releases are compared in [Open-source wallets for AOSP](aosp-open-source-wallets-comparison.md).
 
 A vendor selected by a jurisdiction does not need to build credential cryptography, status lists or protocol handling from scratch. That lowers cost and risk and avoids lock-in to proprietary code. Public procurement can require conformance to the W3C test suites and the OpenID Foundation conformance tests.
 
@@ -240,6 +244,7 @@ A vendor selected by a jurisdiction does not need to build credential cryptograp
 ## 6. Open items before citing externally
 
 - The VVC specification page still says "This is an experimental vocabulary." A fix is proposed in [COVESA/vehicle-credentials-vocabulary#17](https://github.com/COVESA/vehicle-credentials-vocabulary/pull/17).
+- US state, TSA and international status is tracked in the [digital driver's licence global status](vc-driver-license-global-status-2025.md) report.
 - Figures for California DMV mDL adoption differ between sources: about 1.9M provisioned (DMV pilot report, June 2026) versus more than 3.5M applications (Governor's release, July 2026). Quote one, with its source.
 - Check whether the Sep 2026 ISO announcement on sponsored free access to the 18013 and 23220 series applies, before contrasting the access terms of ISO and W3C.
 - The ISO/IEC JTC 1 PAS submission of VCDM 2.0 (section 1.6): confirm ballot status before citing it.
@@ -248,7 +253,7 @@ A vendor selected by a jurisdiction does not need to build credential cryptograp
 - Confirm the current maturity of VC Barcodes and Bitstring Status List v1.1, and check for drafts of VC Forgery Defense and Quantum-Resistant Cryptosuites newer than those cited (section 1.3).
 - VCALM: confirm with the editors how it relates to the earlier VC API before describing it in detail.
 - Republication of Data Integrity, EdDSA and ECDSA (section 1.1): confirm the date and the algorithm changes before citing them.
-- The September 2026 breach of about 160 million licence scans (section 1.5) is based on initial reporting as summarized by W3C. Check for later reporting before citing figures or the source of the breach.
+- The September 2026 breach of over 150 million licence scans (section 1.5) is based on initial reporting as summarized by W3C. Check for later reporting before citing figures or the source of the breach.
 - GS1 status (section 1.6): use "being brought into production" only if the JTC 1 submission or a newer GS1 source says so; the May 2025 release describes cautious implementation after pilots.
 
 ## Related reports in this repository
@@ -259,3 +264,7 @@ A vendor selected by a jurisdiction does not need to build credential cryptograp
 - [VC automotive insurance business case](vc-automotive-insurance-business-case.md)
 - [Digital driver's licence global status](vc-driver-license-global-status-2025.md)
 - [Open-source wallets for AOSP](aosp-open-source-wallets-comparison.md)
+- [AOSP VC wallet use cases and standards](aosp-vc-wallet-use-cases-standards.md)
+- [Connected-vehicle FNOL and VC standards](connected-vehicle-fnol-vc-standards.md)
+- [Vehicle inspection credential data requirements](vehicle-inspection-credential-data-requirements.md)
+- [Insuring autonomous vehicles: data requirements (whitepaper)](COVESA_Whitepaper_Insuring_Autonomous_Vehicles_Data_Requirements.md)

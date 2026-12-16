@@ -1,7 +1,7 @@
 # Streamlining Connected Vehicle Incident Reporting to Insurers
 ## A Proof-of-Insurance Credential with an FNOL Endpoint: Scope, Workflow, and Standards Landscape
 
-*Revised September 2026 (first draft May 2026)*
+*Revised September 2026, with credential-standards updates in December 2026 (first draft May 2026)*
 
 ---
 ## Disclaimer: Work in progress. Contributions from GenAI may be inaccurate representations. This revision incorporates reviewer feedback and a fact-check pass; see the Revision Notes at the end for what changed.
@@ -26,7 +26,7 @@ The remainder of this document sets out COVESA's scope (Section 1), the problem 
 
 | COVESA defines | COVESA reuses (does not define) | COVESA maps between |
 |---|---|---|
-| `ProofOfInsuranceCredential` and related terms in the Vehicle Credentials Vocabulary (already in VVC v1.0) | Insurer claims messages: ACORD 2 and ACORD P&C XML / NGDS (US), CSIO FNOL (Canada), BiPRO 503 / GDV, EDICourtage, SIVI and other national formats (EU) | VSS signals → accident-report fields (VEDS / MSD) |
+| `ProofOfInsuranceCredential` and related terms in the Vehicle Credentials Vocabulary (in the current VVC release candidate) | Insurer claims messages: ACORD 2 and ACORD P&C XML / NGDS (US), CSIO FNOL (Canada), BiPRO 503 / GDV, EDICourtage, SIVI and other national formats (EU) | VSS signals → accident-report fields (VEDS / MSD) |
 | `fnolEndpoint` — the insurer's FNOL intake address carried in the credential (proposed) | Emergency crash data sets: APCO/NENA VEDS (ANS 2.102.1-2022), eCall MSD (EN 15722) | Accident report → ACORD / CSIO / national claim-notification aggregates |
 | Consent terms carried with the credential: prior consent scope and in-vehicle consent expression (proposed) | Credential and wallet stack: W3C VC 2.0, DIDs, OpenID4VCI / OpenID4VP, ISO/IEC 18013-5 / TS 18013-7, EUDI Wallet ARF | POI credential → existing proof-of-insurance conventions (US e-ID card, CA eSlip, EU certificate / Green Card) |
 | FNOL submission profile: envelope, minimal-notice vs full-report payloads, acknowledgment, status (proposed) | Consent law and guidance: GDPR / EDPB, EU Data Act, US state privacy law | Consent expression → legal requirements per jurisdiction |
@@ -64,7 +64,7 @@ FNOL Submission                 (signed by vehicle / holder; accident report, VS
 
 Static vehicle identity lives only in the registration credential; the POI and the FNOL reference it rather than restating VIN and plate.
 
-**Already in VVC v1.0:** `ProofOfInsuranceCredential`, `VehicleInsuranceCredential`, `VehicleInsuranceInformation`, `CoverageLimit`, `coverageType`, `coverageLimitPerPerson` / `coverageLimitPerAccident`, `jurisdictionValidity`, `insurerCode`, `issuingBureau`, `naicNumber`, `minimumLegalCoverageConfirmed`, `policyNumber`, `policyStartDate` / `policyEndDate`, `insuranceProvider`, `policyHolder`, `namedInsured`, `insuredAddress`. The vocabulary states that `ProofOfInsuranceCredential` is equivalent to the US insurance ID card, Canadian pink slip, EU national certificate and the Green Card.
+**Already in VVC (release candidate v1rc5, 19 Oct 2026; v1.0 is staged):** `ProofOfInsuranceCredential`, `VehicleInsuranceCredential`, `VehicleInsuranceInformation`, `CoverageLimit`, `coverageType`, `coverageLimitPerPerson` / `coverageLimitPerAccident`, `jurisdictionValidity`, `insurerCode`, `issuingBureau`, `naicNumber`, `minimumLegalCoverageConfirmed`, `policyNumber`, `policyStartDate` / `policyEndDate`, `insuranceProvider`, `policyHolder`, `namedInsured`, `insuredAddress`. The vocabulary states that `ProofOfInsuranceCredential` is equivalent to the US insurance ID card, Canadian pink slip, EU national certificate and the Green Card.
 
 **Proposed additions (the COVESA work item):**
 
@@ -117,7 +117,7 @@ Context vocabularies for later enrichment (police report, circumstances): MMUCC 
 
 **Fleet variant.** For commercial fleets the policyholder is the operator, who gives the prior consent and typically receives the notice through the fleet management platform, which may act as submission agent.
 
-**Consent evidence.** Consent travels with the FNOL as a record structured per ISO/IEC TS 27560:2023 (consent record information structure, derived from the Kantara Consent Receipt; a W3C DPV mapping exists), satisfying GDPR Article 7 demonstrability and the "separate affirmative consent" standard set by the 2025 FTC and California Privacy Protection Agency orders against GM/OnStar.
+**Consent evidence.** Consent travels with the FNOL as a record structured per ISO/IEC TS 27560:2023 (consent record information structure, derived from the Kantara Consent Receipt; a W3C DPV mapping exists), satisfying GDPR Article 7 demonstrability and the "separate affirmative consent" standard set by the FTC and California Privacy Protection Agency actions against GM/OnStar.
 
 ### 3.4 In-vehicle interaction: the AOSP head unit
 
@@ -197,19 +197,20 @@ Theft follows the same pattern with a `theft` incident type: detection of unauth
 
 - **VSS**: signal taxonomy and the evidence layer of the FNOL (Section 3.2 for the correct airbag and safety signal paths).
 - **S2DM**: GraphQL-based data model; the incident model (`VehicleTheftIncident` complete; `AccidentReport`, `UnsafeDriving` stubs) is the schema home for the accident report's structured content.
-- **Vehicle Credentials Vocabulary (VVC) v1.0**: `ProofOfInsuranceCredential` and insurance terms (Section 3.1); no FNOL term yet.
+- **Vehicle Credentials Vocabulary (VVC)** ([repository](https://github.com/COVESA/vehicle-credentials-vocabulary)): `ProofOfInsuranceCredential` and insurance terms (Section 3.1); no FNOL term yet. Release candidate v1rc5 (19 Oct 2026), v1.0 staged.
 - **Commercial & Fleet Vehicle Expert Group** and the data collection campaigns: the natural home for this work item.
 - **AOSP App Framework Standardization** and **In-Car Wallet (payments)** projects: adjacent; no VC-wallet or consent deliverable yet.
 
 ### 4.4 Verifiable credentials and identity
 
-- **W3C Verifiable Credentials 2.0 family** — Recommendations 15 May 2025: Data Model 2.0, Data Integrity 1.0, EdDSA/ECDSA cryptosuites, VC-JOSE-COSE, Controlled Identifiers, **Bitstring Status List 1.0** (revocation / mid-term cancellation).
-- **W3C DIDs 1.0** — insurer DID with `service` entry as an alternative endpoint-discovery path.
-- **OpenID4VP 1.0** (final 9 July 2025) and **OpenID4VCI 1.0** (final 16 September 2025) — issuance of the POI credential and presentation of the FNOL.
+- **W3C Verifiable Credentials 2.0 family** — Recommendations 15 May 2025: [Data Model 2.0](https://www.w3.org/TR/vc-data-model-2.0/), [Data Integrity 1.0](https://www.w3.org/TR/vc-data-integrity/), [EdDSA](https://www.w3.org/TR/vc-di-eddsa/) and [ECDSA](https://www.w3.org/TR/vc-di-ecdsa/) cryptosuites (ECDSA includes selective disclosure), [VC-JOSE-COSE](https://www.w3.org/TR/vc-jose-cose/), [Controlled Identifiers](https://www.w3.org/TR/cid-1.0/), **[Bitstring Status List 1.0](https://www.w3.org/TR/vc-bitstring-status-list/)** (revocation / mid-term cancellation). Data Integrity and the EdDSA and ECDSA cryptosuites are due for a quick republication that moves to safer algorithms without changing the data model. Status of every layer: [completeness analysis](w3c-verifiable-credentials-completeness-analysis.md#11-finished-w3c-recommendations).
+- **W3C work in progress that matters for insurers:** [VC Forgery Defense](https://www.w3.org/TR/vc-forgery-defense-1.0/) (Working Draft, 25 Aug 2026) lets an issuer publish witness lists so a verifier can detect credentials forged with a stolen issuer key. [Quantum-Resistant Cryptosuites](https://www.w3.org/TR/vc-di-quantum-resistant-1.0/) (First Public Working Draft, 16 Jun 2026) is experimental and not for production. [VC Barcodes](https://www.w3.org/TR/vc-barcodes-1.0/) could secure a printed insurance card; the California DMV prints them on new licences. See [section 1.3](w3c-verifiable-credentials-completeness-analysis.md#13-in-progress-stated-openly).
+- **[W3C DIDs 1.0](https://www.w3.org/TR/did-core/)** (Recommendation, 2022) — insurer DID with `service` entry as an alternative endpoint-discovery path.
+- **OpenID4VP 1.0** (OpenID Foundation Final, 9 July 2025) and **OpenID4VCI 1.0** (Final, 16 September 2025) — issuance of the POI credential and presentation of the FNOL. Both carry W3C VC, SD-JWT VC and mdoc, so the choice of credential format does not lock in the protocol.
 - **ISO/IEC 18013-5** (mDL, mdoc) and **ISO/IEC TS 18013-7:2025** (second edition, May 2025; adds Digital Credentials API retrieval). Note: 18013-7 is a Technical Specification; the 2024 first edition is withdrawn.
 - **ISO/IEC 23220** series — generic mdoc building blocks enabling a non-mDL mdoc such as a proof-of-insurance doctype.
-- **IETF SD-JWT** (RFC 9901) and SD-JWT VC (draft) — selective disclosure; **Token Status List** (draft).
-- **W3C Digital Credentials API** — shipped in Chrome 141 and Safari 26 (September 2025); phone-side holder path for Section 3.4.
+- **IETF SD-JWT** ([RFC 9901](https://www.rfc-editor.org/info/rfc9901)) and SD-JWT VC (draft) — a separate IETF approach that competes with the W3C JOSE/COSE Recommendation rather than extending it. It is an alternative credential format for the POI. **Token Status List** (draft) is its status mechanism.
+- **[W3C Digital Credentials API](https://www.w3.org/TR/digital-credentials/)** (Working Draft) — shipped in Chrome 141 and Safari 26 (September 2025); phone-side holder path for Section 3.4.
 - **EUDI Wallet ARF** (v2.x) and the QEAA/EAA implementing regulations (July 2025).
 - **OpenWallet Foundation Multipaz** — mdoc + SD-JWT VC SDK with OpenID4VP/VCI; 1.0 expected around end 2026.
 - **DIF** Presentation Exchange; **Trust over IP** Trust Registry Query Protocol v2.0 (now a ToIP Approved Deliverable, not an Implementers Draft).
@@ -221,7 +222,7 @@ Theft follows the same pattern with a `theft` incident type: detection of unauth
 - **GDPR** Articles 6/7; **EDPB Guidelines 01/2020 v2.0** (connected vehicles; insurers are addressees; ePrivacy Article 5(3) consent for terminal access).
 - **EU Data Act** (Regulation (EU) 2023/2854), applicable from 12 September 2025; Articles 4–5 user rights to access and share connected-product data; vehicle-data Guidance C/2025/5026.
 - **eIDAS 2.0** (Regulation (EU) 2024/1183, in force 20 May 2024): Member States to offer an EUDI Wallet by about December 2026; private relying parties subject to strong-authentication obligations "including in the areas of transport, energy, banking and financial services…" must accept the wallet about 36 months after the implementing acts (~December 2027). *Insurance is not named explicitly*; insurers are covered insofar as they are financial-services relying parties. The May 2026 draft overstated this.
-- **US:** state privacy law (CCPA/CPRA); the CPPA connected-vehicle enforcement sweep and the January 2025 FTC order against GM/OnStar (separate affirmative consent for sharing geolocation and driving data) are the operative precedents.
+- **US:** state privacy law (CCPA/CPRA); the CPPA connected-vehicle enforcement sweep and the FTC order against GM/OnStar (proposed January 2025, finalised January 2026; separate affirmative consent for sharing geolocation and driving data) are the operative precedents.
 - **ISO/IEC TS 27560:2023** consent record structure; **W3C DPV** vocabulary and its 27560 guide; IEEE 7012-2025 machine-readable privacy terms.
 - **Android Automotive**: `CarUxRestrictions`, Driver Distraction Guidelines; NHTSA visual-manual distraction guidelines (voluntary). "Privacy Sandbox" is unrelated to in-vehicle consent and is not cited.
 - **UNECE WP.29/GRVA**: data protection and vehicle data access are agenda items; no deliverable yet.
@@ -240,7 +241,7 @@ Theft follows the same pattern with a `theft` incident type: detection of unauth
 | **APCO / NENA** | VEDS | Reuse of VEDS 3.1 as the NA accident-report shape |
 | **CEN TC 278 (eCall)** | MSD, NG eCall | Reuse of MSD as the EU accident-report shape |
 | **COVESA VVC editors; CV Expert Group; AOSP App Framework group** | Vocabulary, incident model, head-unit consent | Host the proposal, S2DM alignment, reference consent UX |
-| **W3C VC WG / CCG** | VC 2.0, status lists | Extension vocabulary review |
+| **W3C VC WG / CCG** | VC 2.0, status lists, [VDL vocabulary](https://github.com/w3c-ccg/vdl-vocab) | Extension vocabulary review |
 | **OpenID Foundation DCP WG** | OpenID4VCI / VP | Issuance and presentation profile |
 | **EUDI Wallet consortium / Commission** | ARF, attestation rulebooks | Register a Proof-of-Insurance rulebook |
 | **OpenWallet Foundation** | Multipaz, wallet infrastructure | Head-unit wallet reference implementation |
@@ -255,7 +256,7 @@ Theft follows the same pattern with a `theft` incident type: detection of unauth
 
 | Gap | Current state | What is needed | Owner |
 |---|---|---|---|
-| FNOL endpoint in the POI credential | VVC v1.0 has `ProofOfInsuranceCredential` but no endpoint term | `fnolEndpoint` property | COVESA VVC |
+| FNOL endpoint in the POI credential | VVC has `ProofOfInsuranceCredential` but no endpoint term | `fnolEndpoint` property | COVESA VVC |
 | Consent terms with the credential | No standard expression of prior consent to automatic notice | `termsOfUse` profile or consent credential referencing ISO/IEC TS 27560 | COVESA VVC + DPV CG |
 | FNOL submission profile | None | Envelope, minimal-notice vs full-report payloads, acknowledgment, status | COVESA CV Expert Group |
 | Accident report profile | VEDS and MSD exist for PSAPs; no insurer-facing reuse profile; no machine-readable CEA schema | VSS → VEDS/MSD field mapping; S2DM `AccidentReport` completion | COVESA + APCO/NENA + CEN |
@@ -298,9 +299,9 @@ Theft follows the same pattern with a `theft` incident type: detection of unauth
 |---|---|---|
 | [COVESA Vehicle Credentials Vocabulary](https://covesa.github.io/vehicle-credentials-vocabulary/) | Vocabulary | `ProofOfInsuranceCredential`; home of the proposed `fnolEndpoint` |
 | [COVESA VSS](https://covesa.global/vehicle-signal-specification/) | Vehicle data | Evidence signals; severity gate |
-| [W3C VC Data Model 2.0](https://www.w3.org/TR/vc-data-model-2.0/), [Bitstring Status List](https://www.w3.org/TR/vc-bitstring-status-list/) | Credential | POI and FNOL envelope; cancellation status |
-| [W3C DID 1.0](https://www.w3.org/TR/did-1.0/) | Identity | Insurer and vehicle identifiers; alternative endpoint discovery |
-| [OpenID4VCI 1.0](https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html), [OpenID4VP 1.0](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html) | Protocol | Issuance and presentation |
+| [W3C VC Data Model 2.0](https://www.w3.org/TR/vc-data-model-2.0/), [Data Integrity](https://www.w3.org/TR/vc-data-integrity/), [VC-JOSE-COSE](https://www.w3.org/TR/vc-jose-cose/), [Bitstring Status List](https://www.w3.org/TR/vc-bitstring-status-list/) | Credential (Recommendations) | POI and FNOL envelope; signing; cancellation status |
+| [W3C DID 1.0](https://www.w3.org/TR/did-core/) | Identity | Insurer and vehicle identifiers; alternative endpoint discovery |
+| [OpenID4VCI 1.0](https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html), [OpenID4VP 1.0](https://openid.net/specs/openid-4-verifiable-presentations-1_0-final.html) | Protocol | Issuance and presentation |
 | [ISO/IEC TS 18013-7:2025](https://www.iso.org/standard/91154.html), ISO/IEC 23220 | Credential format | mdoc path; EU wallet alignment |
 | [ACORD P&C XML](https://www.acord.org/standards-architecture/acord-data-standards/Property_Casualty_Data_Standards), [ACORD NGDS](https://www.acord.org/standards-architecture/acord-data-standards/next-generation-digital-standards) | Insurer intake (US) | `ClaimsNotificationAddRq`; NGDS Claims |
 | [CSIO FNOL](https://csio.com/solutions-tools/data-standards/reusable-services-library) | Insurer intake (CA) | FNOL XML and JSON API |
@@ -342,11 +343,12 @@ Theft follows the same pattern with a `theft` incident type: detection of unauth
 - [Vehicle Credentials Vocabulary](https://covesa.github.io/vehicle-credentials-vocabulary/) · [VVC repository](https://github.com/COVESA/vehicle-credentials-vocabulary)
 - [VSS repository](https://github.com/COVESA/vehicle_signal_specification) · [VSS Safety branch (master)](https://github.com/COVESA/vehicle_signal_specification/tree/master/spec/Safety) · [VSS Seat.vspec (Airbag.IsDeployed)](https://github.com/COVESA/vehicle_signal_specification/blob/master/spec/Cabin/Seat.vspec)
 - [COVESA AOSP App Framework](https://covesa.global/aosp-framework/) · [COVESA In-Car Wallet project](https://covesa.global/project/in-car-wallet-payments-orchestration/)
-- Companion reports in this repository: `aosp-vc-wallet-use-cases-standards.md`, `aosp-open-source-wallets-comparison.md`
+- Companion reports in this repository: see [Related reports](#related-reports-in-this-repository)
+- [W3C CCG Verifiable Driver's License vocabulary](https://github.com/w3c-ccg/vdl-vocab) (the licence credential that accompanies the POI)
 
 **Credentials and identity**
-- [W3C VC 2.0 family Recommendations, 15 May 2025](https://www.w3.org/news/2025/the-verifiable-credentials-2-0-family-of-specifications-is-now-a-w3c-recommendation/) · [VC Data Model 2.0](https://www.w3.org/TR/vc-data-model-2.0/) · [Bitstring Status List 1.0](https://www.w3.org/TR/2025/REC-vc-bitstring-status-list-20250515/) · [DID 1.0](https://www.w3.org/TR/did-1.0/)
-- [OpenID4VCI 1.0](https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html) · [OpenID4VP 1.0](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html)
+- [W3C VC 2.0 family Recommendations, 15 May 2025](https://www.w3.org/news/2025/the-verifiable-credentials-2-0-family-of-specifications-is-now-a-w3c-recommendation/) · [VC Data Model 2.0](https://www.w3.org/TR/vc-data-model-2.0/) · [Bitstring Status List 1.0](https://www.w3.org/TR/2025/REC-vc-bitstring-status-list-20250515/) · [DID 1.0](https://www.w3.org/TR/did-core/)
+- [OpenID4VCI 1.0](https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html) · [OpenID4VP 1.0](https://openid.net/specs/openid-4-verifiable-presentations-1_0-final.html)
 - [ISO/IEC TS 18013-7:2025](https://www.iso.org/standard/91154.html) · [ISO/IEC 23220-1](https://www.iso.org/standard/74910.html)
 - [W3C Digital Credentials API](https://www.w3.org/TR/digital-credentials/) · [Chrome ships DC API](https://developer.chrome.com/blog/digital-credentials-api-shipped) · [Android Digital Credentials announcement](https://android-developers.googleblog.com/2025/04/announcing-android-support-of-digital-credentials.html)
 - [EUDI Wallet ARF](https://eu-digital-identity-wallet.github.io/eudi-doc-architecture-and-reference-framework/) · [Attestation rulebook catalogue](https://github.com/eu-digital-identity-wallet/eudi-doc-attestation-rulebooks-catalog) · [EUDI implementing regulations, Jul 2025](https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/909706465/New+round+of+EU+Digital+Identity+Wallet+implementing+regulations+adopted)
@@ -362,7 +364,21 @@ Theft follows the same pattern with a `theft` incident type: detection of unauth
 
 ---
 
-## Revision Notes (September 2026)
+## Related reports in this repository
+
+- [W3C Verifiable Credentials: completeness, decentralization and ecosystem readiness](w3c-verifiable-credentials-completeness-analysis.md)
+- [Verifiable Credentials for automotive insurance: the business case](vc-automotive-insurance-business-case.md)
+- [Vehicle Verifiable Credentials explainer](vehicle-verifiable-credentials-explainer.md)
+- [Digital wallet for the COVESA AOSP platform: use cases and standards](aosp-vc-wallet-use-cases-standards.md) · [Open-source wallets for AOSP](aosp-open-source-wallets-comparison.md)
+- [Vehicle inspection credential data requirements](vehicle-inspection-credential-data-requirements.md)
+- [Digital driver's licence global status](vc-driver-license-global-status-2025.md)
+- [Insuring autonomous vehicles whitepaper](COVESA_Whitepaper_Insuring_Autonomous_Vehicles_Data_Requirements.md)
+
+---
+
+## Revision Notes (September 2026, updated December 2026)
+
+December 2026: updated W3C VC family statuses and links to match the [completeness analysis](w3c-verifiable-credentials-completeness-analysis.md); SD-JWT described as a competing IETF approach; VVC described as release candidate v1rc5.
 
 Changes from the May 2026 draft, following reviewer feedback and a fact-check pass:
 

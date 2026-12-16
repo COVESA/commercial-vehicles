@@ -19,6 +19,7 @@ Commercial fleets run on vehicle data, and the source of that data is moving fro
 - [Commercial Vehicle Overview, COVESA Spring AMM 2024](https://docs.google.com/presentation/d/12t8N8QbB2E-CtRSHJ8uq3xFoquRqdOJSfm4KgYOy7Tg) (same core plus OEM and fleet testimonials)
 - [VSS adoption indicators](vss-adoption-indicators.md)
 - [Curve logging efficiency](curve-logging-efficiency.md)
+- [Vehicle Verifiable Credentials explainer](vehicle-verifiable-credentials-explainer.md) and [OEM VVC adoption business case](oem-vvc-adoption-business-case.md)
 
 ## 1. Problem: fragmented OEM data access for fleets
 
@@ -87,7 +88,7 @@ The December 2025 draft argued from market size and insurance economics. Its hea
 | ACEA FMS v5 on a namespace branch | Merged into VSS master on 7 Oct 2026 (PR #932); not in 6.1, expected in the next release. The Eclipse SDV Fleet Blueprint opened an issue on 4 Nov 2026 to adopt the official names |
 | CV BoF, informal | Expert Group with a public repository (19 published reports), co-chaired by Geotab and Bosch, with Ford leading the CVIS truck and trailer trees |
 | No implementations claimed | Reported at the Fall 2026 AMM: a North American heavy-duty OEM cloud offering aligned to FMD, a European passenger OEM feed for a traffic agency, the Bosch Eclipse SDV Fleet Blueprint, a European OEM offering VSS data to third parties; further OEMs evaluating adoption as of November 2026 |
-| Fleet data only | Companion insurance signal campaign, predictive maintenance guidelines (with Karmak and Cox Automotive), and Verifiable Vehicle Credentials supplying ownership, insurance and inspection context to the data |
+| Fleet data only | Companion insurance signal campaign, predictive maintenance guidelines (with Karmak and Cox Automotive), and [Verifiable Vehicle Credentials](vehicle-verifiable-credentials-explainer.md) (a COVESA vocabulary for W3C VC 2.0) supplying ownership, insurance and inspection context to the data |
 | Membership pitch | Volvo Group joined; Enterprise applying; Cummins, Samsara, Karmak, Cox Automotive and Allison Transmission advancing |
 
 The original's weakest claims, that fleet platforms were already certifying "FMD-compatible" OEMs and insurers writing FMD into procurement, were aspirational in 2025 and remain so. The validation program in the 2023 recommendations (a public listing of vehicles whose OEM data meets fleet requirements) has not been built and is still the most persuasive artifact the group could produce.

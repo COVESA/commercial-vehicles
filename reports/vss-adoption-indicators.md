@@ -21,6 +21,7 @@ In 2025 and 2026 VSS moved from a passenger-car and research vocabulary to the s
 - [Commercial Vehicle Overview, COVESA Spring AMM 2024](https://docs.google.com/presentation/d/12t8N8QbB2E-CtRSHJ8uq3xFoquRqdOJSfm4KgYOy7Tg) (same core plus OEM and fleet testimonials)
 - [FMD guidelines business case](fmd-guidelines-business-case.md)
 - [Curve logging efficiency](curve-logging-efficiency.md)
+- [Vehicle Verifiable Credentials explainer](vehicle-verifiable-credentials-explainer.md)
 
 ---
 
@@ -62,7 +63,7 @@ Core repository: 446 stars, 64 all-time contributors; releases v5.0 (Oct 2024), 
 - **AUTOSAR.** Adaptive R24-11 (Dec 2024) specifies an Automotive API Gateway on VISS v2 with a technical report on VSS representation, carried forward in R25-11 (Nov 2025). No public deployment evidence (A for the spec).
 - **VISS.** v3.1 (Apr 2026) and v3.2 (Sep 2026) released under COVESA stewardship, which took over from W3C in 2024.
 - **EU Data Act.** Applying since 12 Sep 2025, it creates a right to in-scope vehicle data but mandates no format; the sector-specific in-vehicle data law was shelved in 2025. VSS is the obvious candidate format, but nothing compels it, so adoption remains voluntary and bloc-by-bloc.
-- **Vehicle credentials.** The vocabulary moved into COVESA in June 2026 and is live in the California DMV Wallet; proof-of-insurance and inspection credentials, which would carry VSS signal paths, are in design (A/B).
+- **Vehicle credentials.** The [Vehicle Credentials Vocabulary](https://github.com/COVESA/vehicle-credentials-vocabulary) moved into COVESA in June 2026 (release candidate v1rc5, v1 staged). The California DMV reports title and registration credentials in its wallet (B). Proof-of-insurance is defined in the vocabulary, but no agency has announced adoption. Inspection credentials, which would carry VSS signal paths, are in design. See the [VVC explainer](vehicle-verifiable-credentials-explainer.md) and the [W3C VC completeness analysis](w3c-verifiable-credentials-completeness-analysis.md) (A/B).
 
 ## 5. Fleet, aftermarket and cloud
 

@@ -1,15 +1,15 @@
 # Verifiable Credentials for Automotive Insurance: The Business Case
 
-*September 2026 · Ted Guild (Geotab, COVESA Commercial & Fleet Vehicles Expert Group)*
+*September 2026, updated December 2026 · Ted Guild (Geotab, COVESA Commercial & Fleet Vehicles Expert Group)*
 
 ---
 **Disclaimer:** Work in progress, and deliberately high level. Contributions from GenAI may be inaccurate. The detailed technical and standards analysis is in the linked companion reports.
 
 ## Executive Summary
 
-US private passenger auto insurance is a [US$371 billion](https://collisionweek.com/2026/04/02/progressive-closes-gap-state-farm-top-u-s-auto-insurers-reshape-market-2025/) line that still runs on documents that are easy to forge and hard to check: paper or PDF insurance cards, photographed driver's licences, self-reported mileage, and claims filed by phone days after the event. One in seven US drivers is uninsured and [one in three is uninsured or underinsured](https://insurance-research.org/news/one-three-drivers-are-either-uninsured-or-underinsured-us-exposing-themselves-and-other). Fraud touches about [10% of property-casualty losses](https://insurancefraud.org/fraud-stats/). And every party that checks a document today keeps a copy, which is how a single vendor came to hold, and lose, [more than 153 million licence scans](https://krebsonsecurity.com/2026/09/fbi-probes-service-selling-153m-drivers-licenses/) this month.
+US private passenger auto insurance is a [US$371 billion](https://collisionweek.com/2026/04/02/progressive-closes-gap-state-farm-top-u-s-auto-insurers-reshape-market-2025/) line that still runs on documents that are easy to forge and hard to check: paper or PDF insurance cards, photographed driver's licences, self-reported mileage, and claims filed by phone days after the event. One in seven US drivers is uninsured and [one in three is uninsured or underinsured](https://insurance-research.org/news/one-three-drivers-are-either-uninsured-or-underinsured-us-exposing-themselves-and-other). Fraud touches about [10% of property-casualty losses](https://insurancefraud.org/fraud-stats/). And every party that checks a document today keeps a copy, which is how a single vendor came to hold, and lose, [over 150 million licence scans](https://krebsonsecurity.com/2026/09/fbi-probes-service-selling-153m-drivers-licenses/) in September 2026.
 
-W3C Verifiable Credentials (VCs) replace those documents with digitally signed statements that anyone can check in under a second, offline if necessary, without calling the issuer. COVESA's [Verifiable Vehicle Credentials (VVC) vocabulary](https://covesa.github.io/vehicle-credentials-vocabulary/) already defines vehicle title, vehicle registration and [Proof of Insurance](https://covesa.github.io/vehicle-credentials-vocabulary/#ProofOfInsuranceCredential) credentials. Combined with the mobile driver's licences (mDL) that 21 US states now issue, and with vehicle data described in [COVESA VSS](https://covesa.global/vehicle-signal-specification/), they give insurers six things:
+W3C Verifiable Credentials (VCs, a [W3C Recommendation family since 15 May 2025](w3c-verifiable-credentials-completeness-analysis.md#11-finished-w3c-recommendations)) replace those documents with digitally signed statements that anyone can check in under a second, offline if necessary, without calling the issuer. COVESA's [Verifiable Vehicle Credentials (VVC) vocabulary](https://covesa.github.io/vehicle-credentials-vocabulary/) ([repository](https://github.com/COVESA/vehicle-credentials-vocabulary)) already defines vehicle title, vehicle registration and [Proof of Insurance](https://covesa.github.io/vehicle-credentials-vocabulary/#ProofOfInsuranceCredential) credentials. Combined with the mobile driver's licences (mDL) that 21 US states now issue, and with vehicle data described in [COVESA VSS](https://covesa.global/vehicle-signal-specification/), they give insurers six things:
 
 1. **Instant, verifiable proof of insurance** at the roadside, the DMV, the rental counter and the crash scene.
 2. **First Notice of Loss (FNOL) in minutes, not days,** routed to the right insurer automatically, followed by theft, police, repair and other claim reports that are also signed credentials.
@@ -26,8 +26,8 @@ No public production use of W3C VCs in auto insurance exists yet. The same patte
 
 Four things changed in the past two years that make this practical rather than aspirational:
 
-- **The credentials exist.** VVC v1.0 publishes registration, title and Proof of Insurance credential types. The California DMV is issuing registration credentials. 21 US states plus Puerto Rico issue TSA-accepted mDLs, and Canadian provinces and the EU are following.
-- **Regulators are opening the door.** In September 2026 FinCEN and the US bank regulators [confirmed](https://www.fincen.gov/system/files/2026-09/MDL-VDC-FAQs.pdf) that banks and credit unions, including auto lenders, may accept mDLs and other government-issued verifiable digital credentials for customer identification. From 24 December 2027, EU law requires banks, insurers and other regulated private services to accept the EU Digital Identity Wallet on request.
+- **The credentials exist.** VVC publishes registration, title and Proof of Insurance credential types (release candidate v1rc5, 19 Oct 2026; v1.0 is staged and the page still carries an experimental notice). The California DMV issues vehicle title and registration credentials into its wallet and has printed a W3C VC barcode on new licences and ID cards since late 2025. 21 US states plus Puerto Rico issue TSA-accepted mDLs, and Canadian provinces and the EU are following.
+- **Regulators are opening the door.** In September 2026 FinCEN and the US bank regulators [confirmed](https://www.fincen.gov/system/files/2026-09/MDL-VDC-FAQs.pdf) that banks and credit unions, including auto lenders, may accept mDLs and other government-issued verifiable digital credentials for customer identification. From 24 December 2027, EU law requires banks and other regulated private services to accept the EU Digital Identity Wallet on request. Insurers are not named explicitly; our expectation is that the obligation will extend to them, but that is not yet settled.
 - **Consent rules for vehicle data are now explicit.** The FTC's January 2026 order against a North American automaker's connected-vehicle service, and California's record CCPA settlement with the same automaker in May 2026, make separate, affirmative consent the price of using driving data. A credential that carries its own consent record fits that rule; a data-broker feed does not.
 - **The paper model just failed at scale.** The IDScan.net breach (§3.8) showed what happens when the way to trust a licence is to photograph it. Insurers, rental companies and lenders are now asking how to verify without collecting.
 
@@ -37,10 +37,10 @@ Each credential comes from the party that is authoritative for it. Credentials r
 
 | Credential | Issuer | What it proves | Status |
 |---|---|---|---|
-| Vehicle Registration | DMV / registration authority | This vehicle (VIN, plate) is registered, and to whom | In VVC v1.0; CA DMV programme |
-| Vehicle Title | DMV | Ownership, liens, brand (e.g. salvage) | In VVC v1.0 |
-| **Proof of Insurance (POI)** | Insurer | This vehicle is covered by this policy, these limits, these dates, in these jurisdictions | In VVC v1.0 (`ProofOfInsuranceCredential`) |
-| Driver's licence (mDL / VC) | DMV | Identity and driving privileges of the person | ISO/IEC 18013-5 in production; W3C VC form using the W3C CCG [Verifiable Driver's License vocabulary](https://w3c-ccg.github.io/vdl-vocab/) in production in the CA DMV App |
+| Vehicle Registration | DMV / registration authority | This vehicle (VIN, plate) is registered, and to whom | In VVC; in production at the CA DMV |
+| Vehicle Title | DMV | Ownership, liens, brand (e.g. salvage) | In VVC |
+| **Proof of Insurance (POI)** | Insurer | This vehicle is covered by this policy, these limits, these dates, in these jurisdictions | In VVC (`ProofOfInsuranceCredential`) |
+| Driver's licence (mDL / VC) | DMV | Identity and driving privileges of the person | ISO/IEC 18013-5 in production; W3C VC form using the W3C CCG [Verifiable Driver's License vocabulary](https://w3c-ccg.github.io/vdl-vocab/) ([repository](https://github.com/w3c-ccg/vdl-vocab)) in production in the CA DMV App (CA DMV statement in the vocabulary repository) |
 | FNOL submission | Vehicle / policyholder | An incident occurred, with signed vehicle evidence | Proposed (`fnolEndpoint` on the POI, FNOL submission profile) |
 | Other incident and claim reports (theft, police, repair, towing, total loss, etc.) | Vehicle, owner, police, repairer, other claim parties | The specific facts each party is authoritative for | Proposed; theft data model complete in COVESA S2DM |
 | Vehicle inspection | Inspector, service shop, or the vehicle itself | Roadworthiness and maintenance state | Proposed |
@@ -160,7 +160,7 @@ The benefit compounds: each industry that issues or accepts credentials makes th
 
 #### Built for software and AI consumption
 
-VCs use the W3C VC Data Model 2.0, which is based on **RDF expressed as JSON-LD**. Every property (`policyNumber`, `coverageLimitPerAccident`, the VSS signal paths) is a globally unique IRI with a published definition in the VVC vocabulary or VSS. For automation this means:
+VCs use the [W3C VC Data Model 2.0](https://www.w3.org/TR/vc-data-model-2.0/) (Recommendation, 15 May 2025), which is based on **RDF expressed as JSON-LD**. Every property (`policyNumber`, `coverageLimitPerAccident`, the VSS signal paths) is a globally unique IRI with a published definition in the VVC vocabulary or VSS. For automation this means:
 
 - **Unambiguous meaning:** software and AI models do not guess what a field means or reconcile inconsistent labels across carriers, DMVs and OEMs.
 - **Knowledge-graph ready:** credentials from different issuers merge into a linked-data graph (policy ↔ vehicle ↔ driver ↔ incident ↔ repair) that standard tools query (SPARQL, graph databases) and validate (SHACL).
@@ -168,7 +168,7 @@ VCs use the W3C VC Data Model 2.0, which is based on **RDF expressed as JSON-LD*
 - **Better models:** consistent, verified, well-described data across insurers is a better basis for pricing, reserving and fraud detection than proprietary, differently coded feeds.
 - **Mapping to existing standards:** because the semantics are explicit, mappings to ACORD, CSIO and national formats are published once and reused.
 
-Credentials can also be secured as JOSE/COSE or SD-JWT, and mDL uses ISO mdoc (CBOR), which is not RDF. The VVC vocabulary still gives these formats a common semantic reference.
+Credentials can be secured with Data Integrity (JSON-LD) or with [JOSE and COSE](https://www.w3.org/TR/vc-jose-cose/), both W3C Recommendations. The IETF's SD-JWT VC is a separate, competing approach, and mDL uses ISO mdoc (CBOR), which is not RDF. The VVC vocabulary still gives these other formats a common semantic reference. [The completeness analysis](w3c-verifiable-credentials-completeness-analysis.md#12-companion-specifications-from-other-bodies-that-complete-the-stack) explains how they relate.
 
 ### 3.6 Usage-Based Insurance
 
@@ -191,15 +191,15 @@ As liability shifts from the driver to the vehicle, manufacturer and software, i
 
 Today's model of checking a document by copying it creates the data that attackers steal. Every party that needs to trust a licence or insurance card (insurer, agent, rental counter, repair shop, dealer, lender) photographs or scans it and keeps the copy. Thousands of copies of the same document build up, each a liability for the company holding it.
 
-**The IDScan.net breach shows the cost.** In early September 2026 a dark-web marketplace called "Nexus" began selling more than **153 million driver's licence scans** (front, back and UV/IR images), plus about 10 million ID cards, 3 million travel documents and 579,000 medical cards. The data came from the cloud platform of IDScan.net, an identity-verification vendor used by major rental, retail, logistics and financial-services companies. IDScan.net confirmed unauthorised access, and the FBI opened an investigation. The seller claimed to have been drawing from the platform for more than a year ([Krebs on Security](https://krebsonsecurity.com/2026/09/fbi-probes-service-selling-153m-drivers-licenses/), [Help Net Security](https://www.helpnetsecurity.com/2026/09/11/idscan-net-data-breach-153-million-drivers-licenses/), [Malwarebytes](https://www.malwarebytes.com/blog/news/2026/09/dark-web-site-puts-153-million-drivers-licenses-and-millions-more-ids-up-for-sale)). The breach was a structural consequence of the paper model, not bad luck: centralised copies become centralised targets. Stolen licence images are also raw material for insurance fraud: synthetic identities, fraudulent policies and staged-claim rings (§3.4).
+**The IDScan.net breach shows the cost.** In early September 2026 a dark-web marketplace called "Nexus" began selling over **150 million driver's licence scans** (front, back and UV/IR images), plus about 10 million ID cards, 3 million travel documents and 579,000 medical cards. The data came from the cloud platform of IDScan.net, an identity-verification vendor used by major rental, retail, logistics and financial-services companies. IDScan.net confirmed unauthorised access, and the FBI opened an investigation. The seller claimed to have been drawing from the platform for more than a year ([Krebs on Security](https://krebsonsecurity.com/2026/09/fbi-probes-service-selling-153m-drivers-licenses/), [Help Net Security](https://www.helpnetsecurity.com/2026/09/11/idscan-net-data-breach-153-million-drivers-licenses/), [Malwarebytes](https://www.malwarebytes.com/blog/news/2026/09/dark-web-site-puts-153-million-drivers-licenses-and-millions-more-ids-up-for-sale)). The breach was a structural consequence of the paper model, not bad luck: centralised copies become centralised targets. Stolen licence images are also raw material for insurance fraud: synthetic identities, fraudulent policies and staged-claim rings (§3.4).
 
 **Verifiable credentials change the model from "copy and keep" to "verify and discard":**
 
 - **The verifier gets a proof, not an image.** An insurer, agent or rental counter confirms cryptographically that a licence is valid and DMV-issued, that the driver meets an age threshold, and that they are licensed for the vehicle class. It never stores a scan. No scan database, nothing to breach.
-- **Selective disclosure limits what is shared.** A POI check reveals "covered, this vehicle, valid until…", not the policy file. A licence check can reveal "over 25" instead of date of birth, home address and licence number. Selective disclosure is available today with ISO 18013-5 mDL and SD-JWT VC. UBI summaries likewise replace raw trip logs (§3.6).
+- **Selective disclosure limits what is shared.** A POI check reveals "covered, this vehicle, valid until…", not the policy file. A licence check can reveal "over 25" instead of date of birth, home address and licence number. Selective disclosure is available today with the W3C [ECDSA-SD cryptosuite](https://www.w3.org/TR/vc-di-ecdsa/) and JOSE/COSE, ISO 18013-5 mDL and IETF SD-JWT VC. UBI summaries likewise replace raw trip logs (§3.6).
 - **The holder authorises each presentation.** The customer approves every disclosure in their wallet, which produces an auditable consent record and fits where US regulators have moved on connected-car data.
 - **Revocation replaces re-collection.** A cancelled policy or suspended licence is flagged through a status list, so verifiers do not keep and re-check copies.
-- **The same approach protects paper.** Where a physical card remains, a signed credential printed in its barcode lets a scanner verify the card rather than photograph it.
+- **The same approach protects paper.** Where a physical card remains, a signed credential printed in its barcode lets a scanner verify the card rather than photograph it. [VC Barcodes](https://www.w3.org/TR/vc-barcodes-1.0/) is on the W3C Recommendation track, and the California DMV has printed it on new licences and ID cards since late 2025.
 
 **Why it matters to insurers as companies, not only to their customers:**
 
@@ -208,7 +208,7 @@ Today's model of checking a document by copying it creates the data that attacke
 - **Brand and trust.** For regulated, trust-based businesses, being named in a breach headline is expensive in churn, regulatory attention and litigation. "We never collect your licence image" is a strong, simple promise.
 - **Better cyber underwriting.** Insurers that write cyber cover can treat credential-based verification and data minimisation as risk-reducing controls when pricing commercial clients such as rental companies, dealers and fleets.
 
-**Limits to be honest about:** VCs minimise data but do not make it disappear. The verifier still receives whatever attributes are disclosed and must protect them. Issuers (DMVs, insurers) and holders' wallets become the security-critical points, although issuers already hold this data today. Standard signatures can let colluding verifiers link presentations. Truly unlinkable, zero-knowledge presentations (for example BBS signatures) are specified at W3C but still depend on IETF work that has not been finalised. Until then, the practical privacy gain comes from selective disclosure and not retaining data, rather than from full anonymity.
+**Limits to be honest about:** VCs minimise data but do not make it disappear. The verifier still receives whatever attributes are disclosed and must protect them. Issuers (DMVs, insurers) and holders' wallets become the security-critical points, although issuers already hold this data today. Standard signatures can let colluding verifiers link presentations. A signature also proves only that data is genuine, not that the person presenting it is entitled to it: a copied scan or barcode image passes a signature check. That is why status checks matter. W3C's own [analysis of the September breach](https://www.w3.org/press-releases/2026/data-breaches-identity-theft-and-revocation-a-real-world-case-study-on-why-w3c-is-developing-verifiable-credential-barcodes/) makes the same point. [VC Forgery Defense](https://www.w3.org/TR/vc-forgery-defense-1.0/) (Working Draft) is being developed against forgery with a stolen issuer key. Truly unlinkable, zero-knowledge presentations (for example [BBS signatures](https://www.w3.org/TR/vc-di-bbs/), a Candidate Recommendation Draft) still depend on IETF work that has not been finalised. Until then, the practical privacy gain comes from selective disclosure and not retaining data, rather than from full anonymity.
 
 ## 4. Driver's Licence Credentials and Medical Alert Information
 
@@ -241,7 +241,7 @@ The phone wallet covers person-bound credentials (driver's licence) today. Vehic
 - **Insurers already issue signed, wallet-held coverage documents** in health insurance (EHIC, CARIN) and in Indian motor insurance (DigiLocker). Proof of auto insurance is the same pattern, applied to a line that is compulsory in almost every jurisdiction.
 - **The verification savings are measurable.** DC4EU's 30-minutes-to-13-seconds figure for EHIC is the kind of result §3.5 expects for proof of insurance, FNOL and inter-carrier exchange.
 - **The US auto industry has already tried the idea on shared ledgers.** Open W3C and ISO credential formats remove the need for every party to join one consortium network. A DMV, a police officer or a repair shop can verify a credential without being a ledger member.
-- **The regulatory pull is growing:** the US bank-regulator FAQ on mDLs and the EU requirement for regulated private services to accept EUDI Wallets from December 2027. Auto insurance is next to both, through lenders and through identity checks at quote and claim.
+- **The regulatory pull is growing:** the US bank-regulator FAQ on mDLs and the EU requirement for regulated private services to accept EUDI Wallets from December 2027, which we expect to extend to insurers. Auto insurance is next to both, through lenders and through identity checks at quote and claim.
 
 ## 7. Common Objections
 
@@ -249,7 +249,7 @@ The phone wallet covers person-bound credentials (driver's licence) today. Vehic
 |---|---|
 | "We already get eFNOL from our telematics partner." | You get it from *one* partner, for the vehicles that partner covers, in that partner's format. A published `fnolEndpoint` lets every OEM, aftermarket device and fleet platform reach you the same way, and the notice arrives signed. |
 | "States already have online insurance verification (IICMVA)." | Those systems answer "is this VIN insured today?" for state agencies. A POI credential answers the same question for anyone the policyholder chooses to show it to, offline, without the verifier integrating with the state or the insurer. The two complement each other. |
-| "No auto insurer has done this." | Correct, which is why the first movers set the profile everyone else adopts. The components (VVC, mDL, SD-JWT, status lists, OpenID4VC) are all published and in production elsewhere; what is missing is an insurer to issue the first POI credential and stand up the first signed-FNOL endpoint. |
+| "No auto insurer has done this." | Correct, which is why the first movers set the profile everyone else adopts. The components (VVC, mDL, W3C VC 2.0 and its status lists, OpenID4VCI and OpenID4VP) are all published and in production elsewhere; what is missing is an insurer to issue the first POI credential and stand up the first signed-FNOL endpoint. |
 | "This is a big IT project." | Issuing a credential is signing a JSON document and publishing a public key and a status list. Verifying one is a library call. The ACORD and CSIO mappings mean intake systems do not change. A pilot is measured in weeks, not years (§8). |
 | "Blockchain proof of insurance didn't take off." | It required every verifier to join a consortium network. W3C and ISO credentials need only the issuer's public key, so a repair shop or police officer can verify without membership. The lesson was about the distribution model, not the idea. |
 | "Customers won't adopt wallets." | 21 states already issue mDLs, the EU requires every member state to offer a wallet by the end of 2026, and every major phone platform ships one. Insurers do not have to build or distribute a wallet; they issue into the ones customers already have. |
@@ -258,7 +258,7 @@ The phone wallet covers person-bound credentials (driver's licence) today. Vehic
 
 | Item | Status |
 |---|---|
-| `ProofOfInsuranceCredential` in VVC | Published in the vocabulary (v1.0, which is marked experimental and subject to change) |
+| `ProofOfInsuranceCredential` in VVC | Published in the vocabulary (release candidate v1rc5, 19 Oct 2026; v1.0 staged; the page is still marked experimental and subject to change) |
 | POI adoption by a state or province | Under discussion; **no public confirmation of adoption** |
 | `fnolEndpoint`, FNOL submission profile, consent terms | Proposed (COVESA work item) |
 | Theft and other incident / claim report credentials | Theft data model complete in S2DM; accident and unsafe-driving models are stubs; other report types not yet started |
@@ -290,8 +290,19 @@ The phone wallet covers person-bound credentials (driver's licence) today. Vehic
 - [VC driver's licences: global status](https://github.com/COVESA/commercial-vehicles/blob/main/reports/vc-driver-license-global-status-2025.md)
 - [COVESA whitepaper: Insuring Autonomous Vehicles](https://github.com/COVESA/commercial-vehicles/blob/main/reports/COVESA_Whitepaper_Insuring_Autonomous_Vehicles_Data_Requirements.md)
 - [COVESA Vehicle Signal Specification (VSS)](https://covesa.global/vehicle-signal-specification/)
-- [W3C Verifiable Credentials Data Model 2.0](https://www.w3.org/TR/vc-data-model-2.0/) · [W3C JSON-LD 1.1](https://www.w3.org/TR/json-ld11/) · [W3C RDF 1.1 Concepts](https://www.w3.org/TR/rdf11-concepts/) · [W3C Bitstring Status List](https://www.w3.org/TR/vc-bitstring-status-list/) · [W3C CCG Verifiable Driver's License vocabulary](https://w3c-ccg.github.io/vdl-vocab/)
+- [W3C Verifiable Credentials Data Model 2.0](https://www.w3.org/TR/vc-data-model-2.0/) · [W3C JSON-LD 1.1](https://www.w3.org/TR/json-ld11/) · [W3C RDF 1.1 Concepts](https://www.w3.org/TR/rdf11-concepts/) · [W3C Bitstring Status List](https://www.w3.org/TR/vc-bitstring-status-list/) · [W3C VC Barcodes](https://www.w3.org/TR/vc-barcodes-1.0/) · [W3C CCG Verifiable Driver's License vocabulary](https://w3c-ccg.github.io/vdl-vocab/) ([repository](https://github.com/w3c-ccg/vdl-vocab))
 - [Insurance Research Council: Uninsured and Underinsured Motorists 2017–2023](https://insurance-research.org/news/one-three-drivers-are-either-uninsured-or-underinsured-us-exposing-themselves-and-other) · [NAIC 2025 private passenger auto market share](https://collisionweek.com/2026/04/02/progressive-closes-gap-state-farm-top-u-s-auto-insurers-reshape-market-2025/)
 - [Coalition Against Insurance Fraud: fraud statistics](https://insurancefraud.org/fraud-stats/)
 - IDScan.net / Nexus breach: [Krebs on Security](https://krebsonsecurity.com/2026/09/fbi-probes-service-selling-153m-drivers-licenses/) · [Help Net Security](https://www.helpnetsecurity.com/2026/09/11/idscan-net-data-breach-153-million-drivers-licenses/) · [Malwarebytes](https://www.malwarebytes.com/blog/news/2026/09/dark-web-site-puts-153-million-drivers-licenses-and-millions-more-ids-up-for-sale)
 - [IBM Cost of a Data Breach Report](https://www.ibm.com/reports/data-breach) · [NAIC Insurance Data Security Model Law (#668)](https://content.naic.org/sites/default/files/model-law-668.pdf)
+
+## Related reports in this repository
+
+- [W3C Verifiable Credentials: completeness, decentralization and ecosystem readiness](w3c-verifiable-credentials-completeness-analysis.md): spec statuses and the VC family
+- [Streamlining connected vehicle incident reporting to insurers (FNOL)](connected-vehicle-fnol-vc-standards.md)
+- [Vehicle Verifiable Credentials explainer](vehicle-verifiable-credentials-explainer.md)
+- [Digital driver's licence global status](vc-driver-license-global-status-2025.md)
+- [Vehicle inspection credential data requirements](vehicle-inspection-credential-data-requirements.md)
+- [Open-source wallets for AOSP](aosp-open-source-wallets-comparison.md) · [AOSP wallet use cases](aosp-vc-wallet-use-cases-standards.md)
+- [Why motor vehicle agencies should adopt VVC](dmv-vvc-adoption-business-case.md) · [OEM VVC adoption business case](oem-vvc-adoption-business-case.md)
+- [Insuring autonomous vehicles whitepaper](COVESA_Whitepaper_Insuring_Autonomous_Vehicles_Data_Requirements.md)

@@ -1,6 +1,6 @@
 # Why Motor Vehicle Agencies Should Adopt COVESA Verifiable Vehicle Credentials: The Business Case
 
-**Date:** September 2026
+**Date:** September 2026, updated December 2026
 **Author:** Ted Guild, Geotab / COVESA Commercial and Fleet Vehicle Group
 **Audience:** Departments of Motor Vehicles, ministries of transportation (e.g. Ontario MTO), registration and roadworthiness authorities, and their associations (AAMVA, CCMTA)
 
@@ -27,10 +27,10 @@ Adopting VVC lets an agency:
 
 This report is one of a set of COVESA vehicle credentials reports that remain current and should be read together:
 
-- [Business case: Verifiable Credentials for Automotive Insurance](https://github.com/COVESA/commercial-vehicles/blob/main/reports/vc-automotive-insurance-business-case.md) covers Proof of Insurance, claims, and privacy and breach risk.
-- [Vehicle Inspection Credential: data requirements](https://github.com/COVESA/commercial-vehicles/blob/main/reports/vehicle-inspection-credential-data-requirements.md) covers the proposed inspection credential across US, Canadian, EU and Asian regimes.
-- [Streamlining Connected Vehicle Incident Reporting to Insurers (FNOL)](https://github.com/COVESA/commercial-vehicles/blob/main/reports/connected-vehicle-fnol-vc-standards.md) covers the POI-to-FNOL credential chain and crash reporting.
-- [AOSP VC wallet use cases and standards](https://github.com/COVESA/commercial-vehicles/blob/main/reports/aosp-vc-wallet-use-cases-standards.md) and the [AOSP open-source wallets comparison](https://github.com/COVESA/commercial-vehicles/blob/main/reports/aosp-open-source-wallets-comparison.md) cover holding and presenting credentials from the vehicle itself.
+- [Business case: Verifiable Credentials for Automotive Insurance](vc-automotive-insurance-business-case.md) covers Proof of Insurance, claims, and privacy and breach risk.
+- [Vehicle Inspection Credential: data requirements](vehicle-inspection-credential-data-requirements.md) covers the proposed inspection credential across US, Canadian, EU and Asian regimes.
+- [Streamlining Connected Vehicle Incident Reporting to Insurers (FNOL)](connected-vehicle-fnol-vc-standards.md) covers the POI-to-FNOL credential chain and crash reporting.
+- [AOSP VC wallet use cases and standards](aosp-vc-wallet-use-cases-standards.md) and the [AOSP open-source wallets comparison](aosp-open-source-wallets-comparison.md) cover holding and presenting credentials from the vehicle itself.
 
 ---
 
@@ -38,11 +38,11 @@ This report is one of a set of COVESA vehicle credentials reports that remain cu
 
 | Property | What it means for the agency |
 |---|---|
-| **Built on W3C VC 2.0** | International standard for signed, machine-verifiable statements. Works with OpenID4VCI/VP issuance and presentation, selective disclosure and Bitstring Status List revocation. Complements ISO 18013-5 mobile driver's licences and the W3C CCG [Verifiable Driver's License vocabulary](https://w3c-ccg.github.io/vdl-vocab/). |
-| **Vehicle credentials defined** | `VehicleTitleCredential` (owner, lienholder, lien release, odometer reading, VIN, make, model, body and fuel type, weight, axles), `VehicleRegistrationCredential` (plate, registering organisation, validity) and `ProofOfInsuranceCredential` / `VehicleInsuranceCredential` (insurer, policy, coverage, validity). See the [published vocabulary](https://covesa.github.io/vehicle-credentials-vocabulary/). |
+| **Built on W3C VC 2.0** | W3C Recommendation (15 May 2025) for signed, machine-verifiable statements, with a finished family of companion specifications for signing, selective disclosure and Bitstring Status List revocation (see the [completeness analysis](w3c-verifiable-credentials-completeness-analysis.md)). Issued and presented through OpenID4VCI/VP (OpenID Foundation Finals), which also carry ISO mdoc and IETF SD-JWT VC. Complements ISO 18013-5 mobile driver's licences and the W3C CCG [Verifiable Driver's License vocabulary](https://w3c-ccg.github.io/vdl-vocab/). |
+| **Vehicle credentials defined** | `VehicleTitleCredential` (owner, lienholder, lien release, odometer reading, VIN, make, model, body and fuel type, weight, axles), `VehicleRegistrationCredential` (plate, registering organisation, validity) and `ProofOfInsuranceCredential` / `VehicleInsuranceCredential` (insurer, policy, coverage, validity). See the [published vocabulary](https://covesa.github.io/vehicle-credentials-vocabulary/). The specification page still says "experimental vocabulary"; a fix is proposed in [COVESA/vehicle-credentials-vocabulary#17](https://github.com/COVESA/vehicle-credentials-vocabulary/pull/17). |
 | **Open and royalty-free** | MPL-2.0 licence, public repository, public review. The agency can reference it in rules and procurement without licensing a proprietary schema. |
 | **Vendor-neutral, industry-backed** | Hosted by COVESA, whose members include vehicle manufacturers, suppliers, telematics, insurance-adjacent and cloud companies. They are the parties that will build wallets, vehicles and verifiers around these credentials. |
-| **Designed to live in the vehicle too** | Credentials can be held in a phone wallet **or in the vehicle's own wallet** (e.g. an Android Automotive head unit), so the vehicle can present its own registration and insurance. See the [AOSP vehicle wallet report](https://github.com/COVESA/commercial-vehicles/blob/main/reports/aosp-vc-wallet-use-cases-standards.md). |
+| **Designed to live in the vehicle too** | Credentials can be held in a phone wallet **or in the vehicle's own wallet** (e.g. an Android Automotive head unit), so the vehicle can present its own registration and insurance. See the [AOSP vehicle wallet report](aosp-vc-wallet-use-cases-standards.md). |
 | **Linked credentials** | Registration references title; POI references registration; FNOL and incident reports reference POI. Each party verifies only the link it needs. The VIN lives in the registration credential, not everywhere. |
 | **Linked data, ready for software and AI** | Based on RDF / JSON-LD, so every term has a precise, published meaning that agency systems, analytics and AI tools can process directly. |
 
@@ -82,7 +82,7 @@ This report is one of a set of COVESA vehicle credentials reports that remain cu
 - The insurer issues a `ProofOfInsuranceCredential` that references the vehicle's registration credential. The agency, police and other drivers can verify coverage **at any moment**, and a cancelled policy is revoked immediately.
 - **Continuous verification** replaces point-in-time checks at renewal. A lapse can prompt a notice to the owner, even a warning in the vehicle, before enforcement follows under the jurisdiction's own rules.
 - It complements existing online insurance-verification models (IICMVA) and uses the same credential insurers need for claims.
-- **Status:** POI is being discussed with one or more states or provinces, but there is no public confirmation of adoption at this point. See the [insurance business case](https://github.com/COVESA/commercial-vehicles/blob/main/reports/vc-automotive-insurance-business-case.md).
+- **Status:** POI is being discussed with one or more states or provinces, but there is no public confirmation of adoption at this point. See the [insurance business case](vc-automotive-insurance-business-case.md).
 
 ### 2.4 Driver's Licences and Commercial Licensing
 
@@ -90,7 +90,7 @@ This report is one of a set of COVESA vehicle credentials reports that remain cu
 
 **With VVC alongside mobile driver's licences:**
 
-- The agency's mDL or VC driver's licence (21 US states plus Puerto Rico now issue mDLs; see [global status](https://github.com/COVESA/commercial-vehicles/blob/main/reports/vc-driver-license-global-status-2025.md)) works in the same wallets and flows as the vehicle credentials. One trust framework serves both.
+- The agency's mDL or VC driver's licence (21 US states plus Puerto Rico had TSA-accepted mDL programs as of September 2026; see [global status](vc-driver-license-global-status-2025.md)) works in the same wallets and flows as the vehicle credentials. One trust framework serves both.
 - **Selective disclosure** proves "licensed for this class", "over 25" or "valid" without handing over address, date of birth or licence number.
 - **Commercial driver's licence** status and endorsements can be verified by fleets in real time, reducing the risk of drivers with lapsed or suspended licences.
 - Adding medical-alert information to the driver's licence credential, for first responders, has been raised but is only in early discussion.
@@ -106,7 +106,7 @@ This report is one of a set of COVESA vehicle credentials reports that remain cu
 - The same credential covers commercial pre-trip and periodic inspections (49 CFR 396.11/396.13; NSC Standard 13).
 - Over time, the credential can optionally include readings taken from the vehicle itself, such as diagnostic codes or emissions readiness, described in COVESA's Vehicle Signal Specification (VSS). That opens a path from digital certificates today to vehicle-assisted inspections later.
 
-See the [Vehicle Inspection Credential report](https://github.com/COVESA/commercial-vehicles/blob/main/reports/vehicle-inspection-credential-data-requirements.md).
+See the [Vehicle Inspection Credential report](vehicle-inspection-credential-data-requirements.md).
 
 ### 2.6 Safer Roadside Stops
 
@@ -115,7 +115,7 @@ See the [Vehicle Inspection Credential report](https://github.com/COVESA/commerc
 **With VVC:**
 
 - **Plate-based lookup from the patrol vehicle:** the officer's Mobile Data Computer (MDC) looks up the registration credential from the licence plate, as registration is looked up today, and verifies its signature and current status. It then follows the credential's links to the Proof of Insurance and other linked credentials (title status, latest inspection) and verifies each one. The officer knows whether the vehicle is registered and insured, and whether it has been reported stolen, before approaching. No new vehicle-to-vehicle communication or driver interaction is needed.
-- **Driver's licence with the driver's consent (later):** direct exchange between the stopped vehicle or phone and the patrol vehicle is not needed for vehicle credentials. It may be useful later for presenting a digital driver's licence. That would happen only with the driver's consent, and it must respect Fourth Amendment protections and US Supreme Court case law on searches of digital devices (e.g. *Riley v. California*, 2014). The driver presents the licence without handing over a phone. See the [AOSP vehicle wallet report](https://github.com/COVESA/commercial-vehicles/blob/main/reports/aosp-vc-wallet-use-cases-standards.md) for presentation flows.
+- **Driver's licence with the driver's consent (later):** direct exchange between the stopped vehicle or phone and the patrol vehicle is not needed for vehicle credentials. It may be useful later for presenting a digital driver's licence. That would happen only with the driver's consent, and it must respect Fourth Amendment protections and US Supreme Court case law on searches of digital devices (e.g. *Riley v. California*, 2014). The driver presents the licence without handing over a phone. See the [AOSP vehicle wallet report](aosp-vc-wallet-use-cases-standards.md) for presentation flows.
 - **Commercial compliance bundle:** registration, apportioned credentials, insurance and the latest inspection are verified together from the plate, at the roadside or at a weigh station, and CDL status is checked through the licensing agency's existing channels.
 - **Fewer disputes:** every credential is signed and time-stamped, so there is less argument about what was shown and when.
 
@@ -126,7 +126,7 @@ See the [Vehicle Inspection Credential report](https://github.com/COVESA/commerc
 **With VVC:**
 
 - **Police crash and theft reports as credentials:** signed by the reporting agency, bound to the registration credential, and shareable with the owner, the insurer and the titling agency. A theft report can flag the title and registration instantly; recovery clears the flag.
-- **FNOL (first notice of loss):** an incident notice from the vehicle, phone or fleet platform presents the POI and registration credentials, so the insurer (and, with consent, the police or agency) knows immediately which vehicle, owner and policy are involved. It can also attach crash data from the vehicle, which may be described in VSS. See the [FNOL report](https://github.com/COVESA/commercial-vehicles/blob/main/reports/connected-vehicle-fnol-vc-standards.md).
+- **FNOL (first notice of loss):** an incident notice from the vehicle, phone or fleet platform presents the POI and registration credentials, so the insurer (and, with consent, the police or agency) knows immediately which vehicle, owner and policy are involved. It can also attach crash data from the vehicle, which may be described in VSS. See the [FNOL report](connected-vehicle-fnol-vc-standards.md).
 - **Total loss and salvage:** the insurer's total-loss decision, as a credential, feeds directly into title branding, so salvage status cannot be washed.
 
 ### 2.8 Permits, Placards and Business Licences
@@ -139,7 +139,7 @@ The same pattern extends to other documents agencies issue:
 
 ### 2.9 Privacy and Breach Risk
 
-Today every party that relies on a licence or vehicle document copies it, and those copies accumulate into targets. In September 2026 more than 153 million driver's licence scans taken from IDScan.net, an identity-verification vendor, were put up for sale on the dark web. With VCs the verifier receives a **cryptographic proof, not an image**, and only the attributes it needs. Residents are better protected, and so are the agency and the businesses that rely on its documents. See §2.8 of the [insurance business case](https://github.com/COVESA/commercial-vehicles/blob/main/reports/vc-automotive-insurance-business-case.md).
+Today every party that relies on a licence or vehicle document copies it, and those copies accumulate into targets. In September 2026 over 150 million driver's licence scans taken from IDScan.net, an identity-verification vendor, were reportedly put up for sale on the dark web ([Krebs on Security](https://krebsonsecurity.com/2026/09/fbi-probes-service-selling-153m-drivers-licenses/)). With VCs the verifier receives a **cryptographic proof, not an image**, and only the attributes it needs. Residents are better protected, and so are the agency and the businesses that rely on its documents. The signed-barcode answer to the same problem is covered in the [completeness analysis](w3c-verifiable-credentials-completeness-analysis.md): California has printed a W3C VC barcode on new licences since late 2025, revocable through the same status list ([W3C, 7 Oct 2026](https://www.w3.org/press-releases/2026/data-breaches-identity-theft-and-revocation-a-real-world-case-study-on-why-w3c-is-developing-verifiable-credential-barcodes/)). See §3.8 of the [insurance business case](vc-automotive-insurance-business-case.md#38-protecting-customer-privacy-and-company-reputation-from-data-breaches).
 
 ---
 
@@ -159,13 +159,13 @@ Today every party that relies on a licence or vehicle document copies it, and th
 
 ## 4. Status
 
-| Item | Status (September 2026) |
+| Item | Status (December 2026) |
 |---|---|
-| VVC vocabulary: title, registration | Published at [covesa.github.io/vehicle-credentials-vocabulary](https://covesa.github.io/vehicle-credentials-vocabulary/), MPL-2.0 |
+| VVC vocabulary: title, registration | Published at [covesa.github.io/vehicle-credentials-vocabulary](https://covesa.github.io/vehicle-credentials-vocabulary/), release candidate v1rc5 (19 Oct 2026), v1 staged, MPL-2.0 |
 | Proof of Insurance credential | Defined in VVC; being discussed with one or more jurisdictions; no public adoption announced |
 | Inspection credential | Proposed; data requirements across US, Canada, EU, Japan, Korea, China and India documented; not yet in VVC |
 | FNOL and incident credentials | FNOL profile proposed (`fnolEndpoint` on POI); S2DM theft model complete, accident and unsafe-driving models in progress |
-| Mobile driver's licences | 21 US states plus Puerto Rico issue mDLs; the W3C CCG Verifiable Driver's License vocabulary (v2.0) expresses the same ISO 18013-5 data elements as a W3C VC and is in production in the CA DMV App |
+| Mobile driver's licences | 21 US states plus Puerto Rico issue mDLs; the W3C CCG Verifiable Driver's License vocabulary (v2.0) expresses the same ISO 18013-5 data elements as a W3C VC and is in production in the CA DMV App (self-reported); California also prints a W3C VC barcode on new physical licences |
 | Permits, placards, business licences | Candidate credentials; not yet defined in VVC |
 
 ---
@@ -179,14 +179,20 @@ Today every party that relies on a licence or vehicle document copies it, and th
 
 ---
 
+## Related reports in this repository
+
+- [Vehicle Verifiable Credentials explainer](vehicle-verifiable-credentials-explainer.md)
+- [W3C Verifiable Credentials: completeness, decentralization and ecosystem readiness](w3c-verifiable-credentials-completeness-analysis.md)
+- [OEM VVC adoption business case](oem-vvc-adoption-business-case.md)
+
 ## Links
 
 - COVESA Verifiable Vehicle Credentials (VVC) vocabulary: <https://covesa.github.io/vehicle-credentials-vocabulary/> · [Proof of Insurance](https://covesa.github.io/vehicle-credentials-vocabulary/#ProofOfInsuranceCredential) · [repository](https://github.com/COVESA/vehicle-credentials-vocabulary)
-- [Business case: Verifiable Credentials for Automotive Insurance](https://github.com/COVESA/commercial-vehicles/blob/main/reports/vc-automotive-insurance-business-case.md)
-- [FNOL report: Streamlining Connected Vehicle Incident Reporting to Insurers](https://github.com/COVESA/commercial-vehicles/blob/main/reports/connected-vehicle-fnol-vc-standards.md)
-- [Vehicle Inspection Credential: data requirements](https://github.com/COVESA/commercial-vehicles/blob/main/reports/vehicle-inspection-credential-data-requirements.md)
-- [AOSP VC wallet use cases and standards](https://github.com/COVESA/commercial-vehicles/blob/main/reports/aosp-vc-wallet-use-cases-standards.md) · [AOSP open-source wallets comparison](https://github.com/COVESA/commercial-vehicles/blob/main/reports/aosp-open-source-wallets-comparison.md)
-- [VC driver's licences: global status](https://github.com/COVESA/commercial-vehicles/blob/main/reports/vc-driver-license-global-status-2025.md) · [W3C CCG Verifiable Driver's License vocabulary](https://w3c-ccg.github.io/vdl-vocab/)
-- [W3C Verifiable Credentials Data Model 2.0](https://www.w3.org/TR/vc-data-model-2.0/) · [W3C Bitstring Status List](https://www.w3.org/TR/vc-bitstring-status-list/)
+- [Business case: Verifiable Credentials for Automotive Insurance](vc-automotive-insurance-business-case.md)
+- [FNOL report: Streamlining Connected Vehicle Incident Reporting to Insurers](connected-vehicle-fnol-vc-standards.md)
+- [Vehicle Inspection Credential: data requirements](vehicle-inspection-credential-data-requirements.md)
+- [AOSP VC wallet use cases and standards](aosp-vc-wallet-use-cases-standards.md) · [AOSP open-source wallets comparison](aosp-open-source-wallets-comparison.md)
+- [VC driver's licences: global status](vc-driver-license-global-status-2025.md) · [W3C CCG Verifiable Driver's License vocabulary](https://w3c-ccg.github.io/vdl-vocab/)
+- [W3C Verifiable Credentials Data Model 2.0](https://www.w3.org/TR/vc-data-model-2.0/) · [W3C Bitstring Status List](https://www.w3.org/TR/vc-bitstring-status-list/) · [VC 2.0 Recommendation announcement](https://www.w3.org/news/2025/the-verifiable-credentials-2-0-family-of-specifications-is-now-a-w3c-recommendation/) · [W3C CCG VDL vocabulary repository](https://github.com/w3c-ccg/vdl-vocab)
 - [NHTSA: odometer fraud](https://www.nhtsa.gov/vehicle-safety/odometer-fraud) · [EU roadworthiness package, COM(2025) 180](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=COM%3A2025%3A180%3AFIN)
 - [AAMVA](https://www.aamva.org/) · [CCMTA](https://www.ccmta.ca/) · [IICMVA](https://www.iicmva.com/)

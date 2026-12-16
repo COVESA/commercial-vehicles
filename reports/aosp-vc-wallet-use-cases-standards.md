@@ -1,9 +1,9 @@
 # Digital Wallet for the COVESA AOSP Platform: Use Cases and Open-Source Foundations
 
-**Date:** 2026-08-12 (fact-checked and updated 2026-09-21 — see Revision Notes at end)  
+**Date:** 2026-08-12 (fact-checked and updated 2026-09-21 and 2026-12-16 — see Revision Notes at end)  
 **Author:** Ted Guild (COVESA)  
 **Intended audience:** COVESA AOSP App Framework Standardization Group  
-**Related work:** COVESA Vehicle Credentials Vocabulary (Verifiable Vehicle Credentials, VVC), COVESA In-Car Wallet project, W3C VC v2.0, ISO 18013-5
+**Related work:** [COVESA Vehicle Credentials Vocabulary](https://github.com/COVESA/vehicle-credentials-vocabulary) (Verifiable Vehicle Credentials, VVC), COVESA In-Car Wallet project, [W3C VC v2.0](https://www.w3.org/TR/vc-data-model-2.0/), ISO 18013-5; see also [Related reports in this repository](#related-reports-in-this-repository)
 
 ---
 
@@ -25,7 +25,7 @@ The document enumerates concrete use cases, analyzes open-source wallet candidat
 
 Two distinct automotive Android ecosystems are relevant here:
 
-**Android Automotive OS (AAOS)** is Google's commercial automotive Android product. Vehicles shipping with Google Automotive Services (GAS) get the full Google stack — Google Maps, Google Play, Google Pay, and the Android Digital Credentials API via Google Play Services. GAS is a licensing agreement; the wallet and identity credential functionality it provides is not open source and not available without Google's involvement.
+**Android Automotive OS (AAOS)** is Google's commercial automotive Android product. Vehicles shipping with Google Automotive Services (GAS) get the full Google stack — Google Maps, Google Play, Google Pay, and the Android Digital Credentials API (a Credential Manager API based on the [W3C Digital Credentials API](https://www.w3.org/TR/digital-credentials/)) via Google Play Services. GAS is a licensing agreement; the wallet and identity credential functionality it provides is not open source and not available without Google's involvement.
 
 **COVESA AOSP App Framework Standardization Group** works on the complementary open-source layer: AOSP *without* GAS. Chaired by representatives from FORVIA, BMW, and GM, this group standardizes shared libraries (the COVESA SDK) that enable automotive apps to work across any AOSP-based head unit, regardless of manufacturer or GAS licensing status. Current workstreams are UnifiedPush Notifications, Entertainment, Emulator, Data, and the COVESA SDK itself (with an Automotive AOSP App Host under discussion). Digital wallet is not yet a COVESA AOSP workstream — it is a gap.
 
@@ -35,7 +35,7 @@ Two distinct automotive Android ecosystems are relevant here:
 
 ### Why the GAS Dependency Matters
 
-On a GAS device, Android Credential Manager API handles VC presentation natively and routes requests to installed wallet apps. On a non-GAS AOSP head unit, that API is absent. A VC wallet must therefore either:
+On a GAS device, the Android Credential Manager [Digital Credentials API](https://developer.android.com/identity/digital-credentials) handles presentation natively and routes OpenID4VP requests to installed wallet apps. Android's documentation names two credential formats, IETF SD-JWT VC and ISO mdoc; W3C VC Data Model credentials are not among them. On a non-GAS AOSP head unit, that Play Services-delivered API should be assumed absent (not verified for every AOSP build). A VC wallet must therefore either:
 
 1. **Embed a complete wallet library** (credential storage, key management, presentation protocol) directly in a COVESA AOSP library or OEM app, or
 2. **Leverage an open-source wallet** (see §Open-Source Wallet Options) that can run without Play Services.
@@ -64,20 +64,23 @@ Everything else in this document is **extended scope** — real use cases, but b
 
 | Standard | Status (2026) |
 |---|---|
-| W3C VC Data Model v2.0 | W3C Recommendation (May 2025) |
-| W3C Data Integrity (EdDSA, ECDSA) | W3C Recommendation (May 2025) |
-| W3C Bitstring Status List v1.0 | W3C Recommendation (May 2025) |
-| W3C VC API | W3C CCG Community Report (active); HTTP API for issuer and verifier interactions; used by CA DMV's OpenCred verifier |
-| SD-JWT | IETF RFC 9901 (Nov 2025) |
-| SD-JWT VC | IETF Internet-Draft (draft-ietf-oauth-sd-jwt-vc, in IESG processing as of Sept 2026) |
-| ISO/IEC 18013-5:2021 (mDL) | Published; TSA accepts mDLs from 21 states plus Puerto Rico (Sept 2026) |
+| [W3C VC Data Model v2.0](https://www.w3.org/TR/vc-data-model-2.0/) | W3C Recommendation (15 May 2025), together with the rest of the VC 2.0 family below |
+| [W3C Data Integrity 1.0](https://www.w3.org/TR/vc-data-integrity/), [EdDSA](https://www.w3.org/TR/vc-di-eddsa/) and [ECDSA](https://www.w3.org/TR/vc-di-ecdsa/) cryptosuites | W3C Recommendations (15 May 2025); due for a quick republication that moves their cryptographic algorithms to safer choices |
+| [Securing VCs using JOSE and COSE](https://www.w3.org/TR/vc-jose-cose/) | W3C Recommendation (15 May 2025; republished 13 Oct 2026) |
+| [W3C Bitstring Status List v1.0](https://www.w3.org/TR/vc-bitstring-status-list/), [Controlled Identifiers v1.0](https://www.w3.org/TR/cid-1.0/) | W3C Recommendations (15 May 2025) |
+| W3C work in progress | [BBS cryptosuites](https://www.w3.org/TR/vc-di-bbs/) (CR Draft); [Recognized Entities](https://www.w3.org/TR/vc-recognized-entities-1.0/) (WD 9 Dec 2026, CR approved); [VC Barcodes](https://www.w3.org/TR/vc-barcodes-1.0/) (CA DMV prints them on licences since late 2025); [VC Forgery Defense](https://www.w3.org/TR/vc-forgery-defense-1.0/) (WD); [Quantum-Resistant Cryptosuites](https://www.w3.org/TR/vc-di-quantum-resistant-1.0/) (FPWD, experimental); [Render Method](https://www.w3.org/TR/vc-render-method/) and [Confidence Method](https://www.w3.org/TR/vc-confidence-method/) (WDs). See the [completeness analysis](w3c-verifiable-credentials-completeness-analysis.md#13-in-progress-stated-openly) |
+| W3C VC API / [VCALM 1.0](https://www.w3.org/TR/vcalm-1.0/) | VC API: W3C CCG Community Report (active); HTTP API for issuer and verifier interactions; supported by CA DMV's OpenCred verifier. VCALM (VC WG, Working Draft) complements it with HTTP APIs for issue, verify and exchange; it is not described as a successor |
+| [W3C Digital Credentials API](https://www.w3.org/TR/digital-credentials/) | Working Draft (Dec 2026), shipping in Chrome; Android exposes it through Credential Manager |
+| SD-JWT | IETF RFC 9901 (Nov 2025); an IETF approach that competes with, rather than completes, W3C JOSE/COSE |
+| SD-JWT VC | IETF Internet-Draft (draft-ietf-oauth-sd-jwt-vc-28, 30 Nov 2026), approved and in the RFC Editor queue as of Dec 2026 |
+| ISO/IEC 18013-5:2021 (mDL) | Published (proximity only; second edition in draft); TSA lists 22 states plus Puerto Rico (Dec 2026; Utah's acceptance ends 1 Jan 2027) |
 | ISO/IEC TS 18013-7:2025 | Technical Specification (2025 edition replaces 2024); adds Digital Credentials API binding (Annex C) |
-| OpenID4VP 1.0 | Final specification (July 2025) |
-| OpenID4VCI 1.0 | Final specification (Sept 2025) |
-| Android Digital Credentials API | GA (April 2025); GAS devices only |
+| [OpenID4VP 1.0](https://openid.net/specs/openid-4-verifiable-presentations-1_0-final.html) | OpenID Foundation Final (July 2025); carries W3C VC, SD-JWT VC and mdoc |
+| [OpenID4VCI 1.0](https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html) | OpenID Foundation Final (16 Sept 2025) |
+| Android Digital Credentials API | GA (April 2025); Play Services-based, so GAS devices only; documented formats are SD-JWT VC and mdoc |
 | eIDAS 2.0 / EUDIW | Member states must provide at least one wallet by 24 December 2026 (Reg. (EU) 2024/1183 Art. 5a) |
 | ISO 15118-20 | Delegated Regulation (EU) 2025/656 (amending AFIR Annex II): EN ISO 15118-20 communication required for recharging points newly installed or renovated from 1 Jan 2027 (public and private); ISO 15118-2 for public points from 8 Jan 2026 |
-| COVESA Vehicle Credentials Vocabulary | Active (v1 release candidates); defines Registration, Title, VehicleInsurance and ProofOfInsurance credentials; CA DMV production deployment underway |
+| [COVESA Vehicle Credentials Vocabulary](https://github.com/COVESA/vehicle-credentials-vocabulary) | Active (v1rc5, 19 Oct 2026; v1 staged); defines Registration, Title, VehicleInsurance and ProofOfInsurance credentials; contributed by the State of California; CA DMV Wallet already holds vehicle title and registration credentials |
 | IEEE 1609.2 / 1609.2.1 | Published; IEEE 1609.2.1-2026 (July 2026) supersedes the 2022 edition; SCMS pseudonym certificate management for V2X |
 | 3GPP NR-V2X (Release 16/17) | Published; PC5 sidelink unicast/groupcast/broadcast |
 | ETSI ITS / EN 302 636 series | Published; European C-ITS message and security standards |
@@ -128,24 +131,24 @@ Head-unit holding is justified only when:
 
 ## Open-Source Wallet Options for AOSP Head Units
 
-Five open-source wallet projects are viable candidates for automotive deployment. None was designed for head units; all require adaptation. The table summarizes, with detailed assessments below.
+Five open-source wallet projects are viable candidates for automotive deployment. None was designed for head units; all require adaptation. The table summarizes, with detailed assessments below. A companion survey of phone-oriented wallets is in [Open-source wallets for AOSP](aosp-open-source-wallets-comparison.md); the [W3C completeness analysis](w3c-verifiable-credentials-completeness-analysis.md#4-open-source-w3c-vc-implementations-a-vendor-can-leverage) lists the open-source libraries that implement the W3C VC Data Model. Two governance changes affect this list: the OpenWallet Foundation (OWF) is being absorbed into LF Decentralized Trust (LFDT) effective 1 January 2027 ([LFDT announcement, 1 Sept 2026](https://www.lfdecentralizedtrust.org/announcements/openwallet-foundation-to-move-to-lf-decentralized-trust); existing project governance and charters are stated to remain unchanged), and the Aries-lineage projects (ACA-Py, Credo, Bifold) now live in a separate `digital-credential-frameworks` GitHub organization described as the proposed shared LFDT home.
 
 | Project | License | Language | Credential Formats | Protocols | GAS-Free? | Maturity | Automotive Fit |
 |---|---|---|---|---|---|---|---|
-| OWF Multipaz | Apache 2.0 | Kotlin Multiplatform | mdoc, SD-JWT VC (no W3C VC Data Model) | OpenID4VP, OpenID4VCI, 18013-5/7, Digital Credentials API | Yes | Pre-1.0 (0.101, Sept 2026; 1.0 expected late 2026/early 2027) | **Best fit** |
-| EUDI Reference Wallet | Libraries Apache 2.0; UI app EUPL-1.2 | Kotlin (Android) | mdoc, SD-JWT VC (no W3C VC) | OpenID4VP, OpenID4VCI, 18013-5 | Partial | Reference implementation (basis for LSPs and national wallets; not itself production) | Good for EU scope |
+| OWF Multipaz | Apache 2.0 | Kotlin Multiplatform | mdoc, SD-JWT VC (no W3C VC Data Model) | OpenID4VP, OpenID4VCI, 18013-5/7, Digital Credentials API | Yes | Pre-1.0 (0.103.0, 11 Dec 2026; README expects 1.0 around late 2026 or early 2027) | **Best fit** |
+| EUDI Reference Wallet | Libraries Apache 2.0; UI app EUPL-1.2 | Kotlin (Android) | mdoc, SD-JWT VC (no W3C VC) | OpenID4VP, OpenID4VCI, 18013-5 | Partial | Reference implementation (basis for LSPs and national wallets; not itself production); wallet-core library v1.0.0 on 4 Dec 2026 | Good for EU scope |
 | Procivis One | Apache 2.0 | Rust core + React Native | mdoc, SD-JWT VC, W3C VC (JSON-LD/JWT) | OID4VC, 18013-5 | Yes (core) | Production (Swiss public sector) | Moderate fit |
-| OWF Bifold | Apache 2.0 | React Native | W3C VC, AnonCreds, SD-JWT VC, mdoc (via Credo) | DIDComm, OID4VC | Yes | Production; removed from OWF active roster June 2026 | Low fit (phone-first) |
-| SpruceID SpruceKit Mobile | Apache 2.0 (Rust crates MIT/Apache 2.0) | Kotlin/Swift over Rust | W3C VC, DID, 18013-5, SD-JWT | OpenID4VP, 18013-5 | Yes | Pre-1.0, unaudited (Credible app archived 2025) | Moderate fit |
+| OWF Bifold | Apache 2.0 | React Native | W3C VC, AnonCreds, SD-JWT VC, mdoc (via Credo) | DIDComm, OID4VC | Yes | Production; removed from OWF active roster June 2026; repository now under `digital-credential-frameworks` | Low fit (phone-first) |
+| SpruceID SpruceKit Mobile | Apache 2.0 (Rust crates MIT/Apache 2.0) | Kotlin/Swift over Rust | W3C VC, DID, 18013-5, SD-JWT | OpenID4VP, 18013-5 | Yes | Pre-1.0, unaudited (0.19.x, Dec 2026; Credible app archived 2025) | Moderate fit |
 
 ---
 
 ### 1. OWF Multipaz (OpenWallet Foundation)
 
-**Repository:** `openwallet-foundation/multipaz` (formerly `openwallet-foundation-labs/identity-credential`; OWF Growth-stage project since June 2026)  
+**Repository:** [`openwallet-foundation/multipaz`](https://github.com/openwallet-foundation/multipaz) (formerly `openwallet-foundation-labs/identity-credential`; OWF Growth-stage project, listed as Growth on the OWF project page in Dec 2026); standalone apps in [`multipaz-wallet`](https://github.com/openwallet-foundation/multipaz-wallet) and [`multipaz-identity-reader`](https://github.com/openwallet-foundation/multipaz-identity-reader)  
 **Origin:** Originally Google's Android Identity Credential library; contributed to OWF Labs in 2023. Google stated in Sept 2026 that Multipaz is a foundational component of Google Wallet and of the EUDI reference wallet.
 
-**What it is:** Kotlin Multiplatform libraries providing core building blocks for ISO mdoc and IETF SD-JWT VC credential management (it does not implement the W3C VC Data Model; W3C involvement is via the Digital Credentials API). Includes proximity presentment (BLE/NFC per ISO 18013-5) and remote presentment via OpenID4VP / ISO 18013-7. Targets Android, iOS, and server-side environments from a shared codebase.
+**What it is:** Kotlin Multiplatform libraries providing core building blocks for ISO mdoc and IETF SD-JWT VC credential management (it does not implement the W3C VC Data Model; W3C involvement is via the Digital Credentials API). Includes proximity presentment (BLE/NFC per ISO 18013-5) and remote presentment via OpenID4VP / ISO 18013-7. Targets Android, iOS, Linux/JVM, web and server-side environments from a shared codebase.
 
 **Strengths for AOSP head units:**
 - Written in Kotlin — the native language for AOSP app development; minimal porting overhead
@@ -153,13 +156,14 @@ Five open-source wallet projects are viable candidates for automotive deployment
 - Supports ISO 18013-5 proximity presentment natively, which is the protocol for roadside/weigh-station presentation scenarios
 - Covers ISO 18013-7:2025 (Digital Credentials API binding) for when GAS is present
 - Zero-knowledge proof support (Google Longfellow-ZK integration) for privacy-preserving selective disclosure
+- The current README lists `multipaz-nci` (NFC Controller Interface stack with a Linux I2C transport) and `multipaz-bthci` (user-space BLE HCI/GATT stack with Linux sockets) for embedded Linux; these are relevant to non-Android IVI platforms, though not exercised on head units
 - OWF governance means no single-vendor lock-in; royalty-free
 
 **Weaknesses:**
 - Pre-1.0 (API and storage formats subject to change); 1.0 expected late 2026 or early 2027
 - No W3C VC Data Model (JSON-LD) support — COVESA VVC credentials would need to be issued as SD-JWT VC or mdoc, or the library extended
 - No head-unit–specific adaptations yet; proximity presentment assumes a handheld form factor (screen, NFC reader at user height)
-- No UX layer — purely a library; the COVESA AOSP group would need to build the wallet application on top
+- UX limited to Compose components (`multipaz-compose`) and a phone-oriented `multipaz-wallet` app; the COVESA AOSP group would need to build a head-unit wallet application on top
 - Kotlin Multiplatform maturity on iOS/embedded is still evolving; Android path is solid
 
 **Verdict:** The strongest technical foundation for a COVESA AOSP wallet library. The COVESA AOSP SDK model (adding libraries to a shared collection) maps directly onto Multipaz's architecture. The pre-1.0 status is a risk but the timeline aligns with a realistic COVESA development horizon.
@@ -168,7 +172,7 @@ Five open-source wallet projects are viable candidates for automotive deployment
 
 ### 2. EU Digital Identity Wallet (EUDI) Reference Implementation
 
-**Repository:** `eu-digital-identity-wallet/eudi-app-android-wallet-ui` and associated libraries  
+**Repository:** [`eu-digital-identity-wallet/eudi-app-android-wallet-ui`](https://github.com/eu-digital-identity-wallet/eudi-app-android-wallet-ui) and associated libraries such as [`eudi-lib-android-wallet-core`](https://github.com/eu-digital-identity-wallet/eudi-lib-android-wallet-core)  
 **Governance:** European Commission; libraries under Apache 2.0, the wallet UI app under EUPL-1.2
 
 **What it is:** The official Android reference implementation for eIDAS 2.0 compliance. Comprises a wallet UI app and modular Android libraries (`eudi-lib-android-wallet-core`, which now also contains the former `eudi-lib-android-iso18013-data-transfer`, and `eudi-lib-android-verifier-core`); the libraries build on Multipaz. Supports mdoc and SD-JWT VC, not W3C VC Data Model credentials. It is the basis for the Large Scale Pilots and national wallet implementations; the repository itself is not offered as production software.
@@ -191,10 +195,10 @@ Five open-source wallet projects are viable candidates for automotive deployment
 
 ### 3. Procivis One
 
-**Repository:** `procivis/one-wallet` and `procivis/one-core`  
+**Repository:** [`procivis/one-wallet`](https://github.com/procivis/one-wallet) and [`procivis/one-core`](https://github.com/procivis/one-core)  
 **Governance:** Procivis AG (Swiss); Apache 2.0
 
-**What it is:** A full-stack open-source digital identity platform: Rust-based core (one-core) providing credential issuance, holding, and verification, with a React Native SDK and wallet app on top. eIDAS 2.0 compliant. Apache 2.0 licensed.
+**What it is:** A full-stack open-source digital identity platform: Rust-based core (one-core) providing credential issuance, holding, and verification, with a React Native SDK and wallet app on top. Aligned with eIDAS 2.0. Apache 2.0 licensed.
 
 **Strengths for AOSP head units:**
 - Rust core is portable to constrained environments; could be compiled for embedded Android without the full React Native layer
@@ -214,11 +218,11 @@ Five open-source wallet projects are viable candidates for automotive deployment
 
 ### 4. OWF Bifold Wallet
 
-**Repository:** `openwallet-foundation/bifold-wallet`  
-**Governance:** OpenWallet Foundation; Apache 2.0  
+**Repository:** [`digital-credential-frameworks/bifold-wallet`](https://github.com/digital-credential-frameworks/bifold-wallet) (the former `openwallet-foundation/bifold-wallet` URL redirects)  
+**Governance:** formerly an OpenWallet Foundation project; Apache 2.0. The Digital Credential Frameworks organization lists Bifold among its sub-projects  
 **Origin:** Hyperledger Aries Bifold
 
-**What it is:** A React Native mobile agent built on OWF Credo-ts (TypeScript), targeting Hyperledger Aries / AnonCreds, W3C VC, SD-JWT VC and (via Credo's mdoc module) ISO 18013-5/-7 ecosystems. Designed for person-held identity wallets in government and enterprise contexts. Bifold was removed from the OWF active project roster in June 2026, although development continues on GitHub.
+**What it is:** A React Native mobile agent built on OWF Credo-ts (TypeScript), targeting Hyperledger Aries / AnonCreds, W3C VC, SD-JWT VC and (via Credo's mdoc module) ISO 18013-5/-7 ecosystems. Designed for person-held identity wallets in government and enterprise contexts. Bifold was removed from the OWF active project roster in June 2026; development continues on GitHub (v3.1.6, 3 Dec 2026).
 
 **Strengths for AOSP head units:**
 - Active community; production deployment as BC Wallet (Government of British Columbia), which BC is now folding into its BC Services Card app
@@ -232,13 +236,13 @@ Five open-source wallet projects are viable candidates for automotive deployment
 - No automotive credential types; community focus is government ID and enterprise HR credentials
 - GAS-free AOSP not tested; React Native on AOSP without Play Services has known limitations
 
-**Verdict:** Not recommended as the primary wallet for an AOSP head unit. The Aries/AnonCreds lineage and phone-first UX are misaligned with head-unit needs, and its OWF governance status is now uncertain. React Native on non-GAS AOSP is a significant engineering risk. Consider only if interoperability with an existing Hyperledger Aries issuer ecosystem is a hard requirement.
+**Verdict:** Not recommended as the primary wallet for an AOSP head unit. The Aries/AnonCreds lineage and phone-first UX are misaligned with head-unit needs, and its governance is in transition (out of the OWF roster, moving with Credo and ACA-Py toward an LFDT home). React Native on non-GAS AOSP is a significant engineering risk. Consider only if interoperability with an existing Hyperledger Aries issuer ecosystem is a hard requirement.
 
 ---
 
 ### 5. SpruceID / SpruceKit Mobile
 
-**Repositories:** `spruceid/sprucekit-mobile` (Rust core with Kotlin and Swift SDKs and a sample "Showcase" app), `spruceid/ssi`, `spruceid/openid4vp`. The earlier `spruceid/wallet` (Credible, Flutter), `spruceid/mobile-sdk-*` and `spruceid/didkit` repositories are archived (2025).  
+**Repositories:** [`spruceid/sprucekit-mobile`](https://github.com/spruceid/sprucekit-mobile) (Rust core with Kotlin and Swift SDKs and a sample "Showcase" app), [`spruceid/ssi`](https://github.com/spruceid/ssi), `spruceid/openid4vp`. The earlier `spruceid/wallet` (Credible, Flutter), `spruceid/mobile-sdk-*` and `spruceid/didkit` repositories are archived (2025).  
 **Governance:** Spruce Systems, Inc.; Apache 2.0 (Rust crates MIT/Apache 2.0)  
 
 **What it is:** A family of open-source libraries covering W3C VC, DIDs, ISO 18013-5 mDL, SD-JWT and OpenID4VP, with native Kotlin and Swift bindings over a Rust core. SpruceID built the CA DMV Wallet app and has been a significant contributor to mDL interoperability work with AAMVA, NIST, Google, Panasonic, Samsung, and CA DMV. The current `sprucekit-mobile` README describes it as pre-audit, exploratory work.
@@ -271,7 +275,7 @@ Given the constraints of GAS-free AOSP, COVESA governance, and the credential ty
 
 **mDL / government credential interoperability:** SpruceID Rust libraries where CA DMV or AAMVA interoperability is the immediate requirement, noting that both Multipaz and SpruceKit Mobile are pre-1.0.
 
-**W3C VC Data Model support:** None of Multipaz, the EUDI libraries or SpruceKit Mobile alone covers COVESA VVC credentials expressed as W3C VC 2.0 JSON-LD. Either VVC credentials are also profiled as SD-JWT VC, or a JSON-LD/Data Integrity verifier (e.g. from Credo, walt.id, Procivis One or Digital Bazaar's libraries) is added alongside Multipaz.
+**W3C VC Data Model support:** None of Multipaz, the EUDI libraries or SpruceKit Mobile alone covers COVESA VVC credentials expressed as W3C VC 2.0 JSON-LD. Either VVC credentials are also profiled as SD-JWT VC (an IETF format that competes with, rather than complements, W3C's own JOSE/COSE securing), or a JSON-LD/Data Integrity verifier (e.g. from [Credo](https://github.com/digital-credential-frameworks/credo-ts), [walt.id](https://github.com/walt-id/waltid-identity), Procivis One, [SpruceID `ssi`](https://github.com/spruceid/ssi) or [Digital Bazaar's libraries](https://github.com/digitalbazaar/vc)) is added alongside Multipaz. Note that Data Integrity and the EdDSA and ECDSA cryptosuites are due for a quick republication with safer algorithms, so pin versions and track it. Other W3C VC implementations, including [Veramo](https://github.com/decentralized-identity/veramo) (DIF, Apache-2.0) and MOSIP's [Inji](https://github.com/inji/inji-wallet) (MIT), are listed in the completeness analysis.
 
 **COVESA In-Car Wallet alignment:** The payment and orchestration layer (toll, parking, EV) developed by the In-Car Wallet project should be integrated as the transaction layer sitting above the VC wallet layer — the VC wallet provides identity and credential management; In-Car Wallet provides payment orchestration and UX.
 
@@ -361,7 +365,7 @@ The pseudonym certificate tells the RSU "this message came from a legitimate V2X
 
 A cloud service initiates or responds to a credential exchange with the vehicle head unit as the client endpoint. Two sub-patterns:
 
-**Issuance (push):** A cloud issuer — insurer, fleet manager, DMV — delivers a new or updated VC to the head unit wallet via OpenID4VCI or the **W3C VC API** over HTTPS. The head unit is the holder. This is how the POI credential gets into the wallet in the first place, and how fleet assignment credentials are provisioned at scale. The W3C VC API (W3C CCG Community Report) defines a standardized HTTP interface for credential issuance and presentation; CA DMV's OpenCred verifier (Digital Bazaar) supports it alongside OpenID4VP. OpenID4VCI is the OpenID Foundation's parallel issuance protocol. Both are viable — implementors should choose based on ecosystem alignment (W3C VC API for COVESA VVC / CA DMV integration; OpenID4VCI for broader OpenID4VP ecosystem interop).
+**Issuance (push):** A cloud issuer — insurer, fleet manager, DMV — delivers a new or updated VC to the head unit wallet via OpenID4VCI or the **W3C VC API** over HTTPS. The head unit is the holder. This is how the POI credential gets into the wallet in the first place, and how fleet assignment credentials are provisioned at scale. The W3C VC API (W3C CCG Community Report) defines a standardized HTTP interface for credential issuance and presentation; CA DMV's [OpenCred](https://github.com/stateofca/opencred) verifier supports it alongside OpenID4VP. The W3C VC Working Group's [VCALM](https://www.w3.org/TR/vcalm-1.0/) (Working Draft) complements the VC API with HTTP APIs for issue, verify and exchange; it is not a replacement for it. OpenID4VCI (OpenID Foundation Final, 16 Sept 2025) is the parallel issuance protocol and, like OpenID4VP (Final, July 2025), carries W3C VC, SD-JWT VC and mdoc. Both are viable — implementors should choose based on ecosystem alignment (W3C VC API for COVESA VVC / CA DMV integration; OpenID4VCI for broader OpenID4VP ecosystem interop).
 
 **Presentation request (pull):** A cloud-connected verifier sends an OpenID4VP presentation request to the vehicle over a network channel; the head unit wallet responds with a signed verifiable presentation. The canonical example in this document is the police Mobile Data Terminal (MDT): the officer's MDT is a ruggedized computer connected to law enforcement cloud systems — CJIS, NCIC, and the state DMV — via secure cellular. Rather than carrying a proximity NFC reader, the officer sends a presentation request from the MDT to the vehicle's registered network endpoint. The vehicle's head unit wallet processes the request, applies the requested selective disclosure, and responds with a signed VP. The MDT receives the VP, verifies the signature locally, and can simultaneously forward it to NCIC or a state DMV lookup for cross-reference against outstanding warrants or suspended licenses. This approach reaches vehicles before an officer has left their cruiser, and works even if the officer's reader hardware is unavailable.
 
@@ -625,7 +629,7 @@ VSS signal values are encoded directly as claims within the VC's credential subj
 
 - **Theft alert VCs (UC-7):** Location trajectory (a time-series of `Vehicle.CurrentLocation.*` samples) embedded as a claim array captures the vehicle's path from the moment unauthorized movement was detected. Small enough for a VC payload; legally significant as a signed, timestamped trail.
 
-- **UBI consent and attestation VCs (UC-9):** Aggregate VSS-derived statistics — total miles (`Vehicle.TraveledDistance`), hard-braking event count, night-driving fraction — are enrolled as claims in the UBI attestation VC that the driver presents at renewal. Selective disclosure (SD-JWT) allows the driver to reveal only the summary statistics the insurer is contractually entitled to, not the raw trip data.
+- **UBI consent and attestation VCs (UC-9):** Aggregate VSS-derived statistics — total miles (`Vehicle.TraveledDistance`), hard-braking event count, night-driving fraction — are enrolled as claims in the UBI attestation VC that the driver presents at renewal. Selective disclosure (SD-JWT VC, or ECDSA-SD and BBS for W3C Data Integrity credentials) allows the driver to reveal only the summary statistics the insurer is contractually entitled to, not the raw trip data.
 
 - **EV charging session VCs (UC-10, fleet billing):** `Vehicle.Powertrain.TractionBattery.StateOfCharge.Current`, session start/end timestamps, and energy delivered can be embedded in the charging session VC, creating a verifiable receipt bound to the vehicle identity — useful for fleet cost allocation and tax credit documentation.
 
@@ -947,7 +951,7 @@ At a physical terminal gate, proximity exchange via QR or NFC is the primary mod
 
 **UC-18: eIDAS 2.0 / EUDIW In-Vehicle Compliance**
 
-EU member states must offer at least one EUDI Wallet by 24 December 2026; regulated sectors must accept them. An AOSP head unit wallet implementing the EUDIW attestation interface satisfies the in-vehicle presentation requirement for insurance cards, vehicle registration, and driver identity across EU jurisdictions.
+EU member states must offer at least one EUDI Wallet by 24 December 2026; relying-party acceptance obligations for regulated sectors phase in after that date (check Art. 5f of Regulation (EU) 2024/1183). An AOSP head unit wallet implementing the EUDIW attestation interface could present PID, mDL and, where attestation types are defined, insurance and vehicle registration credentials across EU jurisdictions. There is no general in-vehicle presentation requirement in the Regulation, so the use case is an opportunity rather than a compliance obligation.
 
 *Standards:* eIDAS 2.0, EUDIW attestation format, W3C VC v2.0, ISO 18013-5.  
 *Wallet layer:* EUDI Android library set.
@@ -1053,13 +1057,29 @@ Once the verifier layer is proven, add a holder library for the narrow set of us
 | **COVESA Commercial Vehicles WG** | Source of fleet-specific credential types (compliance bundle, cargo manifest, driver qualification) that the wallet workstream would need to support. |
 | **COVESA FNOL Report** | Technical architecture for insurance/FNOL use cases (UC-5 through UC-9); a wallet workstream would produce the implementation layer for that work. |
 | **OWF (OpenWallet Foundation)** | Home of Multipaz (recommended wallet library foundation). A formal COVESA–OWF collaboration would allow COVESA VVC credential types to be contributed upstream to Multipaz rather than maintained as a private fork. |
-| **W3C VC WG** | VCDM v2.0 and associated recommendations are the normative foundation. These use cases may inform the next W3C VC charter cycle's automotive/IoT work items. |
-| **W3C CCG / VC API** | The W3C VC API (CCG Community Report) is an HTTP-based issuer and verifier interface; CA DMV's OpenCred verifier (Digital Bazaar) supports it alongside OpenID4VP. An AOSP wallet workstream should evaluate VC API alongside OpenID4VCI/4VP for COVESA VVC integration, given CA DMV's active deployment. |
-| **OpenID Foundation** | OpenID4VP 1.0 is the presentation protocol; ISO/IEC TS 18013-7:2025 binds it to the Digital Credentials API. Wallet workstream should track OpenID4VP profile work for automotive. |
+| **W3C VC WG** | VCDM v2.0 and the associated Recommendations (Data Integrity, EdDSA/ECDSA cryptosuites, JOSE/COSE, Bitstring Status List, Controlled Identifiers; 15 May 2025) are the normative foundation. In-progress work relevant here: Recognized Entities, VC Barcodes, Forgery Defense and Quantum-Resistant Cryptosuites (see the [completeness analysis](w3c-verifiable-credentials-completeness-analysis.md#13-in-progress-stated-openly)). These use cases may inform the next W3C VC charter cycle's automotive/IoT work items. |
+| **W3C CCG / VC API / VCALM** | The W3C VC API (CCG Community Report) is an HTTP-based issuer and verifier interface; CA DMV's OpenCred verifier supports it alongside OpenID4VP. VCALM (VC WG Working Draft) complements it. An AOSP wallet workstream should evaluate VC API alongside OpenID4VCI/4VP for COVESA VVC integration, given CA DMV's active deployment. |
+| **OpenID Foundation** | OpenID4VP 1.0 (Final, July 2025) and OpenID4VCI 1.0 (Final, Sept 2025) are the presentation and issuance protocols; ISO/IEC TS 18013-7:2025 binds OpenID4VP to the Digital Credentials API. Wallet workstream should track OpenID4VP profile work for automotive. |
+| **W3C Digital Credentials API / Android Credential Manager** | The browser and OS API through which verifiers reach wallets (W3C Working Draft, shipping in Chrome; Android implements it in Credential Manager with SD-JWT VC and mdoc). A non-GAS head unit has no equivalent, which is part of the case for a COVESA-provided layer. |
+| **OpenWallet Foundation / LF Decentralized Trust** | OWF is moving into LFDT effective 1 January 2027; Multipaz, Credo, ACA-Py and the Aries-lineage projects are stated to keep their governance and charters. Re-check project homes before citing them. |
 | **eIDAS 2.0 / EC** | EU member states must provide a wallet by 24 December 2026. COVESA AOSP wallet must support EUDIW attestation formats for EU-market vehicles; EUDI library set is the recommended dependency for this slice. |
 | **5GAA / C-V2X ecosystem** | C-V2X sidelink (Model A2) extends the Direct exchange model to highway-speed and extended-range scenarios: law enforcement V2V stops, border/port approach lanes, weigh station bypass, and toll gantries. A COVESA AOSP wallet workstream should coordinate with 5GAA on: (a) a VC URI or compact VC payload definition for V2X application messages; (b) a profile of OpenID4VP for PC5 unicast transport; (c) SCMS–to–VC-issuer trust federation. The V2X credential exchange gap is currently unaddressed by any active standards body. |
 | **3GPP SA6 / SA3** | 3GPP SA6 (application layer) and SA3 (security) cover NR-V2X application-layer security and ProSe (proximity services). A VC payload extension to the NR-V2X application layer would require SA6 engagement. |
 | **ETSI TC ITS** | European ITS standardization body (EN 302 636 series, ETSI C-ITS security). EU-deployed RSUs follow ETSI security norms; any European V2X VC exchange profile must align with ETSI C-ITS certificate policy, not only IEEE 1609.2. |
+
+---
+
+## Related reports in this repository
+
+- [W3C Verifiable Credentials completeness analysis](w3c-verifiable-credentials-completeness-analysis.md): status of the VC 2.0 family, in-progress specifications and open-source implementations
+- [Open-source wallets for AOSP](aosp-open-source-wallets-comparison.md): comparison of phone-oriented wallet projects
+- [Vehicle Verifiable Credentials explainer](vehicle-verifiable-credentials-explainer.md)
+- [Connected vehicle FNOL and VC standards](connected-vehicle-fnol-vc-standards.md)
+- [Vehicle inspection credential data requirements](vehicle-inspection-credential-data-requirements.md)
+- [VC automotive insurance business case](vc-automotive-insurance-business-case.md)
+- [OEM VVC adoption business case](oem-vvc-adoption-business-case.md)
+- [Why motor vehicle agencies should adopt VVC](dmv-vvc-adoption-business-case.md)
+- [Digital driver's licence global status](vc-driver-license-global-status-2025.md)
 
 ---
 
@@ -1073,7 +1093,7 @@ Once the verifier layer is proven, add a holder library for the narrow set of us
 - [Google Security Blog: Android StrongBox and open standards for digital credentials (Sept 2026)](https://blog.google/security/android-strongbox-and-open-standards-digital-credentials/)
 - [COVESA Vehicle Credentials Vocabulary](https://github.com/COVESA/vehicle-credentials-vocabulary)
 - [COVESA VSS 6.1 (CHANGELOG: OBD branch removal, Safety branch)](https://github.com/COVESA/vehicle_signal_specification)
-- [OWF Bifold Wallet](https://github.com/openwallet-foundation/bifold-wallet)
+- [Bifold Wallet](https://github.com/digital-credential-frameworks/bifold-wallet)
 - [EUDI Android Wallet UI](https://github.com/eu-digital-identity-wallet/eudi-app-android-wallet-ui)
 - [EUDI Android Wallet Core library](https://github.com/eu-digital-identity-wallet/eudi-lib-android-wallet-core)
 - [Procivis One Core](https://github.com/procivis/one-core) and [One Wallet](https://github.com/procivis/one-wallet)
@@ -1086,14 +1106,17 @@ Once the verifier layer is proven, add a holder library for the narrow set of us
 - [COVESA FNOL VC Standards Report](https://github.com/COVESA/commercial-vehicles/blob/main/reports/connected-vehicle-fnol-vc-standards.md)
 - [COVESA CV Workshop: Connected Vehicle Safety & Mobility Data — Industry Workshop (July 2026)](https://docs.google.com/presentation/d/1kJWH5KOzKrgtTraz74tx2Yq6lFfSga2WKJnDryWur7M/edit) — public slide deck from the COVESA Commercial & Fleet Vehicles Expert Group workshop; includes CA DMV verifiable credentials presentation (Manu Sporny / CA DMV), agenda chaired by Paul Boyes; covers VSS crash signals, S2DM incident model, CA DMV credential vocabulary, and insurance/FNOL use cases
 - [EU-California DMV, DPP and Business Wallet Use Case Sheet](https://docs.google.com/spreadsheets/d/1kKo0aDslEPJWpszQw9vQPbJNOeWc52T7NBXNEKJt2xs/edit) — ranked cross-jurisdiction use cases for CA DMV and EU/German VC interoperability including vehicle title, fleet compliance, EV charging, CARB Clean Truck Check, and customs/DPP credential flows
-- [W3C VC v2.0 Recommendation (May 2025)](https://www.w3.org/TR/vc-data-model-2.0/)
+- [W3C VC v2.0 Recommendation (May 2025)](https://www.w3.org/TR/vc-data-model-2.0/) and [the VC 2.0 family announcement](https://www.w3.org/news/2025/the-verifiable-credentials-2-0-family-of-specifications-is-now-a-w3c-recommendation/)
 - [Android Digital Credentials API (April 2025)](https://android-developers.googleblog.com/2025/04/announcing-android-support-of-digital-credentials.html)
-- [OpenID4VP 1.0](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html)
+- [OpenID4VP 1.0](https://openid.net/specs/openid-4-verifiable-presentations-1_0-final.html) and [OpenID4VCI 1.0](https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html)
+- [W3C Digital Credentials API](https://www.w3.org/TR/digital-credentials/) and [Android Digital Credentials documentation](https://developer.android.com/identity/digital-credentials)
+- [W3C VCALM 1.0](https://www.w3.org/TR/vcalm-1.0/)
+- [LFDT: OpenWallet Foundation to Move to LF Decentralized Trust (1 Sept 2026)](https://www.lfdecentralizedtrust.org/announcements/openwallet-foundation-to-move-to-lf-decentralized-trust) and [Digital Credential Frameworks](https://github.com/digital-credential-frameworks)
 - [ISO 15118 – Plug & Charge](https://en.wikipedia.org/wiki/ISO_15118)
 - [Self-Sovereign Identity for EV Charging (arXiv)](https://arxiv.org/html/2403.06632v1)
 - [NCDOT: NC Turnpike Authority, Volvo Car USA and Mastercard launch in-car toll payment pilot (Sept 2025)](https://www.ncdot.gov/news/press-releases/Pages/2025/2025-09-04-ncta-volvo-mastercard-launch-pilot.aspx)
 - [Mastercard in-car toll payment pilot (2025)](https://www.mastercard.com/us/en/news-and-trends/stories/2025/in-car-payments-toll-roads.html)
-- [IETF RFC 9901: Selective Disclosure for JWTs (SD-JWT)](https://www.rfc-editor.org/info/rfc9901) and [SD-JWT VC draft](https://datatracker.ietf.org/doc/draft-ietf-oauth-sd-jwt-vc/)
+- [IETF RFC 9901: Selective Disclosure for JWTs (SD-JWT)](https://www.rfc-editor.org/info/rfc9901) and [SD-JWT VC draft](https://datatracker.ietf.org/doc/draft-ietf-oauth-sd-jwt-vc/) (RFC Editor queue, Dec 2026)
 - [Commission Delegated Regulation (EU) 2025/656 amending AFIR Annex II (ISO 15118-20)](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202500656)
 - [Regulation (EU) 2024/1183 (eIDAS 2.0)](https://eur-lex.europa.eu/eli/reg/2024/1183/oj/eng)
 - [IEEE 1609.2.1-2026](https://standards.ieee.org/ieee/1609.2.1/11855/)
@@ -1122,3 +1145,15 @@ The August 2026 draft was re-verified against the COVESA project pages and wiki,
 4. **COVESA groups**: AOSP App Framework workstreams now include the COVESA SDK; In-Car Wallet leads (Mavi, Starfish) and core participants (Worldpay, Appsfactory, Endava) added, pending participants labelled, and the Plug & Charge demo described as planned rather than completed.
 5. **Wallet projects**: Multipaz repository is `openwallet-foundation/multipaz` (OWF Growth since June 2026), supports mdoc and SD-JWT VC but not the W3C VC Data Model, and the `identity-android` module no longer exists; the EUDI reference wallet UI is EUPL-1.2, has no W3C VC support, builds on Multipaz, and is a reference rather than production software; Procivis One does not support AnonCreds and does include hardware key storage in its open-source core; SpruceID's Credible, mobile-sdk and didkit repositories are archived and the current stack is the pre-1.0 `sprucekit-mobile`; Bifold now supports mdoc and OID4VP 1.0 via Credo, uses hardware-backed keys for OID4VC binding, and was removed from the OWF active roster in June 2026. Added a note that none of the recommended primary libraries covers W3C VC 2.0 JSON-LD credentials on its own.
 6. **Other**: W3C VC API is used by CA DMV's OpenCred verifier (the CA DMV Wallet app was built by SpruceID); the toll pilot parties are NC Turnpike Authority, Volvo Car USA and Mastercard (Sept 2025); NR-V2X range/latency figures are now attributed as typical values from 3GPP TS 22.186 and 5GAA evaluations rather than stated as fixed numbers; source URLs updated (Multipaz repo, SpruceID success story, added VVC, VSS, RFC 9901, EU regulations, IEEE 1609.2.1-2026, TSA).
+
+---
+
+## Revision Notes (2026-12-16)
+
+Re-checked against the W3C VC completeness analysis (reviewed by the W3C VC Working Group chairs) and current project repositories. Changes:
+
+1. **Standards table**: lists the VC 2.0 family as W3C Recommendations of 15 May 2025 (Data Integrity, EdDSA and ECDSA cryptosuites, JOSE/COSE, Bitstring Status List, Controlled Identifiers), notes the planned quick republication of Data Integrity and the EdDSA and ECDSA cryptosuites, and adds in-progress W3C work (BBS, Recognized Entities, VC Barcodes, Forgery Defense, Quantum-Resistant Cryptosuites, Render and Confidence Method), VCALM and the Digital Credentials API (Working Draft).
+2. **SD-JWT and SD-JWT VC**: described as an IETF approach that competes with W3C JOSE/COSE rather than a W3C companion; SD-JWT VC is now approved and in the RFC Editor queue (draft -28, 30 Nov 2026). VCALM is stated to complement, not replace, the VC API.
+3. **Android**: the Digital Credentials API documents SD-JWT VC and mdoc, not W3C VC Data Model credentials; wording on "VC presentation" corrected.
+4. **Wallet projects**: Multipaz 0.103.0 (Dec 2026) with Linux NFC and BLE stacks and an app UX layer; EUDI wallet-core v1.0.0; SpruceKit Mobile 0.19.x; Bifold, Credo and ACA-Py repositories moved to the `digital-credential-frameworks` organization; OWF to be absorbed into LFDT on 1 January 2027; Procivis "eIDAS 2.0 compliant" softened to "aligned".
+5. **Other**: TSA count is 22 states plus Puerto Rico (Utah ends 1 Jan 2027); UC-18 no longer claims a general in-vehicle EUDIW presentation requirement; cross-links to the completeness analysis, the VVC repository and other reports added.
