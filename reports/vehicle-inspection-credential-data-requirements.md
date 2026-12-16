@@ -486,11 +486,12 @@ Following the design pattern of the POI and FNOL credentials, a `VehicleInspecti
   "type": ["VerifiableCredential", "VehicleInspectionCredential"],
   "issuer": "did:example:inspection-station-12345",
   "validFrom": "2026-07-22T00:00:00Z",
+  "validUntil": "2028-07-22T00:00:00Z",
   "credentialSubject": {
     "registrationCredential": "urn:uuid:...",
     "inspectionType": "safety+emissions",
     "inspectionDate": "2026-07-22",
-    "expirationDate": "2028-07-22",
+    "inspectionExpirationDate": "2028-07-22",
     "odometer": { "value": 48500, "unit": "km" },
     "result": "PASS",
     "defects": [],
@@ -508,6 +509,8 @@ Following the design pattern of the POI and FNOL credentials, a `VehicleInspecti
   }
 }
 ```
+
+The dates follow the VVC registration credential. `validFrom` and `validUntil` are the VC Data Model 2.0 properties for the period in which the credential itself is valid, as in VVC's registration examples. `inspectionExpirationDate` is the regulatory due date of the next inspection, named after VVC's `registrationExpirationDate`. They normally carry the same date; a revoked or superseded result is handled through the status list, not by changing either date. The VC 1.1 property `expirationDate` is not used.
 
 ### Status of the credential and the standards it relies on
 
@@ -1209,11 +1212,13 @@ A minimal `ads-periodic` credential, following section 9:
 {
   "type": ["VerifiableCredential", "VehicleInspectionCredential"],
   "issuer": "did:example:operator-technical-supervision-0042",
+  "validFrom": "2026-10-20T00:00:00Z",
+  "validUntil": "2027-01-18T00:00:00Z",
   "credentialSubject": {
     "registrationCredential": "urn:uuid:...",
     "inspectionType": "ads-periodic",
     "inspectionDate": "2026-10-20",
-    "expirationDate": "2027-01-18",
+    "inspectionExpirationDate": "2027-01-18",
     "jurisdiction": "DE",
     "legalBasis": "AFGBV §13(1) Nr. 3",
     "result": "PASS",
@@ -1238,7 +1243,7 @@ A minimal `ads-periodic` credential, following section 9:
 }
 ```
 
-The `expirationDate` of an `ads-periodic` credential is the next due date of the regime that produced it (90 days in Germany), and the `ads-in-service` variant uses `validFrom`/`validUntil` for the reporting period instead. The DSSAD and counter blocks are summaries; the event-level records themselves belong in the FNOL and incident credentials of the companion report, which this credential references by `registrationCredential` and period rather than restating.
+The `inspectionExpirationDate` of an `ads-periodic` credential (and its `validUntil`) is the next due date of the regime that produced it (90 days in Germany), and the `ads-in-service` variant uses `validFrom`/`validUntil` for the reporting period instead. The DSSAD and counter blocks are summaries; the event-level records themselves belong in the FNOL and incident credentials of the companion report, which this credential references by `registrationCredential` and period rather than restating.
 
 ### 14.4 Fit with the transition path and the driverless pre-trip inspection
 
